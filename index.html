@@ -1,20 +1,17 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>منصة تنظيم ومتابعة المذاكرة - جدول الامتحانات</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- Google Fonts (Cairo & Inter) -->
+  <title>منصة التخطيط والإنتاجية الذكية | Smart Plan Hub</title>
+
+  <!-- Google Fonts: Cairo & Outfit -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Canvas Confetti -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -22,15 +19,41 @@
         extend: {
           fontFamily: {
             cairo: ['Cairo', 'sans-serif'],
-            inter: ['Inter', 'sans-serif']
+            outfit: ['Outfit', 'sans-serif'],
           },
           colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
+            cyber: {
+              black: '#050508',
+              card: '#0b0f19',
+              glass: 'rgba(15, 23, 42, 0.75)',
+              border: 'rgba(255, 255, 255, 0.08)',
+              cyan: '#00f2fe',
+              purple: '#7f00ff',
+              magenta: '#f107a3',
+              emerald: '#00f5a0',
+              amber: '#ffb703'
+            }
+          },
+          boxShadow: {
+            'glow-cyan': '0 0 20px rgba(0, 242, 254, 0.35)',
+            'glow-purple': '0 0 20px rgba(127, 0, 255, 0.35)',
+            'glow-magenta': '0 0 20px rgba(241, 7, 163, 0.35)',
+            'glow-emerald': '0 0 20px rgba(0, 245, 160, 0.35)',
+          },
+          animation: {
+            'pulse-fast': 'pulse 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'glow-sweep': 'glowSweep 3s linear infinite',
+            'spin-slow': 'spin 12s linear infinite'
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            glowSweep: {
+              '0%': { backgroundPosition: '0% 50%' },
+              '100%': { backgroundPosition: '200% 50%' }
             }
           }
         }
@@ -38,819 +61,1403 @@
     }
   </script>
 
+  <!-- React & Babel Standalone Libraries -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <style>
     body {
       font-family: 'Cairo', sans-serif;
+      background-color: #050508;
+      color: #f3f4f6;
+      overflow-x: hidden;
     }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-    .dark .glass-card {
-      background: rgba(30, 41, 59, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
+    
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+      width: 8px;
+      height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: rgba(0, 0, 0, 0.05);
+      background: #080c14;
     }
     ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
+      background: #1f293d;
       border-radius: 4px;
     }
-    .dark ::-webkit-scrollbar-thumb {
-      background: #475569;
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f2fe;
     }
-    .checkbox-custom:checked + label .check-icon {
-      opacity: 1;
-      transform: scale(1);
+
+    /* Glassmorphism Effect */
+    .glass-panel {
+      background: rgba(13, 17, 28, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-panel-interactive {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-panel-interactive:hover {
+      border-color: rgba(0, 242, 254, 0.4);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px -10px rgba(0, 242, 254, 0.2);
+    }
+
+    /* Text Gradient */
+    .text-gradient-cyan {
+      background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .text-gradient-purple {
+      background: linear-gradient(135deg, #b827fc 0%, #2c67f2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .text-gradient-welcome {
+      background: linear-gradient(90deg, #00f2fe, #7f00ff, #f107a3, #00f5a0, #00f2fe);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glowSweep 4s linear infinite;
+    }
+
+    /* Ambient Orb Backgrounds */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.25;
+    }
+
+    /* Intro Overlay Animations */
+    @keyframes welcomeZoom {
+      0% { opacity: 0; transform: scale(0.6) translateY(20px); filter: blur(10px); }
+      50% { opacity: 1; transform: scale(1.05) translateY(0); filter: blur(0px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px); }
+    }
+    
+    .animate-welcome-text {
+      animation: welcomeZoom 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
   </style>
 </head>
-<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
+<body class="min-h-screen bg-[#050508] text-gray-100 antialiased selection:bg-cyan-500 selection:text-black">
 
-  <!-- Header & Navigation -->
-  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800 glass-card">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center space-x-3 space-x-reverse">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30">
-          <i class="fa-solid fa-graduation-cap text-lg"></i>
-        </div>
-        <div>
-          <h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-tight">منظم الامتحانات والمذاكرة</h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Exam Study Dashboard</p>
-        </div>
-      </div>
+  <div id="root"></div>
 
-      <!-- Action Tools -->
-      <div class="flex items-center space-x-2 space-x-reverse">
-        <button id="themeToggleBtn" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="تبديل الوضع الليلي">
-          <i class="fa-solid fa-moon dark:hidden"></i>
-          <i class="fa-solid fa-sun hidden dark:inline"></i>
-        </button>
+  <script type="text/babel">
+    const { useState, useEffect, useRef, useMemo } = React;
 
-        <button onclick="resetAllProgress()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl text-rose-600 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/60 transition" title="إعادة ضبط التقدم">
-          <i class="fa-solid fa-rotate-left"></i>
-          <span>إعادة ضبط</span>
-        </button>
-      </div>
-    </div>
-  </header>
+    // --- Audio Sound Synthesis Utilities (Web Audio API) ---
+    const createAudioContext = () => {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      return AudioCtx ? new AudioCtx() : null;
+    };
 
-  <!-- Main Container -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-
-    <!-- Progress Overview & Stats Banner -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <!-- Global Progress Card -->
-      <div class="lg:col-span-2 glass-card rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden">
-        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div class="space-y-2 max-w-lg">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">
-              <i class="fa-solid fa-sparkles text-xs"></i> معدل إنجاز المواد
-            </span>
-            <h2 class="text-2xl font-black text-slate-900 dark:text-white">جاهز للامتحانات؟ استمر بتركيز!</h2>
-            <p class="text-sm text-slate-600 dark:text-slate-400">
-              تابع تقدمك في الشباتر وملفات الـ PDF لكل يوم دراسي. عند إنهاء كل فصل قم بتحديده لمتابعة نسبة التحصيل.
-            </p>
-          </div>
-
-          <div class="flex items-center gap-4 bg-white/70 dark:bg-slate-800/80 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shrink-0">
-            <div class="relative w-20 h-20 flex items-center justify-center">
-              <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
-                <path class="text-slate-200 dark:text-slate-700" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                <path id="progressCircle" class="text-indigo-600 transition-all duration-700 ease-out" stroke-dasharray="0, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-              </svg>
-              <span id="overallPercentage" class="absolute font-extrabold text-base text-slate-800 dark:text-white">0%</span>
-            </div>
-            <div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">الشباتر المنجزة</p>
-              <p class="text-xl font-bold text-slate-900 dark:text-white"><span id="completedItemsCount">0</span> / <span id="totalItemsCount">11</span></p>
-              <span id="motivationalBadge" class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">ابدأ أول مهمة! 🚀</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Linear Progress Bar -->
-        <div class="mt-6 w-full bg-slate-200 dark:bg-slate-700 h-2.5 rounded-full overflow-hidden">
-          <div id="progressBarLinear" class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 h-full rounded-full w-0 transition-all duration-500"></div>
-        </div>
-      </div>
-
-      <!-- Built-in Pomodoro Study Timer -->
-      <div class="glass-card rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-          <div class="flex items-center gap-2">
-            <span class="w-8 h-8 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-              <i class="fa-solid fa-stopwatch text-sm"></i>
-            </span>
-            <h3 class="font-bold text-sm text-slate-800 dark:text-white">مؤقت المذاكرة (Pomodoro)</h3>
-          </div>
-          <span id="timerModeBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-bold">جلسة تركيز</span>
-        </div>
-
-        <div class="py-4 text-center">
-          <div id="timerDisplay" class="font-mono text-4xl sm:text-5xl font-black tracking-widest text-slate-900 dark:text-white">25:00</div>
-          <p id="timerMessage" class="text-xs text-slate-500 dark:text-slate-400 mt-1">25 دقيقة تركيز تام بدون مشتتات</p>
-        </div>
-
-        <div class="flex items-center justify-center gap-2 pt-2">
-          <button id="timerToggleBtn" onclick="toggleTimer()" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/30 transition flex items-center justify-center gap-2">
-            <i id="timerBtnIcon" class="fa-solid fa-play"></i>
-            <span id="timerBtnText">بدء</span>
-          </button>
-          <button onclick="resetTimer()" class="py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="إعادة المؤقت">
-            <i class="fa-solid fa-arrow-rotate-right"></i>
-          </button>
-          <button onclick="switchTimerMode()" class="py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="تبديل (مذاكرة / استراحة)">
-            <i class="fa-solid fa-mug-hot"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Quick Filter & Search -->
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="flex items-center gap-2 w-full sm:w-auto overflow-x-auto pb-1">
-        <button onclick="filterDays('all')" class="day-tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition">
-          جميع الأيام
-        </button>
-        <button onclick="filterDays('sunday')" class="day-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 border border-slate-200 dark:border-slate-700 transition">
-          الأحد (1 مادة)
-        </button>
-        <button onclick="filterDays('tuesday')" class="day-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 border border-slate-200 dark:border-slate-700 transition">
-          الثلاثاء (مادتين)
-        </button>
-        <button onclick="filterDays('thursday')" class="day-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 border border-slate-200 dark:border-slate-700 transition">
-          الخميس (مادتين)
-        </button>
-      </div>
-
-      <div class="relative w-full sm:w-64">
-        <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-        <input type="text" id="subjectSearch" oninput="handleSearch(this.value)" placeholder="ابحث عن مادة أو شابتر..." class="w-full pr-9 pl-4 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white" />
-      </div>
-    </div>
-
-    <!-- Days & Subjects Content Grid -->
-    <div id="scheduleGrid" class="space-y-8">
-      
-      <!-- DAY 1: الأحد (Sunday) -->
-      <section class="day-section" data-day="sunday">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-pink-100 text-pink-600 dark:bg-pink-900/40 dark:text-pink-300 flex items-center justify-center font-black">
-              1
-            </div>
-            <div>
-              <h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                يوم الأحد <span class="text-xs font-normal text-slate-500 dark:text-slate-400">(Sunday)</span>
-              </h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">مقدمة في علم البيانات</p>
-            </div>
-          </div>
-          <span class="day-progress-tag px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-            0% منجز
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <!-- Subject: Intro to Data Science -->
-          <div class="subject-card rounded-2xl p-5 border border-pink-200 dark:border-pink-900/50 bg-gradient-to-b from-pink-50/60 to-white dark:from-slate-800/90 dark:to-slate-900 shadow-sm hover:shadow-md transition">
-            <div class="flex items-start justify-between">
-              <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-pink-500 text-white flex items-center justify-center text-lg shadow-md shadow-pink-500/20">
-                  <i class="fa-solid fa-chart-pie"></i>
-                </div>
-                <div>
-                  <h4 class="font-bold text-base text-slate-900 dark:text-white">Introduction to Data Science</h4>
-                  <p class="text-xs font-semibold text-pink-600 dark:text-pink-400">مقدمة في علم البيانات</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Chapter Checklist -->
-            <div class="mt-4 pt-4 border-t border-pink-100 dark:border-slate-800 space-y-2.5">
-              <div class="chapter-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700">
-                <div class="flex items-center gap-3">
-                  <input type="checkbox" id="item-ds-pdf1" data-id="ds-pdf1" class="hidden checkbox-custom" onchange="toggleItem('ds-pdf1')">
-                  <label for="item-ds-pdf1" class="w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center cursor-pointer hover:border-pink-500 transition">
-                    <i class="fa-solid fa-check text-[10px] text-pink-600 check-icon opacity-0 scale-50 transition-all"></i>
-                  </label>
-                  <span class="text-sm font-semibold text-slate-700 dark:text-slate-200 item-title">PDF (1) - المنهج والأساسيات</span>
-                </div>
-                <span class="text-[11px] px-2 py-0.5 rounded bg-pink-100 dark:bg-pink-950 text-pink-700 dark:text-pink-300 font-bold">PDF</span>
-              </div>
-            </div>
-
-            <!-- Custom Quick Note for Subject -->
-            <div class="mt-3">
-              <input type="text" data-subject="ds" onchange="saveSubjectNote('ds', this.value)" placeholder="ملاحظة سريعة للمادة..." class="subject-note-input w-full text-xs px-3 py-1.5 rounded-lg bg-pink-50/50 dark:bg-slate-800/40 border border-pink-200/60 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-pink-500 dark:text-slate-200">
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- DAY 2: الثلاثاء (Tuesday) -->
-      <section class="day-section" data-day="tuesday">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-600 dark:bg-sky-900/40 dark:text-sky-300 flex items-center justify-center font-black">
-              2
-            </div>
-            <div>
-              <h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                يوم الثلاثاء <span class="text-xs font-normal text-slate-500 dark:text-slate-400">(Tuesday)</span>
-              </h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">أمن الحاسوب والإلكترونيات (مادتين)</p>
-            </div>
-          </div>
-          <span class="day-progress-tag px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-            0% منجز
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-5">
-          <!-- Subject 1: Computer Security -->
-          <div class="subject-card rounded-2xl p-5 border border-sky-200 dark:border-sky-900/50 bg-gradient-to-b from-sky-50/60 to-white dark:from-slate-800/90 dark:to-slate-900 shadow-sm hover:shadow-md transition">
-            <div class="flex items-start justify-between">
-              <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-sky-500 text-white flex items-center justify-center text-lg shadow-md shadow-sky-500/20">
-                  <i class="fa-solid fa-shield-halved"></i>
-                </div>
-                <div>
-                  <h4 class="font-bold text-base text-slate-900 dark:text-white">Computer Security</h4>
-                  <p class="text-xs font-semibold text-sky-600 dark:text-sky-400">أمن الحاسوب (3 شباتر)</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Chapters -->
-            <div class="mt-4 pt-4 border-t border-sky-100 dark:border-slate-800 space-y-2.5">
-              <div class="chapter-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700">
-                <div class="flex items-center gap-3">
-                  <input type="checkbox" id="item-sec-ch1" data-id="sec-ch1" class="hidden checkbox-custom" onchange="toggleItem('sec-ch1')">
-                  <label for="item-sec-ch1" class="w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center cursor-pointer hover:border-sky-500 transition">
-                    <i class="fa-solid fa-check text-[10px] text-sky-600 check-icon opacity-0 scale-50 transition-all"></i>
-                  </label>
-                  <span class="text-sm font-semibold text-slate-700 dark:text-slate-200 item-title">Chapter (ChP 1)</span>
-                </div>
-                <span class="text-[11px] px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 font-bold">ChP 1</span>
-              </div>
-
-              <div class="chapter-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700">
-                <div class="flex items-center gap-3">
-                  <input type="checkbox" id="item-sec-ch2" data-id="sec-ch2" class="hidden checkbox-custom" onchange="toggleItem('sec-ch2')">
-                  <label for="item-sec-ch2" class="w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center cursor-pointer hover:border-sky-500 transition">
-                    <i class="fa-solid fa-check text-[10px] text-sky-600 check-icon opacity-0 scale-50 transition-all"></i>
-                  </label>
-                  <span class="text-sm font-semibold text-slate-700 dark:text-slate-200 item-title">Chapter (ChP 2)</span>
-                </div>
-                <span class="text-[11px] px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 font-bold">ChP 2</span>
-              </div>
-
-              <div class="chapter-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700">
-                <div class="flex items-center gap-3">
-                  <input type="checkbox" id="item-sec-ch3" data-id="sec-ch3" class="hidden checkbox-custom" onchange="toggleItem('sec-ch3')">
-                  <label for="item-sec-ch3" class="w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center cursor-pointer hover:border-sky-500 transition">
-                    <i class="fa-solid fa-check text-[10px] text-sky-600 check-icon opacity-0 scale-50 transition-all"></i>
-                  </label>
-                  <span class="text-sm font-semibold text-slate-700 dark:text-slate-200 item-title">Chapter (ChP 3)</span>
-                </div>
-                <span class="text-[11px] px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 font-bold">ChP 3</span>
-              </div>
-            </div>
-
-            <div class="mt-3">
-              <input type="text" data-subject="sec" onchange="saveSubjectNote('sec', this.value)" placeholder="ملاحظة سريعة لأمن الحاسوب..." class="subject-note-input w-full text-xs px-3 py-1.5 rounded-lg bg-sky-50/50 dark:bg-slate-800/40 border border-sky-200/60 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-sky-500 dark:text-slate-200">
-            </div>
-          </div>
-
-          <!-- Subject 2: Electronic -->
-          <div class="subject-card rounded-2xl p-5 border border-emerald-200 dark:border-emerald-900/50 bg-gradient-to-b from-emerald-50/60 to-white dark:from-slate-800/90 dark:to-slate-900 shadow-sm hover:shadow-md transition">
-            <div class="flex items-start justify-between">
-              <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg shadow-md shadow-emerald-500/20">
-                  <i class="fa-solid fa-microchip"></i>
-                </div>
-                <div>
-                  <h4 class="font-bold text-base text-slate-900 dark:text-white">Electronic</h4>
-                  <p class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">الإلكترونيات (4 ملفات PDF)</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- PDFs -->
-            <div class="mt-4 pt-4 border-t border-emerald-100 dark:border-slate-800 space-y-2.5">
-              <div class="chapter-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700">
-                <div class="flex items-center gap-3">
-                  <input type="checkbox" id="item-elec-pdf1" data-id="elec-pdf1" class="hidden checkbox-custom" onchange="toggleItem('elec-pdf1')">
-                  <label for="item-elec-pdf1" class="w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center cursor-pointer hover:border-emerald-500 transition">
-                    <i class="fa-solid fa-check text-[10px] text-emerald-600 check-icon opacity-0 scale-50 transition-all"></i>
-                  </label>
-                  <span class="text-sm font-semibold text-slate-700 dark:text-slate-200 item-title">PDF (1) - المحاضرة الأولى</span>
-                </div>
-                <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold">1</span>
-              </div>
-
-              <div class="chapter-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700">
-                <div class="flex items-center gap-3">
-                  <input type="checkbox" id="item-elec-pdf2" data-id="elec-pdf2" class="hidden checkbox-custom" onchange="toggleItem('elec-pdf2')">
-                  <label for="item-elec-pdf2" class="w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center cursor-pointer hover:border-emerald-500 transition">
-                    <i class="fa-solid fa-check text-[10px] text-emerald-600 check-icon opacity-0 scale-50 transition-all"></i>
-                  </label>
-                  <span class="text-sm font-semibold text-slate-700 dark:text-slate-200 item-title">PDF (2) - المحاضرة الثانية</span>
-                </div>
-                <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold">2</span>
-              </div>
-
-              <div class="chapter-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700">
-                <div class="flex items-center gap-3">
-                  <input type="checkbox" id="item-elec-pdf3" data-id="elec-pdf3" class="hidden checkbox-custom" onchange="toggleItem('elec-pdf3')">
-                  <label for="item-elec-pdf3" class="w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center cursor-pointer hover:border-emerald-500 transition">
-                    <i class="fa-solid fa-check text-[10px] text-emerald-600 check-icon opacity-0 scale-50 transition-all"></i>
-                  </label>
-                  <span class="text-sm font-semibold text-slate-700 dark:text-slate-200 item-title">PDF (3) - المحاضرة الثالثة</span>
-                </div>
-                <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold">3</span>
-              </div>
-
-              <div class="chapter-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700">
-                <div class="flex items-center gap-3">
-                  <input type="checkbox" id="item-elec-pdf4" data-id="elec-pdf4" class="hidden checkbox-custom" onchange="toggleItem('elec-pdf4')">
-                  <label for="item-elec-pdf4" class="w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center cursor-pointer hover:border-emerald-500 transition">
-                    <i class="fa-solid fa-check text-[10px] text-emerald-600 check-icon opacity-0 scale-50 transition-all"></i>
-                  </label>
-                  <span class="text-sm font-semibold text-slate-700 dark:text-slate-200 item-title">PDF (4) - المحاضرة الرابعة</span>
-                </div>
-                <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold">4</span>
-              </div>
-            </div>
-
-            <div class="mt-3">
-              <input type="text" data-subject="elec" onchange="saveSubjectNote('elec', this.value)" placeholder="ملاحظة سريعة للإلكترونيات..." class="subject-note-input w-full text-xs px-3 py-1.5 rounded-lg bg-emerald-50/50 dark:bg-slate-800/40 border border-emerald-200/60 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-500 dark:text-slate-200">
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- DAY 3: الخميس (Thursday) -->
-      <section class="day-section" data-day="thursday">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-violet-100 text-violet-600 dark:bg-violet-900/40 dark:text-violet-300 flex items-center justify-center font-black">
-              3
-            </div>
-            <div>
-              <h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                يوم الخميس <span class="text-xs font-normal text-slate-500 dark:text-slate-400">(Thursday)</span>
-              </h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">نظام التشغيل والاحتمال (مادتين)</p>
-            </div>
-          </div>
-          <span class="day-progress-tag px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-            0% منجز
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-5">
-          <!-- Subject 1: Operating System -->
-          <div class="subject-card rounded-2xl p-5 border border-purple-200 dark:border-purple-900/50 bg-gradient-to-b from-purple-50/60 to-white dark:from-slate-800/90 dark:to-slate-900 shadow-sm hover:shadow-md transition">
-            <div class="flex items-start justify-between">
-              <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-purple-600 text-white flex items-center justify-center text-lg shadow-md shadow-purple-600/20">
-                  <i class="fa-solid fa-desktop"></i>
-                </div>
-                <div>
-                  <h4 class="font-bold text-base text-slate-900 dark:text-white">Operating System</h4>
-                  <p class="text-xs font-semibold text-purple-600 dark:text-purple-400">نظام التشغيل</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Chapter -->
-            <div class="mt-4 pt-4 border-t border-purple-100 dark:border-slate-800 space-y-2.5">
-              <div class="chapter-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700">
-                <div class="flex items-center gap-3">
-                  <input type="checkbox" id="item-os-pdf1" data-id="os-pdf1" class="hidden checkbox-custom" onchange="toggleItem('os-pdf1')">
-                  <label for="item-os-pdf1" class="w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center cursor-pointer hover:border-purple-500 transition">
-                    <i class="fa-solid fa-check text-[10px] text-purple-600 check-icon opacity-0 scale-50 transition-all"></i>
-                  </label>
-                  <span class="text-sm font-semibold text-slate-700 dark:text-slate-200 item-title">PDF (1) - المفاهيم والجدولة</span>
-                </div>
-                <span class="text-[11px] px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-bold">PDF 1</span>
-              </div>
-            </div>
-
-            <div class="mt-3">
-              <input type="text" data-subject="os" onchange="saveSubjectNote('os', this.value)" placeholder="ملاحظة سريعة لنظم التشغيل..." class="subject-note-input w-full text-xs px-3 py-1.5 rounded-lg bg-purple-50/50 dark:bg-slate-800/40 border border-purple-200/60 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-purple-500 dark:text-slate-200">
-            </div>
-          </div>
-
-          <!-- Subject 2: Probability -->
-          <div class="subject-card rounded-2xl p-5 border border-amber-200 dark:border-amber-900/50 bg-gradient-to-b from-amber-50/60 to-white dark:from-slate-800/90 dark:to-slate-900 shadow-sm hover:shadow-md transition">
-            <div class="flex items-start justify-between">
-              <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shadow-md shadow-amber-500/20">
-                  <i class="fa-solid fa-dice"></i>
-                </div>
-                <div>
-                  <h4 class="font-bold text-base text-slate-900 dark:text-white">Probability</h4>
-                  <p class="text-xs font-semibold text-amber-600 dark:text-amber-400">الاحتمال والإحصاء (شابترين)</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Chapters -->
-            <div class="mt-4 pt-4 border-t border-amber-100 dark:border-slate-800 space-y-2.5">
-              <div class="chapter-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700">
-                <div class="flex items-center gap-3">
-                  <input type="checkbox" id="item-prob-ch1" data-id="prob-ch1" class="hidden checkbox-custom" onchange="toggleItem('prob-ch1')">
-                  <label for="item-prob-ch1" class="w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center cursor-pointer hover:border-amber-500 transition">
-                    <i class="fa-solid fa-check text-[10px] text-amber-600 check-icon opacity-0 scale-50 transition-all"></i>
-                  </label>
-                  <span class="text-sm font-semibold text-slate-700 dark:text-slate-200 item-title">Chapter (ChP 1)</span>
-                </div>
-                <span class="text-[11px] px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 font-bold">ChP 1</span>
-              </div>
-
-              <div class="chapter-item flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700">
-                <div class="flex items-center gap-3">
-                  <input type="checkbox" id="item-prob-ch2" data-id="prob-ch2" class="hidden checkbox-custom" onchange="toggleItem('prob-ch2')">
-                  <label for="item-prob-ch2" class="w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center cursor-pointer hover:border-amber-500 transition">
-                    <i class="fa-solid fa-check text-[10px] text-amber-600 check-icon opacity-0 scale-50 transition-all"></i>
-                  </label>
-                  <span class="text-sm font-semibold text-slate-700 dark:text-slate-200 item-title">Chapter (ChP 2)</span>
-                </div>
-                <span class="text-[11px] px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 font-bold">ChP 2</span>
-              </div>
-            </div>
-
-            <div class="mt-3">
-              <input type="text" data-subject="prob" onchange="saveSubjectNote('prob', this.value)" placeholder="ملاحظة سريعة للاحتمالات والقوانين..." class="subject-note-input w-full text-xs px-3 py-1.5 rounded-lg bg-amber-50/50 dark:bg-slate-800/40 border border-amber-200/60 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-amber-500 dark:text-slate-200">
-            </div>
-          </div>
-        </div>
-      </section>
-
-    </div>
-
-    <!-- Scratchpad & General Study Notes -->
-    <div class="glass-card rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm mt-8">
-      <div class="flex items-center justify-between mb-3">
-        <div class="flex items-center gap-2">
-          <i class="fa-solid fa-pen-nib text-indigo-600 dark:text-indigo-400"></i>
-          <h3 class="font-bold text-base text-slate-900 dark:text-white">ملاحظات المراجعة والمسائل المهمة</h3>
-        </div>
-        <span class="text-xs text-slate-400">حفظ تلقائي</span>
-      </div>
-      <textarea id="generalNotes" oninput="saveGeneralNotes(this.value)" rows="3" placeholder="سجل هنا النقاط الهامة، القوانين المنسية، مواعيد المراجعة مع أصدقائك..." class="w-full p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800 dark:text-slate-100"></textarea>
-    </div>
-
-  </main>
-
-  <!-- Audio Tone Synthesizer for notifications without external assets -->
-  <script>
-    // Audio Chime Generator using Web Audio API
-    function playBeep(type = 'success') {
+    const playChimeSound = (type = 'check') => {
       try {
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gainNode = audioCtx.createGain();
-        osc.connect(gainNode);
-        gainNode.connect(audioCtx.destination);
+        const ctx = createAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
 
-        if (type === 'success') {
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'check') {
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
-          osc.frequency.exponentialRampToValueAtTime(659.25, audioCtx.currentTime + 0.15); // E5
-          gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
-          gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.4);
-        } else if (type === 'timerEnd') {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(440, audioCtx.currentTime);
-          osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.2);
-          gainNode.gain.setValueAtTime(0.5, audioCtx.currentTime);
-          gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.6);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.6);
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.exponentialRampToValueAtTime(1046.50, now + 0.15); // C6
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === 'complete') {
+          // Play a triumphant short arpeggio
+          [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.connect(g);
+            g.connect(ctx.destination);
+            o.frequency.setValueAtTime(freq, now + idx * 0.08);
+            g.gain.setValueAtTime(0.2, now + idx * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.4);
+            o.start(now + idx * 0.08);
+            o.stop(now + idx * 0.08 + 0.4);
+          });
         }
       } catch (e) {
-        console.warn('AudioContext not allowed or supported yet');
+        console.log("Audio feedback error", e);
       }
-    }
-
-    // STATE MANAGEMENT
-    const STORAGE_KEY = 'study_planner_state_v1';
-    let appState = {
-      completed: {}, // id: boolean
-      subjectNotes: {}, // key: note
-      generalNotes: '',
-      theme: 'light'
     };
 
-    function loadState() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
+    // --- Default Plan Data Extracted Directly from the User's Image ---
+    const INITIAL_PLAN_DATA = [
+      {
+        id: 'data-science',
+        title: 'Intro to Data Science',
+        titleAr: 'مقدمة في علم البيانات',
+        category: 'academic',
+        color: 'from-cyan-500 to-blue-600',
+        badgeColor: 'border-cyan-500/40 text-cyan-400 bg-cyan-500/10',
+        icon: 'fa-brain',
+        sections: [
+          {
+            id: 'ds-sec-1',
+            title: 'سكشن',
+            tasks: [
+              { id: 'ds-t1', name: 'مذاكرة الصور (Images)', completed: false, durationMinutes: 45, date: '', startTime: '10:00', priority: 'high', notes: 'التركيز على المعالجة وتصنيف الصور' },
+              { id: 'ds-t2', name: 'مذاكرة العملي (Practical)', completed: false, durationMinutes: 60, date: '', startTime: '11:00', priority: 'high', notes: 'تطبيق أودية بايثون والمكتبات' },
+              { id: 'ds-t3', name: 'مذاكرة الشرح (Explanation)', completed: false, durationMinutes: 40, date: '', startTime: '12:30', priority: 'medium', notes: 'مراجعة المفاهيم النظرية' }
+            ]
+          },
+          {
+            id: 'ds-sec-2',
+            title: 'محاضرة',
+            tasks: [
+              { id: 'ds-t4', name: 'متابعة ومذاكرة المحاضرة', completed: false, durationMinutes: 50, date: '', startTime: '14:00', priority: 'medium', notes: 'تلخيص النقاط الرئيسية' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'computer-security',
+        title: 'Computer Security',
+        titleAr: 'أمن المعلومات والحاسوب',
+        category: 'academic',
+        color: 'from-purple-500 to-indigo-600',
+        badgeColor: 'border-purple-500/40 text-purple-400 bg-purple-500/10',
+        icon: 'fa-shield-halved',
+        sections: [
+          {
+            id: 'cs-sec-1',
+            title: 'سكشن',
+            tasks: [
+              { id: 'cs-t1', name: 'مذاكرة لغات التشفير (Encryption Languages)', completed: false, durationMinutes: 60, date: '', startTime: '09:00', priority: 'high', notes: 'خوارزميات التشفير المتقدمة والخوارزميات الكلاسيكية' }
+            ]
+          },
+          {
+            id: 'cs-sec-2',
+            title: 'محاضرة',
+            tasks: [
+              { id: 'cs-t2', name: 'Chapter 1: مذاكرة + حل أسئلة', completed: false, durationMinutes: 45, date: '', startTime: '10:30', priority: 'high', notes: 'أساسيات أمن البيانات والتشفير' },
+              { id: 'cs-t3', name: 'Chapter 2: مذاكرة + حل أسئلة', completed: false, durationMinutes: 45, date: '', startTime: '11:30', priority: 'high', notes: 'التشفير متماثل المفتاح Symmetric' },
+              { id: 'cs-t4', name: 'Chapter 3: مذاكرة + حل أسئلة', completed: false, durationMinutes: 50, date: '', startTime: '13:00', priority: 'medium', notes: 'التشفير غير المتماثل Asymmetric & RSA' },
+              { id: 'cs-t5', name: 'Chapter 4: مذاكرة + حل أسئلة', completed: false, durationMinutes: 50, date: '', startTime: '14:15', priority: 'medium', notes: 'التوقيع الرقمي والبروتوكولات Security Protocols' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'electronic',
+        title: 'Electronic',
+        titleAr: 'الإلكترونيات',
+        category: 'academic',
+        color: 'from-pink-500 to-rose-600',
+        badgeColor: 'border-pink-500/40 text-pink-400 bg-pink-500/10',
+        icon: 'fa-microchip',
+        sections: [
+          {
+            id: 'el-sec-1',
+            title: 'سكشن',
+            tasks: [
+              { id: 'el-t1', name: 'مذاكرة كل شرح نانسي', completed: false, durationMinutes: 75, date: '', startTime: '10:00', priority: 'high', notes: 'مراجعة مذكرات وتمارين نانسي الكاملة' }
+            ]
+          },
+          {
+            id: 'el-sec-2',
+            title: 'محاضرة',
+            tasks: [
+              { id: 'el-t2', name: 'د. أحمد بشير - Chapter 1', completed: false, durationMinutes: 40, date: '', startTime: '11:30', priority: 'high', notes: '' },
+              { id: 'el-t3', name: 'د. أحمد بشير - Chapter 2', completed: false, durationMinutes: 40, date: '', startTime: '12:30', priority: 'high', notes: '' },
+              { id: 'el-t4', name: 'د. أحمد بشير - Chapter 3', completed: false, durationMinutes: 45, date: '', startTime: '14:00', priority: 'medium', notes: '' },
+              { id: 'el-t5', name: 'د. أحمد بشير - Chapter 4', completed: false, durationMinutes: 45, date: '', startTime: '15:00', priority: 'medium', notes: '' },
+              { id: 'el-t6', name: 'د. سامح - Intro + Chapter 1', completed: false, durationMinutes: 50, date: '', startTime: '16:00', priority: 'medium', notes: 'المقدمة والشابتر الأول' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'os',
+        title: 'OS (Operating Systems)',
+        titleAr: 'نظم التشغيل',
+        category: 'academic',
+        color: 'from-emerald-500 to-teal-600',
+        badgeColor: 'border-emerald-500/40 text-emerald-400 bg-emerald-500/10',
+        icon: 'fa-terminal',
+        sections: [
+          {
+            id: 'os-sec-1',
+            title: 'سكشن',
+            tasks: [
+              { id: 'os-t1', name: 'مذاكرة وإعادة الأكواد من تاني (خاص)', completed: false, durationMinutes: 60, date: '', startTime: '09:30', priority: 'high', notes: 'كتابة الأكواد بنفسي والتحقق من المخرجات' }
+            ]
+          },
+          {
+            id: 'os-sec-2',
+            title: 'محاضرة',
+            tasks: [
+              { id: 'os-t2', name: 'حل بنك الأسئلة + مذاكرة محاضرة الأسبوع الفائت', completed: false, durationMinutes: 80, date: '', startTime: '11:00', priority: 'high', notes: 'حل التمارين ومراجعة خوارزميات التجدولة' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'probability',
+        title: 'Probability',
+        titleAr: 'الاحتمالات والإحصاء',
+        category: 'academic',
+        color: 'from-amber-500 to-orange-600',
+        badgeColor: 'border-amber-500/40 text-amber-400 bg-amber-500/10',
+        icon: 'fa-dice',
+        sections: [
+          {
+            id: 'prob-sec-1',
+            title: 'الفصول والدروس',
+            tasks: [
+              { id: 'pr-t1', name: 'Chapter 1: الأساسيات وقوانين الاحتمال', completed: false, durationMinutes: 45, date: '', startTime: '13:00', priority: 'high', notes: 'قوانين الاحتمال الشرطي وتوزيع بايز' },
+              { id: 'pr-t2', name: 'Chapter 2: المتغيرات العشوائية والتوزيعات', completed: false, durationMinutes: 50, date: '', startTime: '14:00', priority: 'high', notes: 'التوزيعات المنفصلة والمتصلة' },
+              { id: 'pr-t3', name: 'Chapter 3: التوقع والتباين وتطبيقات', completed: false, durationMinutes: 55, date: '', startTime: '15:15', priority: 'medium', notes: 'حساب Expectation & Variance' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'projects-events',
+        title: 'المشاريع والفعاليات (Projects & Events)',
+        titleAr: 'تطوير الموقع والمؤتمر',
+        category: 'project',
+        color: 'from-fuchsia-500 to-purple-700',
+        badgeColor: 'border-fuchsia-500/40 text-fuchsia-400 bg-fuchsia-500/10',
+        icon: 'fa-laptop-code',
+        sections: [
+          {
+            id: 'proj-sec-1',
+            title: 'Website Project',
+            tasks: [
+              { id: 'p-t1', name: 'إنجاز جزء من الموقع (Website Component)', completed: false, durationMinutes: 90, date: '', startTime: '16:00', priority: 'high', notes: 'برمجة واجهة المستخدم وربط الخدمات' }
+            ]
+          },
+          {
+            id: 'proj-sec-2',
+            title: 'المؤتمر (Conference)',
+            tasks: [
+              { id: 'p-t2', name: 'عمل وتجهيز البرزنتيشن علشان المؤتمر', completed: false, durationMinutes: 60, date: '', startTime: '18:00', priority: 'high', notes: 'تصميم الشرائح وإعداد الإلقاء والتحضير' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // Main App Component
+    function App() {
+      // Load stored subjects or default
+      const [subjects, setSubjects] = useState(() => {
         try {
-          appState = JSON.parse(saved);
+          const saved = localStorage.getItem('smart_plan_hub_data_v2');
+          return saved ? JSON.parse(saved) : INITIAL_PLAN_DATA;
         } catch (e) {
-          console.error('Error parsing stored data');
+          return INITIAL_PLAN_DATA;
         }
-      }
-    }
+      });
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-    }
+      // App UI States
+      const [showSplash, setShowSplash] = useState(true);
+      const [activeTab, setActiveTab] = useState('plan'); // 'plan', 'schedule', 'pomodoro', 'analytics'
+      const [selectedSubjectId, setSelectedSubjectId] = useState('all');
+      
+      // Modal / Task Editor States
+      const [editingTask, setEditingTask] = useState(null); // { subjectId, sectionId, task }
+      const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+      const [newTaskSubjectId, setNewTaskSubjectId] = useState('');
+      const [newTaskSectionTitle, setNewTaskSectionTitle] = useState('محاضرة');
+      const [newTaskName, setNewTaskName] = useState('');
+      const [newTaskDuration, setNewTaskDuration] = useState(45);
+      const [newTaskPriority, setNewTaskPriority] = useState('medium');
+      const [newTaskStartTime, setNewTaskStartTime] = useState('12:00');
+      const [newTaskNotes, setNewTaskNotes] = useState('');
 
-    // TOGGLE CHECKBOX
-    function toggleItem(id) {
-      const checkbox = document.getElementById('item-' + id);
-      if (!checkbox) return;
+      // Focus Timer / Pomodoro States
+      const [pomodoroTask, setPomodoroTask] = useState(null);
+      const [pomodoroSeconds, setPomodoroSeconds] = useState(25 * 60);
+      const [pomodoroInitialSeconds, setPomodoroInitialSeconds] = useState(25 * 60);
+      const [isTimerRunning, setIsTimerRunning] = useState(false);
 
-      appState.completed[id] = checkbox.checked;
-      saveState();
+      // Save to localStorage
+      useEffect(() => {
+        try {
+          localStorage.setItem('smart_plan_hub_data_v2', JSON.stringify(subjects));
+        } catch (e) {
+          console.error("Local storage save error", e);
+        }
+      }, [subjects]);
 
-      if (checkbox.checked) {
-        playBeep('success');
-      }
+      // Splash Screen timer (Auto fade after 2.6 seconds)
+      useEffect(() => {
+        const timer = setTimeout(() => {
+          setShowSplash(false);
+        }, 2600);
+        return () => clearTimeout(timer);
+      }, []);
 
-      updateAllProgress();
-      checkAllCompletedCelebration();
-    }
-
-    function saveSubjectNote(key, val) {
-      if (!appState.subjectNotes) appState.subjectNotes = {};
-      appState.subjectNotes[key] = val;
-      saveState();
-    }
-
-    function saveGeneralNotes(val) {
-      appState.generalNotes = val;
-      saveState();
-    }
-
-    // RECALCULATE PROGRESS
-    function updateAllProgress() {
-      const allCheckboxes = document.querySelectorAll('.chapter-item input[type="checkbox"]');
-      const totalCount = allCheckboxes.length;
-      let completedCount = 0;
-
-      allCheckboxes.forEach(cb => {
-        const itemId = cb.getAttribute('data-id');
-        const checked = !!appState.completed[itemId];
-        cb.checked = checked;
-        if (checked) completedCount++;
-
-        // Add line-through styling on parent title
-        const titleSpan = cb.closest('.chapter-item').querySelector('.item-title');
-        if (titleSpan) {
-          if (checked) {
-            titleSpan.classList.add('line-through', 'text-slate-400', 'dark:text-slate-500');
-          } else {
-            titleSpan.classList.remove('line-through', 'text-slate-400', 'dark:text-slate-500');
+      // Pomodoro Countdown Logic
+      useEffect(() => {
+        let interval = null;
+        if (isTimerRunning && pomodoroSeconds > 0) {
+          interval = setInterval(() => {
+            setPomodoroSeconds(prev => prev - 1);
+          }, 1000);
+        } else if (pomodoroSeconds === 0 && isTimerRunning) {
+          setIsTimerRunning(false);
+          playChimeSound('complete');
+          confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+          if (pomodoroTask) {
+            // Auto complete task if linked
+            toggleTaskCompletion(pomodoroTask.subjectId, pomodoroTask.taskId, true);
           }
         }
-      });
+        return () => clearInterval(interval);
+      }, [isTimerRunning, pomodoroSeconds, pomodoroTask]);
 
-      const percentage = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+      // Calculations & Statistics
+      const stats = useMemo(() => {
+        let total = 0;
+        let completed = 0;
+        let totalMinutes = 0;
+        let nextTask = null;
 
-      // Update Header Stats
-      document.getElementById('completedItemsCount').innerText = completedCount;
-      document.getElementById('totalItemsCount').innerText = totalCount;
-      document.getElementById('overallPercentage').innerText = percentage + '%';
-      document.getElementById('progressBarLinear').style.width = percentage + '%';
-
-      // SVG Circle Dash
-      const circle = document.getElementById('progressCircle');
-      if (circle) {
-        circle.setAttribute('stroke-dasharray', `${percentage}, 100`);
-      }
-
-      // Motivational Badge Text
-      const badge = document.getElementById('motivationalBadge');
-      if (percentage === 0) badge.innerText = 'ابدأ أول مهمة! 🚀';
-      else if (percentage < 40) badge.innerText = 'بداية ممتازة، واصل! 🔥';
-      else if (percentage < 70) badge.innerText = 'قطعت نصف المسافة تقريباً! 💪';
-      else if (percentage < 100) badge.innerText = 'اقتربت جداً من إنهاء كل المواد! 🎯';
-      else badge.innerText = 'ألف مبروك! أتممت مراجعة كل المنهج! 🏆';
-
-      // Update per-day progress
-      document.querySelectorAll('.day-section').forEach(section => {
-        const dayCheckboxes = section.querySelectorAll('input[type="checkbox"]');
-        let dayDone = 0;
-        dayCheckboxes.forEach(cb => {
-          if (cb.checked) dayDone++;
+        subjects.forEach(subject => {
+          subject.sections.forEach(sec => {
+            sec.tasks.forEach(t => {
+              total++;
+              totalMinutes += Number(t.durationMinutes || 0);
+              if (t.completed) {
+                completed++;
+              } else if (!nextTask) {
+                nextTask = { ...t, subjectTitle: subject.titleAr || subject.title };
+              }
+            });
+          });
         });
-        const dayPercent = dayCheckboxes.length > 0 ? Math.round((dayDone / dayCheckboxes.length) * 100) : 0;
-        const tag = section.querySelector('.day-progress-tag');
-        if (tag) {
-          tag.innerText = dayPercent + '% منجز';
-          if (dayPercent === 100) {
-            tag.className = 'day-progress-tag px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300';
-          } else {
-            tag.className = 'day-progress-tag px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+
+        const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+        const totalHours = (totalMinutes / 60).toFixed(1);
+
+        return { total, completed, percent, totalHours, nextTask };
+      }, [subjects]);
+
+      // Handle Task Toggle
+      const toggleTaskCompletion = (subjectId, taskId, forceStatus = null) => {
+        let isNowAllComplete = false;
+
+        setSubjects(prevSubjects => {
+          const updated = prevSubjects.map(sub => {
+            if (sub.id !== subjectId) return sub;
+            return {
+              ...sub,
+              sections: sub.sections.map(sec => ({
+                ...sec,
+                tasks: sec.tasks.map(t => {
+                  if (t.id === taskId) {
+                    const newStatus = forceStatus !== null ? forceStatus : !t.completed;
+                    if (newStatus) playChimeSound('check');
+                    return { ...t, completed: newStatus };
+                  }
+                  return t;
+                })
+              }))
+            };
+          });
+
+          // Check if overall complete reaches 100%
+          let totalTasks = 0;
+          let doneTasks = 0;
+          updated.forEach(s => s.sections.forEach(sec => sec.tasks.forEach(t => {
+            totalTasks++;
+            if (t.completed) doneTasks++;
+          })));
+
+          if (totalTasks > 0 && doneTasks === totalTasks) {
+            isNowAllComplete = true;
           }
-        }
-      });
-    }
 
-    function checkAllCompletedCelebration() {
-      const allCheckboxes = document.querySelectorAll('.chapter-item input[type="checkbox"]');
-      const allChecked = Array.from(allCheckboxes).every(cb => cb.checked);
-      if (allChecked && allCheckboxes.length > 0) {
-        confetti({
-          particleCount: 120,
-          spread: 70,
-          origin: { y: 0.6 }
+          return updated;
         });
-      }
-    }
 
-    function resetAllProgress() {
-      const confirmReset = window.confirm("هل أنت متأكد من رغبتك في إعادة ضبط تقدم المذاكرة بالكامل؟");
-      if (confirmReset) {
-        appState.completed = {};
-        saveState();
-        updateAllProgress();
-      }
-    }
-
-    // DAY FILTER TABS
-    function filterDays(dayKey) {
-      const tabs = document.querySelectorAll('.day-tab-btn');
-      tabs.forEach(tab => {
-        tab.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
-        tab.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
-      });
-
-      // active button
-      event.currentTarget.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
-      event.currentTarget.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
-
-      const sections = document.querySelectorAll('.day-section');
-      sections.forEach(sec => {
-        if (dayKey === 'all' || sec.getAttribute('data-day') === dayKey) {
-          sec.style.display = 'block';
-        } else {
-          sec.style.display = 'none';
+        if (isNowAllComplete) {
+          playChimeSound('complete');
+          confetti({
+            particleCount: 150,
+            spread: 100,
+            origin: { y: 0.5 },
+            colors: ['#00f2fe', '#7f00ff', '#f107a3', '#00f5a0']
+          });
         }
-      });
-    }
+      };
 
-    // SEARCH FILTER
-    function handleSearch(query) {
-      const clean = query.trim().toLowerCase();
-      const subjectCards = document.querySelectorAll('.subject-card');
-
-      subjectCards.forEach(card => {
-        const text = card.innerText.toLowerCase();
-        if (!clean || text.includes(clean)) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
+      // Reset to original plan
+      const handleResetPlan = () => {
+        if (confirm('هل أنت تأكد من إرجاع الخطة إلى وضعها الأصلي المفصل؟')) {
+          setSubjects(INITIAL_PLAN_DATA);
+          localStorage.removeItem('smart_plan_hub_data_v2');
+          playChimeSound('check');
         }
-      });
-    }
+      };
 
-    // POMODORO TIMER LOGIC
-    let timerDuration = 25 * 60; // 25 mins default
-    let timeRemaining = timerDuration;
-    let timerInterval = null;
-    let isRunning = false;
-    let isBreakMode = false;
+      // Save Edited Task
+      const handleSaveEditedTask = (e) => {
+        e.preventDefault();
+        if (!editingTask) return;
 
-    function updateTimerDisplay() {
-      const m = Math.floor(timeRemaining / 60);
-      const s = timeRemaining % 60;
-      document.getElementById('timerDisplay').innerText = 
-        `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
+        setSubjects(prev => prev.map(sub => {
+          if (sub.id !== editingTask.subjectId) return sub;
+          return {
+            ...sub,
+            sections: sub.sections.map(sec => {
+              if (sec.id !== editingTask.sectionId) return sec;
+              return {
+                ...sec,
+                tasks: sec.tasks.map(t => t.id === editingTask.task.id ? editingTask.task : t)
+              };
+            })
+          };
+        }));
 
-    function toggleTimer() {
-      if (isRunning) {
-        // Pause
-        clearInterval(timerInterval);
-        isRunning = false;
-        document.getElementById('timerBtnText').innerText = 'استئناف';
-        document.getElementById('timerBtnIcon').className = 'fa-solid fa-play';
-      } else {
-        // Start
-        isRunning = true;
-        document.getElementById('timerBtnText').innerText = 'إيقاف';
-        document.getElementById('timerBtnIcon').className = 'fa-solid fa-pause';
+        setEditingTask(null);
+        playChimeSound('check');
+      };
 
-        timerInterval = setInterval(() => {
-          if (timeRemaining > 0) {
-            timeRemaining--;
-            updateTimerDisplay();
+      // Create New Task
+      const handleCreateTask = (e) => {
+        e.preventDefault();
+        if (!newTaskName.trim() || !newTaskSubjectId) return;
+
+        const newTaskObj = {
+          id: 'custom-t-' + Date.now(),
+          name: newTaskName,
+          completed: false,
+          durationMinutes: Number(newTaskDuration),
+          startTime: newTaskStartTime || '10:00',
+          priority: newTaskPriority,
+          notes: newTaskNotes
+        };
+
+        setSubjects(prev => prev.map(sub => {
+          if (sub.id !== newTaskSubjectId) return sub;
+
+          // Check if target section exists
+          let targetSec = sub.sections.find(s => s.title.includes(newTaskSectionTitle));
+          if (targetSec) {
+            return {
+              ...sub,
+              sections: sub.sections.map(s => s.id === targetSec.id ? { ...s, tasks: [...s.tasks, newTaskObj] } : s)
+            };
           } else {
-            clearInterval(timerInterval);
-            isRunning = false;
-            playBeep('timerEnd');
-            document.getElementById('timerBtnText').innerText = 'بدء';
-            document.getElementById('timerBtnIcon').className = 'fa-solid fa-play';
-
-            if (!isBreakMode) {
-              // Switch to Break
-              isBreakMode = true;
-              timeRemaining = 5 * 60;
-              document.getElementById('timerModeBadge').innerText = 'استراحة قهوة ☕';
-              document.getElementById('timerModeBadge').className = 'text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold';
-              document.getElementById('timerMessage').innerText = 'أحسنت! خذ 5 دقائق استراحة واستعد للجولة التالية.';
+            // Append to first section or create new
+            if (sub.sections.length > 0) {
+              return {
+                ...sub,
+                sections: sub.sections.map((s, idx) => idx === 0 ? { ...s, tasks: [...s.tasks, newTaskObj] } : s)
+              };
             } else {
-              // Switch back to Focus
-              isBreakMode = false;
-              timeRemaining = 25 * 60;
-              document.getElementById('timerModeBadge').innerText = 'جلسة تركيز';
-              document.getElementById('timerModeBadge').className = 'text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-bold';
-              document.getElementById('timerMessage').innerText = '25 دقيقة تركيز تام بدون مشتتات';
+              return {
+                ...sub,
+                sections: [{ id: 'sec-' + Date.now(), title: newTaskSectionTitle, tasks: [newTaskObj] }]
+              };
             }
-            updateTimerDisplay();
           }
-        }, 1000);
-      }
+        }));
+
+        setIsAddModalOpen(false);
+        setNewTaskName('');
+        setNewTaskNotes('');
+        playChimeSound('check');
+      };
+
+      // Delete Task
+      const handleDeleteTask = (subjectId, sectionId, taskId) => {
+        if (!confirm('هل تريد حذف هذه المهمة؟')) return;
+        setSubjects(prev => prev.map(sub => {
+          if (sub.id !== subjectId) return sub;
+          return {
+            ...sub,
+            sections: sub.sections.map(sec => {
+              if (sec.id !== sectionId) return sec;
+              return {
+                ...sec,
+                tasks: sec.tasks.filter(t => t.id !== taskId)
+              };
+            })
+          };
+        }));
+      };
+
+      // Trigger Focus Timer for a task
+      const startTaskTimer = (subjectId, task) => {
+        setPomodoroTask({ subjectId, taskId: task.id, name: task.name });
+        const minutes = task.durationMinutes || 25;
+        setPomodoroSeconds(minutes * 60);
+        setPomodoroInitialSeconds(minutes * 60);
+        setIsTimerRunning(true);
+        setActiveTab('pomodoro');
+      };
+
+      // Format seconds to MM:SS
+      const formatTime = (secs) => {
+        const m = Math.floor(secs / 60);
+        const s = secs % 60;
+        return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+      };
+
+      return (
+        <div className="relative min-h-screen pb-20 overflow-hidden">
+          {/* Ambient Glowing Background Lights */}
+          <div className="ambient-orb w-[500px] h-[500px] bg-cyan-600 top-[-100px] right-[-100px]"></div>
+          <div className="ambient-orb w-[600px] h-[600px] bg-purple-700 bottom-[-150px] left-[-150px]"></div>
+          <div className="ambient-orb w-[400px] h-[400px] bg-pink-600 top-[40%] left-[30%]"></div>
+
+          {/* 1. WELCOME SPLASH OVERLAY */}
+          {showSplash && (
+            <div className="fixed inset-0 z-50 bg-[#050508] flex flex-col items-center justify-center p-6 transition-opacity duration-700">
+              <div className="relative text-center max-w-2xl mx-auto flex flex-col items-center">
+                {/* Glowing Aura Ring */}
+                <div className="absolute -inset-10 rounded-full bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 opacity-30 blur-2xl animate-spin-slow"></div>
+
+                <div className="relative z-10 animate-welcome-text flex flex-col items-center">
+                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center mb-6 shadow-glow-cyan">
+                    <i className="fa-solid fa-bolt text-4xl text-black"></i>
+                  </div>
+
+                  <h1 className="font-outfit text-6xl md:text-8xl font-black tracking-widest text-gradient-welcome uppercase mb-2">
+                    WELCOME
+                  </h1>
+                  
+                  <p className="text-xl md:text-2xl font-bold text-gray-300 mt-2 tracking-wide">
+                    منصة التخطيط والإنتاجية التفاعلية
+                  </p>
+
+                  <div className="mt-8 flex items-center space-x-2 space-x-reverse text-cyan-400 font-medium text-sm">
+                    <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                    <span>جاري تحميل الخطه الدراسية الذكية...</span>
+                  </div>
+
+                  <button 
+                    onClick={() => setShowSplash(false)}
+                    className="mt-8 px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold tracking-wider text-gray-200 transition"
+                  >
+                    تخطي المقدمة <i className="fa-solid fa-arrow-left mr-2"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* 2. MAIN NAVBAR & HEADER */}
+          <header className="sticky top-0 z-30 glass-panel border-b border-white/10 px-4 md:px-8 py-4">
+            <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+              
+              {/* Logo & Platform Name */}
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 via-purple-500 to-pink-500 p-[2px] shadow-glow-cyan">
+                  <div className="w-full h-full bg-[#080c14] rounded-[10px] flex items-center justify-center">
+                    <i className="fa-solid fa-chart-pie text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400 text-xl"></i>
+                  </div>
+                </div>
+                <div>
+                  <h1 className="text-xl font-extrabold tracking-wide text-white flex items-center gap-2">
+                    منصة التخطيط الذكي
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">التطويري</span>
+                  </h1>
+                  <p className="text-xs text-gray-400 font-outfit">Interactive Study & Project Hub</p>
+                </div>
+              </div>
+
+              {/* Navigation Tabs */}
+              <nav className="flex items-center gap-1 bg-black/40 p-1.5 rounded-2xl border border-white/10 overflow-x-auto max-w-full">
+                <button
+                  onClick={() => setActiveTab('plan')}
+                  className={`px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap ${
+                    activeTab === 'plan' 
+                      ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-black shadow-glow-cyan' 
+                      : 'text-gray-400 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <i className="fa-solid fa-list-check"></i>
+                  <span>خطة المواد</span>
+                </button>
+
+                <button
+                  onClick={() => setActiveTab('schedule')}
+                  className={`px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap ${
+                    activeTab === 'schedule' 
+                      ? 'bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow-glow-purple' 
+                      : 'text-gray-400 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <i className="fa-solid fa-calendar-timeline"></i>
+                  <span>الجدول الزمني</span>
+                </button>
+
+                <button
+                  onClick={() => setActiveTab('pomodoro')}
+                  className={`px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap ${
+                    activeTab === 'pomodoro' 
+                      ? 'bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-glow-magenta' 
+                      : 'text-gray-400 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <i className="fa-solid fa-stopwatch"></i>
+                  <span>مؤقت التركيز</span>
+                  {isTimerRunning && (
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                  )}
+                </button>
+
+                <button
+                  onClick={() => setActiveTab('analytics')}
+                  className={`px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap ${
+                    activeTab === 'analytics' 
+                      ? 'bg-gradient-to-r from-emerald-500 to-teal-600 text-black shadow-glow-emerald' 
+                      : 'text-gray-400 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <i className="fa-solid fa-chart-column"></i>
+                  <span>الإحصائيات</span>
+                </button>
+              </nav>
+
+              {/* Actions & Add Button */}
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setIsAddModalOpen(true)}
+                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-black font-extrabold text-xs md:text-sm shadow-glow-cyan hover:scale-105 active:scale-95 transition flex items-center gap-2"
+                >
+                  <i className="fa-solid fa-plus"></i>
+                  <span>إضافة مهمة</span>
+                </button>
+
+                <button
+                  onClick={handleResetPlan}
+                  title="إعادة ضبط الخطة إلى الافتراضي"
+                  className="p-2.5 rounded-xl bg-white/5 hover:bg-red-500/20 text-gray-400 hover:text-red-400 border border-white/10 transition"
+                >
+                  <i className="fa-solid fa-rotate-right"></i>
+                </button>
+              </div>
+
+            </div>
+          </header>
+
+          {/* 3. HERO OVERVIEW STATS & DASHBOARD */}
+          <main className="max-w-7xl mx-auto px-4 md:px-8 pt-6">
+            
+            {/* Quick Banner Alert for Next Task */}
+            {stats.nextTask && (
+              <div className="mb-6 p-4 rounded-2xl glass-panel border border-cyan-500/30 flex flex-col md:flex-row items-center justify-between gap-4 bg-gradient-to-r from-cyan-950/30 via-slate-900/60 to-purple-950/30">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 border border-cyan-500/30">
+                    <i className="fa-solid fa-bullseye text-lg animate-pulse"></i>
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-bold text-cyan-400 uppercase tracking-wider">المهمة التالية المقترحة</span>
+                    <h4 className="text-sm md:text-base font-bold text-white flex items-center gap-2">
+                      {stats.nextTask.name}
+                      <span className="text-xs px-2 py-0.5 rounded bg-white/10 text-gray-300 font-normal">
+                        ({stats.nextTask.subjectTitle})
+                      </span>
+                    </h4>
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => startTaskTimer(subjects.find(s => s.sections.some(sec => sec.tasks.some(t => t.id === stats.nextTask.id)))?.id, stats.nextTask)}
+                  className="px-4 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 text-xs font-bold transition flex items-center gap-2 shrink-0"
+                >
+                  <i className="fa-solid fa-play text-xs"></i>
+                  <span>بدء مذاكرة المهمة ({stats.nextTask.durationMinutes} دقيقة)</span>
+                </button>
+              </div>
+            )}
+
+            {/* Overall Summary Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+              
+              {/* Progress Ring Card */}
+              <div className="p-5 rounded-2xl glass-panel relative overflow-hidden flex items-center justify-between">
+                <div>
+                  <span className="text-xs text-gray-400 font-medium">معدل الانجاز الكلي</span>
+                  <h3 className="text-3xl font-black text-white mt-1 font-outfit">{stats.percent}%</h3>
+                  <p className="text-xs text-cyan-400 mt-1">
+                    {stats.completed} من أصل {stats.total} مهمة
+                  </p>
+                </div>
+                <div className="relative w-16 h-16 flex items-center justify-center">
+                  <svg className="w-full h-full transform -rotate-90">
+                    <circle cx="32" cy="32" r="26" stroke="rgba(255,255,255,0.1)" strokeWidth="6" fill="transparent" />
+                    <circle 
+                      cx="32" cy="32" r="26" 
+                      stroke="#00f2fe" 
+                      strokeWidth="6" 
+                      fill="transparent" 
+                      strokeDasharray="163.3"
+                      strokeDashoffset={163.3 - (163.3 * stats.percent) / 100}
+                      strokeLinecap="round"
+                      className="transition-all duration-1000 ease-out"
+                    />
+                  </svg>
+                  <i className="fa-solid fa-trophy absolute text-cyan-400 text-sm"></i>
+                </div>
+              </div>
+
+              {/* Tasks Count Card */}
+              <div className="p-5 rounded-2xl glass-panel relative overflow-hidden flex items-center justify-between">
+                <div>
+                  <span className="text-xs text-gray-400 font-medium">المهام المنجزة</span>
+                  <h3 className="text-3xl font-black text-white mt-1 font-outfit">
+                    {stats.completed} <span className="text-sm font-normal text-gray-500">/ {stats.total}</span>
+                  </h3>
+                  <p className="text-xs text-purple-400 mt-1">
+                    متبقي {stats.total - stats.completed} مهمة
+                  </p>
+                </div>
+                <div className="w-12 h-12 rounded-2xl bg-purple-500/20 text-purple-400 border border-purple-500/30 flex items-center justify-center text-xl">
+                  <i className="fa-solid fa-circle-check"></i>
+                </div>
+              </div>
+
+              {/* Total Hours Card */}
+              <div className="p-5 rounded-2xl glass-panel relative overflow-hidden flex items-center justify-between">
+                <div>
+                  <span className="text-xs text-gray-400 font-medium">إجمالي الساعات المخُططة</span>
+                  <h3 className="text-3xl font-black text-white mt-1 font-outfit">{stats.totalHours} <span className="text-sm font-normal text-gray-500">ساعة</span></h3>
+                  <p className="text-xs text-pink-400 mt-1">
+                    موزعة على كافة المواد
+                  </p>
+                </div>
+                <div className="w-12 h-12 rounded-2xl bg-pink-500/20 text-pink-400 border border-pink-500/30 flex items-center justify-center text-xl">
+                  <i className="fa-solid fa-clock"></i>
+                </div>
+              </div>
+
+              {/* Focus Streak / Active Pomodoro Status */}
+              <div className="p-5 rounded-2xl glass-panel relative overflow-hidden flex items-center justify-between">
+                <div>
+                  <span className="text-xs text-gray-400 font-medium">وضع التركيز الحالي</span>
+                  <h3 className="text-xl font-bold text-white mt-1">
+                    {isTimerRunning ? 'مؤقت نشط الأن' : 'خامل'}
+                  </h3>
+                  <p className="text-xs text-emerald-400 mt-1 font-outfit">
+                    {isTimerRunning ? formatTime(pomodoroSeconds) : 'جاهز للبدء'}
+                  </p>
+                </div>
+                <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-xl">
+                  <i className={`fa-solid ${isTimerRunning ? 'fa-fire animate-bounce text-amber-400' : 'fa-brain'}`}></i>
+                </div>
+              </div>
+
+            </div>
+
+            {/* TAB 1: MAIN SUBJECTS PLAN VIEW */}
+            {activeTab === 'plan' && (
+              <div className="space-y-6">
+                
+                {/* Filter Selector */}
+                <div className="flex items-center gap-2 overflow-x-auto pb-2">
+                  <button
+                    onClick={() => setSelectedSubjectId('all')}
+                    className={`px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap border ${
+                      selectedSubjectId === 'all'
+                        ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/50 shadow-glow-cyan'
+                        : 'bg-white/5 text-gray-400 border-white/10 hover:text-white'
+                    }`}
+                  >
+                    عرض الكل ({subjects.length})
+                  </button>
+                  {subjects.map(sub => (
+                    <button
+                      key={sub.id}
+                      onClick={() => setSelectedSubjectId(sub.id)}
+                      className={`px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap border ${
+                        selectedSubjectId === sub.id
+                          ? 'bg-purple-500/20 text-purple-300 border-purple-500/50 shadow-glow-purple'
+                          : 'bg-white/5 text-gray-400 border-white/10 hover:text-white'
+                      }`}
+                    >
+                      <i className={`fa-solid ${sub.icon || 'fa-book'} ml-2`}></i>
+                      {sub.title}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Cards Grid */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {subjects
+                    .filter(sub => selectedSubjectId === 'all' || sub.id === selectedSubjectId)
+                    .map(subject => {
+                      // Calc subject stats
+                      let subTotal = 0;
+                      let subDone = 0;
+                      subject.sections.forEach(s => s.tasks.forEach(t => {
+                        subTotal++;
+                        if (t.completed) subDone++;
+                      }));
+                      const subPercent = subTotal > 0 ? Math.round((subDone / subTotal) * 100) : 0;
+
+                      return (
+                        <div 
+                          key={subject.id} 
+                          className="glass-panel glass-panel-interactive rounded-3xl p-6 relative overflow-hidden flex flex-col justify-between"
+                        >
+                          {/* Subject Header Bar */}
+                          <div>
+                            <div className="flex items-start justify-between gap-4 mb-4">
+                              <div className="flex items-center gap-3">
+                                <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${subject.color} flex items-center justify-center text-white text-xl shadow-lg shrink-0`}>
+                                  <i className={`fa-solid ${subject.icon || 'fa-book'}`}></i>
+                                </div>
+                                <div>
+                                  <span className={`text-[10px] px-2 py-0.5 rounded-full border ${subject.badgeColor} font-bold uppercase tracking-wider`}>
+                                    {subject.category === 'project' ? 'مشروع / فعالية' : 'مادة أكاديمية'}
+                                  </span>
+                                  <h3 className="text-xl font-black text-white tracking-wide mt-1">
+                                    {subject.title}
+                                  </h3>
+                                  <p className="text-xs text-gray-400 font-semibold">{subject.titleAr}</p>
+                                </div>
+                              </div>
+
+                              {/* Progress Pill */}
+                              <div className="text-left">
+                                <span className="text-2xl font-black text-white font-outfit">{subPercent}%</span>
+                                <div className="text-[10px] text-gray-400 font-medium">{subDone}/{subTotal} مكتمل</div>
+                              </div>
+                            </div>
+
+                            {/* Mini Progress Bar */}
+                            <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden mb-6 border border-white/5">
+                              <div 
+                                className={`h-full bg-gradient-to-r ${subject.color} transition-all duration-500`}
+                                style={{ width: `${subPercent}%` }}
+                              ></div>
+                            </div>
+
+                            {/* Sections & Tasks */}
+                            <div className="space-y-5">
+                              {subject.sections.map(section => (
+                                <div key={section.id} className="space-y-2">
+                                  <div className="flex items-center justify-between text-xs font-bold text-gray-400 border-b border-white/5 pb-1">
+                                    <span className="flex items-center gap-2 text-cyan-400">
+                                      <i className="fa-solid fa-layer-group text-[10px]"></i>
+                                      {section.title}
+                                    </span>
+                                    <span className="text-[10px] text-gray-500">{section.tasks.length} مهام</span>
+                                  </div>
+
+                                  <div className="space-y-2">
+                                    {section.tasks.map(task => (
+                                      <div
+                                        key={task.id}
+                                        className={`p-3 rounded-2xl border transition-all duration-200 flex items-center justify-between gap-3 group ${
+                                          task.completed
+                                            ? 'bg-emerald-950/20 border-emerald-500/30 text-gray-400 line-through'
+                                            : 'bg-white/[0.03] border-white/5 hover:border-white/20 text-gray-200'
+                                        }`}
+                                      >
+                                        {/* Checkbox & Task Title */}
+                                        <div className="flex items-center gap-3 flex-1 min-w-0">
+                                          <button
+                                            onClick={() => toggleTaskCompletion(subject.id, task.id)}
+                                            className={`w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition ${
+                                              task.completed
+                                                ? 'bg-emerald-500 border-emerald-400 text-black'
+                                                : 'border-white/20 hover:border-cyan-400 bg-white/5'
+                                            }`}
+                                          >
+                                            {task.completed && <i className="fa-solid fa-check text-xs font-black"></i>}
+                                          </button>
+
+                                          <div className="truncate">
+                                            <p className={`text-sm font-bold truncate ${task.completed ? 'text-gray-500' : 'text-gray-100'}`}>
+                                              {task.name}
+                                            </p>
+                                            {task.notes && (
+                                              <p className="text-[11px] text-gray-400 truncate mt-0.5">
+                                                <i className="fa-regular fa-note-sticky text-[9px] ml-1 text-cyan-400/70"></i>
+                                                {task.notes}
+                                              </p>
+                                            )}
+                                          </div>
+                                        </div>
+
+                                        {/* Task Actions & Metadata */}
+                                        <div className="flex items-center gap-2 shrink-0">
+                                          {/* Duration Badge */}
+                                          <span className="text-[10px] px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-gray-400 font-outfit flex items-center gap-1">
+                                            <i className="fa-regular fa-clock text-[9px]"></i>
+                                            {task.durationMinutes}m
+                                          </span>
+
+                                          {/* Start Timer Button */}
+                                          <button
+                                            onClick={() => startTaskTimer(subject.id, task)}
+                                            title="بدء مؤقت التركيز لهذه المهمة"
+                                            className="w-7 h-7 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/30 text-cyan-400 border border-cyan-500/30 flex items-center justify-center text-xs transition"
+                                          >
+                                            <i className="fa-solid fa-play"></i>
+                                          </button>
+
+                                          {/* Edit Task Button */}
+                                          <button
+                                            onClick={() => setEditingTask({ subjectId: subject.id, sectionId: section.id, task: { ...task } })}
+                                            className="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center text-xs transition opacity-80 group-hover:opacity-100"
+                                          >
+                                            <i className="fa-solid fa-pen"></i>
+                                          </button>
+
+                                          {/* Delete Task */}
+                                          <button
+                                            onClick={() => handleDeleteTask(subject.id, section.id, task.id)}
+                                            className="w-7 h-7 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 flex items-center justify-center text-xs transition opacity-0 group-hover:opacity-100"
+                                          >
+                                            <i className="fa-solid fa-trash-can"></i>
+                                          </button>
+                                        </div>
+
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                        </div>
+                      );
+                    })}
+                </div>
+
+              </div>
+            )}
+
+            {/* TAB 2: SMART DAILY TIMELINE SCHEDULE */}
+            {activeTab === 'schedule' && (
+              <div className="glass-panel rounded-3xl p-6 md:p-8 space-y-6">
+                <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-white/10 pb-6">
+                  <div>
+                    <h2 className="text-2xl font-black text-white flex items-center gap-3">
+                      <i className="fa-solid fa-calendar-week text-purple-400"></i>
+                      الجدول الترتيبي اليومي المٌقترح
+                    </h2>
+                    <p className="text-xs text-gray-400 mt-1">
+                      عرض جميع المهام مرتبة زمنياً وفقاً للوقت المخصص لكل جزء في الخطه
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 font-bold">
+                      تنظيم أوقات المذاكرة
+                    </span>
+                  </div>
+                </div>
+
+                {/* Timeline Grid */}
+                <div className="relative border-r-2 border-purple-500/30 mr-4 md:mr-8 pr-6 space-y-6 py-2">
+                  {subjects.flatMap(s => 
+                    s.sections.flatMap(sec => 
+                      sec.tasks.map(t => ({
+                        ...t,
+                        subjectTitle: s.titleAr || s.title,
+                        sectionTitle: sec.title,
+                        subjectColor: s.color
+                      }))
+                    )
+                  )
+                  .sort((a, b) => (a.startTime || '10:00').localeCompare(b.startTime || '10:00'))
+                  .map((task, idx) => (
+                    <div key={task.id || idx} className="relative group">
+                      
+                      {/* Timeline Dot Indicator */}
+                      <div className={`absolute -right-[31px] top-3 w-4 h-4 rounded-full border-2 ${task.completed ? 'bg-emerald-500 border-black shadow-glow-emerald' : 'bg-purple-500 border-black shadow-glow-purple'} transition`}></div>
+
+                      <div className={`p-4 rounded-2xl glass-panel border transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 ${task.completed ? 'opacity-60 bg-white/[0.01]' : 'hover:border-purple-500/40 bg-white/[0.03]'}`}>
+                        
+                        <div className="flex items-start gap-4">
+                          <div className="text-center shrink-0 min-w-[70px] bg-black/40 p-2 rounded-xl border border-white/10">
+                            <span className="text-sm font-black text-purple-300 font-outfit block">{task.startTime || '10:00'}</span>
+                            <span className="text-[10px] text-gray-400 font-outfit">{task.durationMinutes} دقيقة</span>
+                          </div>
+
+                          <div>
+                            <div className="flex items-center gap-2">
+                              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-white/10 text-cyan-300">
+                                {task.subjectTitle}
+                              </span>
+                              <span className="text-[10px] text-gray-400">
+                                ({task.sectionTitle})
+                              </span>
+                            </div>
+                            <h4 className={`text-base font-bold mt-1 ${task.completed ? 'line-through text-gray-500' : 'text-white'}`}>
+                              {task.name}
+                            </h4>
+                            {task.notes && (
+                              <p className="text-xs text-gray-400 mt-1">{task.notes}</p>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-3 self-end md:self-center shrink-0">
+                          <button
+                            onClick={() => startTaskTimer(task.subjectId, task)}
+                            className="px-3 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/40 text-xs font-bold transition flex items-center gap-1.5"
+                          >
+                            <i className="fa-solid fa-stopwatch text-xs"></i>
+                            <span>بدء الـ Focus</span>
+                          </button>
+                        </div>
+
+                      </div>
+
+                    </div>
+                  ))}
+                </div>
+
+              </div>
+            )}
+
+            {/* TAB 3: POMODORO FOCUS TIMER HUB */}
+            {activeTab === 'pomodoro' && (
+              <div className="glass-panel rounded-3xl p-6 md:p-12 text-center max-w-3xl mx-auto space-y-8 relative overflow-hidden">
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div>
+                  <span className="px-4 py-1.5 rounded-full bg-pink-500/20 text-pink-400 border border-pink-500/30 text-xs font-bold uppercase tracking-wider">
+                    مؤقت التركيز والانجاز (Focus Pomodoro)
+                  </span>
+                  <h2 className="text-3xl font-black text-white mt-3">
+                    {pomodoroTask ? pomodoroTask.name : 'جلسة مذاكرة فائقة التركيز'}
+                  </h2>
+                  <p className="text-xs text-gray-400 mt-1">
+                    اختر وقتاً محدداً، أغلق المشتتات وابدأ في الانجاز والتعلم
+                  </p>
+                </div>
+
+                {/* Big Timer Circle */}
+                <div className="relative w-64 h-64 mx-auto flex items-center justify-center">
+                  <svg className="w-full h-full transform -rotate-90">
+                    <circle cx="128" cy="128" r="110" stroke="rgba(255,255,255,0.05)" strokeWidth="12" fill="transparent" />
+                    <circle 
+                      cx="128" cy="128" r="110" 
+                      stroke="#f107a3" 
+                      strokeWidth="12" 
+                      fill="transparent" 
+                      strokeDasharray="691"
+                      strokeDashoffset={691 - (691 * (pomodoroInitialSeconds - pomodoroSeconds)) / pomodoroInitialSeconds}
+                      strokeLinecap="round"
+                      className="transition-all duration-1000 ease-linear shadow-glow-magenta"
+                    />
+                  </svg>
+                  <div className="absolute flex flex-col items-center">
+                    <span className="text-5xl font-black text-white font-outfit tracking-wider">
+                      {formatTime(pomodoroSeconds)}
+                    </span>
+                    <span className="text-xs text-pink-400 font-bold mt-2">
+                      {isTimerRunning ? 'مستمر الآن...' : 'مُتوقف'}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Preset Duration Selector */}
+                <div className="flex items-center justify-center gap-2">
+                  {[15, 25, 45, 60].map(m => (
+                    <button
+                      key={m}
+                      onClick={() => {
+                        setIsTimerRunning(false);
+                        setPomodoroSeconds(m * 60);
+                        setPomodoroInitialSeconds(m * 60);
+                      }}
+                      className={`px-4 py-2 rounded-xl text-xs font-bold transition border ${
+                        pomodoroInitialSeconds === m * 60
+                          ? 'bg-pink-500 text-white border-pink-400 shadow-glow-magenta'
+                          : 'bg-white/5 text-gray-400 border-white/10 hover:text-white'
+                      }`}
+                    >
+                      {m} دقيقة
+                    </button>
+                  ))}
+                </div>
+
+                {/* Controls */}
+                <div className="flex items-center justify-center gap-4 pt-2">
+                  <button
+                    onClick={() => setIsTimerRunning(!isTimerRunning)}
+                    className={`w-16 h-16 rounded-2xl flex items-center justify-center text-xl font-bold transition shadow-lg ${
+                      isTimerRunning 
+                        ? 'bg-amber-500 text-black shadow-amber-500/30' 
+                        : 'bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-glow-magenta hover:scale-105'
+                    }`}
+                  >
+                    <i className={`fa-solid ${isTimerRunning ? 'fa-pause' : 'fa-play'}`}></i>
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      setIsTimerRunning(false);
+                      setPomodoroSeconds(pomodoroInitialSeconds);
+                    }}
+                    title="إعادة ضبط المؤقت"
+                    className="w-12 h-12 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 flex items-center justify-center text-lg transition"
+                  >
+                    <i className="fa-solid fa-rotate-left"></i>
+                  </button>
+                </div>
+
+              </div>
+            )}
+
+            {/* TAB 4: ANALYTICS & BREAKDOWN */}
+            {activeTab === 'analytics' && (
+              <div className="space-y-6">
+                <div className="glass-panel rounded-3xl p-6 md:p-8">
+                  <h2 className="text-2xl font-black text-white flex items-center gap-3 mb-6">
+                    <i className="fa-solid fa-chart-pie text-emerald-400"></i>
+                    تحليل التقدم لكل مادة ومفهوم
+                  </h2>
+
+                  <div className="space-y-6">
+                    {subjects.map(subject => {
+                      let totalTasks = 0;
+                      let completedTasks = 0;
+                      subject.sections.forEach(s => s.tasks.forEach(t => {
+                        totalTasks++;
+                        if (t.completed) completedTasks++;
+                      }));
+                      const p = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+
+                      return (
+                        <div key={subject.id} className="space-y-2">
+                          <div className="flex items-center justify-between text-sm font-bold text-gray-200">
+                            <span className="flex items-center gap-2">
+                              <i className={`fa-solid ${subject.icon || 'fa-book'} text-cyan-400`}></i>
+                              {subject.title} ({subject.titleAr})
+                            </span>
+                            <span className="font-outfit text-cyan-400">{completedTasks} / {totalTasks} مهمة ({p}%)</span>
+                          </div>
+                          <div className="w-full h-3 bg-white/5 rounded-full overflow-hidden border border-white/10 p-0.5">
+                            <div 
+                              className={`h-full bg-gradient-to-r ${subject.color} rounded-full transition-all duration-700`}
+                              style={{ width: `${p}%` }}
+                            ></div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            )}
+
+          </main>
+
+          {/* 4. TASK EDIT MODAL */}
+          {editingTask && (
+            <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+              <div className="glass-panel rounded-3xl p-6 md:p-8 max-w-lg w-full border border-white/20 space-y-6 shadow-2xl relative">
+                <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                  <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                    <i className="fa-solid fa-pen-to-square text-cyan-400"></i>
+                    تعديل تفاصيل المهمة ووقتها
+                  </h3>
+                  <button onClick={() => setEditingTask(null)} className="text-gray-400 hover:text-white">
+                    <i className="fa-solid fa-xmark text-lg"></i>
+                  </button>
+                </div>
+
+                <form onSubmit={handleSaveEditedTask} className="space-y-4">
+                  <div>
+                    <label className="block text-xs font-bold text-gray-300 mb-1">عنوان المهمة</label>
+                    <input 
+                      type="text" 
+                      value={editingTask.task.name} 
+                      onChange={e => setEditingTask({ ...editingTask, task: { ...editingTask.task, name: e.target.value } })}
+                      className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-cyan-400 focus:outline-none"
+                      required
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-gray-300 mb-1">المدة التقديرية (بالدقائق)</label>
+                      <input 
+                        type="number" 
+                        value={editingTask.task.durationMinutes} 
+                        onChange={e => setEditingTask({ ...editingTask, task: { ...editingTask.task, durationMinutes: Number(e.target.value) } })}
+                        className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-cyan-400 focus:outline-none"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-gray-300 mb-1">وقت البدء المخطط</label>
+                      <input 
+                        type="time" 
+                        value={editingTask.task.startTime || '10:00'} 
+                        onChange={e => setEditingTask({ ...editingTask, task: { ...editingTask.task, startTime: e.target.value } })}
+                        className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-cyan-400 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-gray-300 mb-1">ملاحظات وإرشادات إضافية</label>
+                    <textarea 
+                      rows="3"
+                      value={editingTask.task.notes || ''} 
+                      onChange={e => setEditingTask({ ...editingTask, task: { ...editingTask.task, notes: e.target.value } })}
+                      className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-cyan-400 focus:outline-none"
+                      placeholder="أضف أي تفاصيل تود تذكرها..."
+                    ></textarea>
+                  </div>
+
+                  <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+                    <button
+                      type="button"
+                      onClick={() => setEditingTask(null)}
+                      className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 text-xs font-bold"
+                    >
+                      إلغاء
+                    </button>
+                    <button
+                      type="submit"
+                      className="px-6 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black text-xs font-extrabold shadow-glow-cyan"
+                    >
+                      حفظ التغييرات
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          )}
+
+          {/* 5. ADD NEW TASK MODAL */}
+          {isAddModalOpen && (
+            <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+              <div className="glass-panel rounded-3xl p-6 md:p-8 max-w-lg w-full border border-white/20 space-y-6 shadow-2xl relative">
+                <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                  <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                    <i className="fa-solid fa-plus-circle text-emerald-400"></i>
+                    إضافة مهمة جديدة للخطه
+                  </h3>
+                  <button onClick={() => setIsAddModalOpen(false)} className="text-gray-400 hover:text-white">
+                    <i className="fa-solid fa-xmark text-lg"></i>
+                  </button>
+                </div>
+
+                <form onSubmit={handleCreateTask} className="space-y-4">
+                  <div>
+                    <label className="block text-xs font-bold text-gray-300 mb-1">اختر المادة / المشروع</label>
+                    <select
+                      value={newTaskSubjectId}
+                      onChange={e => setNewTaskSubjectId(e.target.value)}
+                      className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-emerald-400 focus:outline-none"
+                      required
+                    >
+                      <option value="">-- اختر المادة --</option>
+                      {subjects.map(s => (
+                        <option key={s.id} value={s.id}>{s.title} ({s.titleAr})</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-gray-300 mb-1">عنوان المهمة</label>
+                    <input 
+                      type="text" 
+                      value={newTaskName} 
+                      onChange={e => setNewTaskName(e.target.value)}
+                      placeholder="مثال: مذاكرة الشابتر الثالث وتلخيص القوانين"
+                      className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-emerald-400 focus:outline-none"
+                      required
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-gray-300 mb-1">القسم</label>
+                      <select
+                        value={newTaskSectionTitle}
+                        onChange={e => setNewTaskSectionTitle(e.target.value)}
+                        className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-emerald-400 focus:outline-none"
+                      >
+                        <option value="محاضرة">محاضرة</option>
+                        <option value="سكشن">سكشن</option>
+                        <option value="عام">عام</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-gray-300 mb-1">المدة (بالدقائق)</label>
+                      <input 
+                        type="number" 
+                        value={newTaskDuration} 
+                        onChange={e => setNewTaskDuration(e.target.value)}
+                        className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-emerald-400 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-gray-300 mb-1">ملاحظات إضافية</label>
+                    <textarea 
+                      rows="2"
+                      value={newTaskNotes} 
+                      onChange={e => setNewTaskNotes(e.target.value)}
+                      placeholder="ملاحظات توضيحية..."
+                      className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-emerald-400 focus:outline-none"
+                    ></textarea>
+                  </div>
+
+                  <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+                    <button
+                      type="button"
+                      onClick={() => setIsAddModalOpen(false)}
+                      className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 text-xs font-bold"
+                    >
+                      إلغاء
+                    </button>
+                    <button
+                      type="submit"
+                      className="px-6 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-black text-xs font-extrabold shadow-glow-emerald"
+                    >
+                      إضافة المهمة
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          )}
+
+        </div>
+      );
     }
 
-    function resetTimer() {
-      clearInterval(timerInterval);
-      isRunning = false;
-      timeRemaining = isBreakMode ? 5 * 60 : 25 * 60;
-      updateTimerDisplay();
-      document.getElementById('timerBtnText').innerText = 'بدء';
-      document.getElementById('timerBtnIcon').className = 'fa-solid fa-play';
-    }
-
-    function switchTimerMode() {
-      clearInterval(timerInterval);
-      isRunning = false;
-      document.getElementById('timerBtnText').innerText = 'بدء';
-      document.getElementById('timerBtnIcon').className = 'fa-solid fa-play';
-
-      isBreakMode = !isBreakMode;
-      if (isBreakMode) {
-        timeRemaining = 5 * 60;
-        document.getElementById('timerModeBadge').innerText = 'استراحة قهوة ☕';
-        document.getElementById('timerModeBadge').className = 'text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold';
-        document.getElementById('timerMessage').innerText = 'استراحة 5 دقائق لتجديد النشاط.';
-      } else {
-        timeRemaining = 25 * 60;
-        document.getElementById('timerModeBadge').innerText = 'جلسة تركيز';
-        document.getElementById('timerModeBadge').className = 'text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-bold';
-        document.getElementById('timerMessage').innerText = '25 دقيقة تركيز تام بدون مشتتات';
-      }
-      updateTimerDisplay();
-    }
-
-    // THEME TOGGLE
-    const themeToggleBtn = document.getElementById('themeToggleBtn');
-    themeToggleBtn.addEventListener('click', () => {
-      if (document.documentElement.classList.contains('dark')) {
-        document.documentElement.classList.remove('dark');
-        appState.theme = 'light';
-      } else {
-        document.documentElement.classList.add('dark');
-        appState.theme = 'dark';
-      }
-      saveState();
-    });
-
-    // INITIALIZATION
-    window.onload = function () {
-      loadState();
-
-      // Set Theme
-      if (appState.theme === 'dark' || (!appState.theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark');
-      }
-
-      // Restore notes
-      if (appState.generalNotes) {
-        const gn = document.getElementById('generalNotes');
-        if (gn) gn.value = appState.generalNotes;
-      }
-
-      if (appState.subjectNotes) {
-        document.querySelectorAll('.subject-note-input').forEach(input => {
-          const key = input.getAttribute('data-subject');
-          if (appState.subjectNotes[key]) {
-            input.value = appState.subjectNotes[key];
-          }
-        });
-      }
-
-      updateAllProgress();
-      updateTimerDisplay();
-    };
+    // Render App
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
   </script>
 </body>
 </html>
