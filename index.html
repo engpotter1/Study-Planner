@@ -1,1463 +1,1656 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>منصة التخطيط والإنتاجية الذكية | Smart Plan Hub</title>
-
-  <!-- Google Fonts: Cairo & Outfit -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية علوم البيانات والذكاء الاصطناعي | منصة المراجعة التفاعلية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            cairo: ['Cairo', 'sans-serif'],
-            outfit: ['Outfit', 'sans-serif'],
+            sans: ['Cairo', 'sans-serif'],
+            mono: ['Fira Code', 'monospace'],
           },
           colors: {
-            cyber: {
-              black: '#050508',
-              card: '#0b0f19',
-              glass: 'rgba(15, 23, 42, 0.75)',
-              border: 'rgba(255, 255, 255, 0.08)',
-              cyan: '#00f2fe',
-              purple: '#7f00ff',
-              magenta: '#f107a3',
-              emerald: '#00f5a0',
-              amber: '#ffb703'
-            }
-          },
-          boxShadow: {
-            'glow-cyan': '0 0 20px rgba(0, 242, 254, 0.35)',
-            'glow-purple': '0 0 20px rgba(127, 0, 255, 0.35)',
-            'glow-magenta': '0 0 20px rgba(241, 7, 163, 0.35)',
-            'glow-emerald': '0 0 20px rgba(0, 245, 160, 0.35)',
-          },
-          animation: {
-            'pulse-fast': 'pulse 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-            'float': 'float 6s ease-in-out infinite',
-            'glow-sweep': 'glowSweep 3s linear infinite',
-            'spin-slow': 'spin 12s linear infinite'
-          },
-          keyframes: {
-            float: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-12px)' },
-            },
-            glowSweep: {
-              '0%': { backgroundPosition: '0% 50%' },
-              '100%': { backgroundPosition: '200% 50%' }
-            }
+            slateDark: '#0f172a',
           }
         }
       }
     }
   </script>
-
-  <!-- React & Babel Standalone Libraries -->
-  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-
-  <!-- Canvas Confetti Library -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
   <style>
     body {
       font-family: 'Cairo', sans-serif;
-      background-color: #050508;
-      color: #f3f4f6;
-      overflow-x: hidden;
+      background-color: #f8fafc;
+      color: #0f172a;
     }
-    
-    /* Custom Scrollbar */
+    .code-font {
+      font-family: 'Fira Code', monospace;
+      direction: ltr;
+      text-align: left;
+    }
+    .ltr-inline {
+      direction: ltr;
+      unicode-bidi: embed;
+      font-family: 'Fira Code', monospace;
+    }
+    /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #080c14;
+      background: #f1f5f9;
     }
     ::-webkit-scrollbar-thumb {
-      background: #1f293d;
-      border-radius: 4px;
+      background: #cbd5e1;
+      border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #00f2fe;
+      background: #94a3b8;
     }
-
-    /* Glassmorphism Effect */
-    .glass-panel {
-      background: rgba(13, 17, 28, 0.7);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .tab-btn {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
-
-    .glass-panel-interactive {
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    .fade-in {
+      animation: fadeIn 0.35s ease-out;
     }
-    .glass-panel-interactive:hover {
-      border-color: rgba(0, 242, 254, 0.4);
-      transform: translateY(-3px);
-      box-shadow: 0 10px 30px -10px rgba(0, 242, 254, 0.2);
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-
-    /* Text Gradient */
-    .text-gradient-cyan {
-      background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .flow-arrow::after {
+      content: "←";
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #94a3b8;
     }
-
-    .text-gradient-purple {
-      background: linear-gradient(135deg, #b827fc 0%, #2c67f2 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .text-gradient-welcome {
-      background: linear-gradient(90deg, #00f2fe, #7f00ff, #f107a3, #00f5a0, #00f2fe);
-      background-size: 300% 100%;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: glowSweep 4s linear infinite;
-    }
-
-    /* Ambient Orb Backgrounds */
-    .ambient-orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(100px);
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.25;
-    }
-
-    /* Intro Overlay Animations */
-    @keyframes welcomeZoom {
-      0% { opacity: 0; transform: scale(0.6) translateY(20px); filter: blur(10px); }
-      50% { opacity: 1; transform: scale(1.05) translateY(0); filter: blur(0px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px); }
-    }
-    
-    .animate-welcome-text {
-      animation: welcomeZoom 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    @media (max-width: 768px) {
+      .flow-arrow::after {
+        content: "↓";
+      }
     }
   </style>
 </head>
-<body class="min-h-screen bg-[#050508] text-gray-100 antialiased selection:bg-cyan-500 selection:text-black">
+<body class="min-h-screen flex flex-col">
 
-  <div id="root"></div>
+  <!-- Top Sticky Navbar & Progress Tracker -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center text-white font-black text-xl shadow-md">
+            DS
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
+              منصة المراجعة التفاعلية: <span class="text-indigo-600">Data Science & AI</span>
+            </h1>
+            <p class="text-xs text-slate-500 font-medium">
+              شرح مبسط باللهجة المصرية + محاكاة الأكواد + <span class="ltr-inline text-slate-700 font-semibold">Orange Data Mining</span>
+            </p>
+          </div>
+        </div>
 
-  <script type="text/babel">
-    const { useState, useEffect, useRef, useMemo } = React;
+        <!-- Progress & Score Pill -->
+        <div class="flex flex-wrap items-center gap-3 bg-slate-100 px-3.5 py-2 rounded-2xl border border-slate-200">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-slate-600">تقدم المذاكرة:</span>
+            <div class="w-24 sm:w-32 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-500" style="width: 17%"></div>
+            </div>
+            <span id="progress-text" class="text-xs font-extrabold text-indigo-700">1/6</span>
+          </div>
+          <div class="h-4 w-px bg-slate-300"></div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-bold text-slate-600">درجة الاختبار:</span>
+            <span id="header-score" class="px-2 py-0.5 text-xs font-extrabold rounded-lg bg-amber-100 text-amber-800">0 / 18</span>
+          </div>
+        </div>
+      </div>
 
-    // --- Audio Sound Synthesis Utilities (Web Audio API) ---
-    const createAudioContext = () => {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      return AudioCtx ? new AudioCtx() : null;
-    };
+      <!-- Navigation Tabs -->
+      <nav class="mt-3 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="nav-tabs">
+        <button onclick="switchTab('fundamentals')" data-tab="fundamentals" class="tab-btn active-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap bg-indigo-600 text-white shadow-sm">
+          <span>🧭</span>
+          <span>1. الخريطة والأساسيات</span>
+        </button>
+        <button onclick="switchTab('numpy')" data-tab="numpy" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-cyan-50 hover:text-cyan-700">
+          <span>🔢</span>
+          <span>2. مكتبة NumPy</span>
+        </button>
+        <button onclick="switchTab('pandas')" data-tab="pandas" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
+          <span>🐼</span>
+          <span>3. مكتبة Pandas</span>
+        </button>
+        <button onclick="switchTab('viz')" data-tab="viz" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-700">
+          <span>📊</span>
+          <span>4. الرسم البياني</span>
+        </button>
+        <button onclick="switchTab('orange')" data-tab="orange" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700">
+          <span>🍊</span>
+          <span>5. Orange والمشروع</span>
+        </button>
+        <button onclick="switchTab('quiz')" data-tab="quiz" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap bg-purple-100 text-purple-800 hover:bg-purple-200 border border-purple-200">
+          <span>🎯</span>
+          <span>6. بنك الأسئلة والاختبار</span>
+        </button>
+      </nav>
+    </div>
+  </header>
 
-    const playChimeSound = (type = 'check') => {
-      try {
-        const ctx = createAudioContext();
-        if (!ctx) return;
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
-        osc.connect(gain);
-        gain.connect(ctx.destination);
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: BIG PICTURE & FUNDAMENTALS (INDIGO/VIOLET THEME)           -->
+    <!-- ===================================================================== -->
+    <section id="tab-fundamentals" class="tab-content fade-in space-y-8">
+      <!-- Hero Banner -->
+      <div class="rounded-3xl bg-gradient-to-l from-indigo-700 via-violet-700 to-purple-800 text-white p-6 sm:p-8 shadow-lg relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-indigo-100 text-xs font-bold mb-3">
+            الوحدة الأولى • فهم الصورة الكبيرة والأساسيات النظرية
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black mb-3">
+            إزاي المنهج كله بيركب على بعضه؟ (قصة المطبخ والبيانات!)
+          </h2>
+          <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+            أهلاً بيك يا بطل! تخيل إنك <strong>شيف في مطعم كبير</strong>، والبيانات هي الخضار واللحمة اللي جاية من السوق. كل أداة في المنهج ليها دور محدد بتسلمه للي بعدها عشان نطلع في الآخر بقرار ذكي أو رسمة بتتكلم لوحدها.
+          </p>
+        </div>
+      </div>
 
-        if (type === 'check') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(523.25, now); // C5
-          osc.frequency.exponentialRampToValueAtTime(1046.50, now + 0.15); // C6
-          gain.gain.setValueAtTime(0.15, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-          osc.start(now);
-          osc.stop(now + 0.3);
-        } else if (type === 'complete') {
-          // Play a triumphant short arpeggio
-          [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
-            const o = ctx.createOscillator();
-            const g = ctx.createGain();
-            o.connect(g);
-            g.connect(ctx.destination);
-            o.frequency.setValueAtTime(freq, now + idx * 0.08);
-            g.gain.setValueAtTime(0.2, now + idx * 0.08);
-            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.4);
-            o.start(now + idx * 0.08);
-            o.stop(now + idx * 0.08 + 0.4);
-          });
-        }
-      } catch (e) {
-        console.log("Audio feedback error", e);
-      }
-    };
+      <!-- Interactive Big Picture Pipeline -->
+      <div class="bg-white rounded-3xl p-6 border border-indigo-100 shadow-sm">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+          <h3 class="text-xl font-extrabold text-indigo-950 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center">🗺️</span>
+            الخريطة الكبيرة التفاعلية (اضغط على أي خطوة عشان تفهم دورها)
+          </h3>
+          <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">اضغط للاستكشاف</span>
+        </div>
 
-    // --- Default Plan Data Extracted Directly from the User's Image ---
-    const INITIAL_PLAN_DATA = [
-      {
-        id: 'data-science',
-        title: 'Intro to Data Science',
-        titleAr: 'مقدمة في علم البيانات',
-        category: 'academic',
-        color: 'from-cyan-500 to-blue-600',
-        badgeColor: 'border-cyan-500/40 text-cyan-400 bg-cyan-500/10',
-        icon: 'fa-brain',
-        sections: [
-          {
-            id: 'ds-sec-1',
-            title: 'سكشن',
-            tasks: [
-              { id: 'ds-t1', name: 'مذاكرة الصور (Images)', completed: false, durationMinutes: 45, date: '', startTime: '10:00', priority: 'high', notes: 'التركيز على المعالجة وتصنيف الصور' },
-              { id: 'ds-t2', name: 'مذاكرة العملي (Practical)', completed: false, durationMinutes: 60, date: '', startTime: '11:00', priority: 'high', notes: 'تطبيق أودية بايثون والمكتبات' },
-              { id: 'ds-t3', name: 'مذاكرة الشرح (Explanation)', completed: false, durationMinutes: 40, date: '', startTime: '12:30', priority: 'medium', notes: 'مراجعة المفاهيم النظرية' }
-            ]
-          },
-          {
-            id: 'ds-sec-2',
-            title: 'محاضرة',
-            tasks: [
-              { id: 'ds-t4', name: 'متابعة ومذاكرة المحاضرة', completed: false, durationMinutes: 50, date: '', startTime: '14:00', priority: 'medium', notes: 'تلخيص النقاط الرئيسية' }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'computer-security',
-        title: 'Computer Security',
-        titleAr: 'أمن المعلومات والحاسوب',
-        category: 'academic',
-        color: 'from-purple-500 to-indigo-600',
-        badgeColor: 'border-purple-500/40 text-purple-400 bg-purple-500/10',
-        icon: 'fa-shield-halved',
-        sections: [
-          {
-            id: 'cs-sec-1',
-            title: 'سكشن',
-            tasks: [
-              { id: 'cs-t1', name: 'مذاكرة لغات التشفير (Encryption Languages)', completed: false, durationMinutes: 60, date: '', startTime: '09:00', priority: 'high', notes: 'خوارزميات التشفير المتقدمة والخوارزميات الكلاسيكية' }
-            ]
-          },
-          {
-            id: 'cs-sec-2',
-            title: 'محاضرة',
-            tasks: [
-              { id: 'cs-t2', name: 'Chapter 1: مذاكرة + حل أسئلة', completed: false, durationMinutes: 45, date: '', startTime: '10:30', priority: 'high', notes: 'أساسيات أمن البيانات والتشفير' },
-              { id: 'cs-t3', name: 'Chapter 2: مذاكرة + حل أسئلة', completed: false, durationMinutes: 45, date: '', startTime: '11:30', priority: 'high', notes: 'التشفير متماثل المفتاح Symmetric' },
-              { id: 'cs-t4', name: 'Chapter 3: مذاكرة + حل أسئلة', completed: false, durationMinutes: 50, date: '', startTime: '13:00', priority: 'medium', notes: 'التشفير غير المتماثل Asymmetric & RSA' },
-              { id: 'cs-t5', name: 'Chapter 4: مذاكرة + حل أسئلة', completed: false, durationMinutes: 50, date: '', startTime: '14:15', priority: 'medium', notes: 'التوقيع الرقمي والبروتوكولات Security Protocols' }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'electronic',
-        title: 'Electronic',
-        titleAr: 'الإلكترونيات',
-        category: 'academic',
-        color: 'from-pink-500 to-rose-600',
-        badgeColor: 'border-pink-500/40 text-pink-400 bg-pink-500/10',
-        icon: 'fa-microchip',
-        sections: [
-          {
-            id: 'el-sec-1',
-            title: 'سكشن',
-            tasks: [
-              { id: 'el-t1', name: 'مذاكرة كل شرح نانسي', completed: false, durationMinutes: 75, date: '', startTime: '10:00', priority: 'high', notes: 'مراجعة مذكرات وتمارين نانسي الكاملة' }
-            ]
-          },
-          {
-            id: 'el-sec-2',
-            title: 'محاضرة',
-            tasks: [
-              { id: 'el-t2', name: 'د. أحمد بشير - Chapter 1', completed: false, durationMinutes: 40, date: '', startTime: '11:30', priority: 'high', notes: '' },
-              { id: 'el-t3', name: 'د. أحمد بشير - Chapter 2', completed: false, durationMinutes: 40, date: '', startTime: '12:30', priority: 'high', notes: '' },
-              { id: 'el-t4', name: 'د. أحمد بشير - Chapter 3', completed: false, durationMinutes: 45, date: '', startTime: '14:00', priority: 'medium', notes: '' },
-              { id: 'el-t5', name: 'د. أحمد بشير - Chapter 4', completed: false, durationMinutes: 45, date: '', startTime: '15:00', priority: 'medium', notes: '' },
-              { id: 'el-t6', name: 'د. سامح - Intro + Chapter 1', completed: false, durationMinutes: 50, date: '', startTime: '16:00', priority: 'medium', notes: 'المقدمة والشابتر الأول' }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'os',
-        title: 'OS (Operating Systems)',
-        titleAr: 'نظم التشغيل',
-        category: 'academic',
-        color: 'from-emerald-500 to-teal-600',
-        badgeColor: 'border-emerald-500/40 text-emerald-400 bg-emerald-500/10',
-        icon: 'fa-terminal',
-        sections: [
-          {
-            id: 'os-sec-1',
-            title: 'سكشن',
-            tasks: [
-              { id: 'os-t1', name: 'مذاكرة وإعادة الأكواد من تاني (خاص)', completed: false, durationMinutes: 60, date: '', startTime: '09:30', priority: 'high', notes: 'كتابة الأكواد بنفسي والتحقق من المخرجات' }
-            ]
-          },
-          {
-            id: 'os-sec-2',
-            title: 'محاضرة',
-            tasks: [
-              { id: 'os-t2', name: 'حل بنك الأسئلة + مذاكرة محاضرة الأسبوع الفائت', completed: false, durationMinutes: 80, date: '', startTime: '11:00', priority: 'high', notes: 'حل التمارين ومراجعة خوارزميات التجدولة' }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'probability',
-        title: 'Probability',
-        titleAr: 'الاحتمالات والإحصاء',
-        category: 'academic',
-        color: 'from-amber-500 to-orange-600',
-        badgeColor: 'border-amber-500/40 text-amber-400 bg-amber-500/10',
-        icon: 'fa-dice',
-        sections: [
-          {
-            id: 'prob-sec-1',
-            title: 'الفصول والدروس',
-            tasks: [
-              { id: 'pr-t1', name: 'Chapter 1: الأساسيات وقوانين الاحتمال', completed: false, durationMinutes: 45, date: '', startTime: '13:00', priority: 'high', notes: 'قوانين الاحتمال الشرطي وتوزيع بايز' },
-              { id: 'pr-t2', name: 'Chapter 2: المتغيرات العشوائية والتوزيعات', completed: false, durationMinutes: 50, date: '', startTime: '14:00', priority: 'high', notes: 'التوزيعات المنفصلة والمتصلة' },
-              { id: 'pr-t3', name: 'Chapter 3: التوقع والتباين وتطبيقات', completed: false, durationMinutes: 55, date: '', startTime: '15:15', priority: 'medium', notes: 'حساب Expectation & Variance' }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'projects-events',
-        title: 'المشاريع والفعاليات (Projects & Events)',
-        titleAr: 'تطوير الموقع والمؤتمر',
-        category: 'project',
-        color: 'from-fuchsia-500 to-purple-700',
-        badgeColor: 'border-fuchsia-500/40 text-fuchsia-400 bg-fuchsia-500/10',
-        icon: 'fa-laptop-code',
-        sections: [
-          {
-            id: 'proj-sec-1',
-            title: 'Website Project',
-            tasks: [
-              { id: 'p-t1', name: 'إنجاز جزء من الموقع (Website Component)', completed: false, durationMinutes: 90, date: '', startTime: '16:00', priority: 'high', notes: 'برمجة واجهة المستخدم وربط الخدمات' }
-            ]
-          },
-          {
-            id: 'proj-sec-2',
-            title: 'المؤتمر (Conference)',
-            tasks: [
-              { id: 'p-t2', name: 'عمل وتجهيز البرزنتيشن علشان المؤتمر', completed: false, durationMinutes: 60, date: '', startTime: '18:00', priority: 'high', notes: 'تصميم الشرائح وإعداد الإلقاء والتحضير' }
-            ]
-          }
-        ]
-      }
-    ];
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3 items-center" id="pipeline-nodes">
+          <button onclick="selectPipelineNode(0)" class="pipeline-btn p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50 text-right transition-all shadow-sm">
+            <div class="text-2xl mb-1">🧠</div>
+            <div class="font-extrabold text-indigo-900 text-sm ltr-inline">AI / ML / DS</div>
+            <div class="text-xs text-indigo-700 mt-1">تحديد الهدف ونوع المشكلة</div>
+          </button>
 
-    // Main App Component
-    function App() {
-      // Load stored subjects or default
-      const [subjects, setSubjects] = useState(() => {
-        try {
-          const saved = localStorage.getItem('smart_plan_hub_data_v2');
-          return saved ? JSON.parse(saved) : INITIAL_PLAN_DATA;
-        } catch (e) {
-          return INITIAL_PLAN_DATA;
+          <button onclick="selectPipelineNode(1)" class="pipeline-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-cyan-400 text-right transition-all">
+            <div class="text-2xl mb-1">⚡</div>
+            <div class="font-extrabold text-slate-900 text-sm ltr-inline">NumPy</div>
+            <div class="text-xs text-slate-500 mt-1">الموتور الرياضي والمصفوفات</div>
+          </button>
+
+          <button onclick="selectPipelineNode(2)" class="pipeline-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-400 text-right transition-all">
+            <div class="text-2xl mb-1">📊</div>
+            <div class="font-extrabold text-slate-900 text-sm ltr-inline">Pandas</div>
+            <div class="text-xs text-slate-500 mt-1">تنظيم الجداول وتنظيفها</div>
+          </button>
+
+          <button onclick="selectPipelineNode(3)" class="pipeline-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-amber-400 text-right transition-all">
+            <div class="text-2xl mb-1">🎨</div>
+            <div class="font-extrabold text-slate-900 text-sm ltr-inline">Matplotlib & Seaborn</div>
+            <div class="text-xs text-slate-500 mt-1">الرسومات البيانية والإحصائية</div>
+          </button>
+
+          <button onclick="selectPipelineNode(4)" class="pipeline-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-rose-400 text-right transition-all">
+            <div class="text-2xl mb-1">🍊</div>
+            <div class="font-extrabold text-slate-900 text-sm ltr-inline">Orange Data Mining</div>
+            <div class="text-xs text-slate-500 mt-1">تحليل بصري بدون كود</div>
+          </button>
+        </div>
+
+        <!-- Pipeline Details Box -->
+        <div id="pipeline-detail" class="mt-5 p-5 rounded-2xl bg-gradient-to-r from-indigo-50 to-violet-50 border border-indigo-200">
+          <div class="flex items-start gap-3">
+            <span class="text-3xl">🧠</span>
+            <div>
+              <h4 class="font-extrabold text-indigo-950 text-base">1. المفاهيم النظرية (<span class="ltr-inline">AI / ML / Data Science</span>)</h4>
+              <p class="text-sm text-slate-700 mt-1 leading-relaxed">
+                دي <strong>البوصلة</strong> بتاعتك قبل ما تكتب سطر كود واحد! بتحدد إنت عايز تعمل إيه بالبيانات: هل بتحللها عشان تاخد قرار (<span class="ltr-inline font-semibold">Data Science</span>)، ولا بتدرب نموذج يتوقع فئة (<span class="ltr-inline font-semibold">Classification</span>) ولا يتوقع رقم (<span class="ltr-inline font-semibold">Regression</span>)؟
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI vs ML vs Data Science Cards -->
+      <div>
+        <h3 class="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-violet-100 text-violet-700 flex items-center justify-center">⚖️</span>
+          الفرق الجوهري بين الثلاثة الكبار (<span class="ltr-inline">AI vs ML vs Data Science</span>)
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- AI -->
+          <div class="bg-white rounded-3xl p-6 border-t-4 border-indigo-600 shadow-sm hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-lg bg-indigo-100 text-indigo-800 font-bold text-xs ltr-inline">Artificial Intelligence (AI)</span>
+              <span class="text-2xl">🤖</span>
+            </div>
+            <h4 class="font-extrabold text-lg text-slate-900 mb-2">الذكاء الاصطناعي (المظلة الكبيرة)</h4>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              معناه نخلي الكمبيوتر يقوم بمهام محتاجة ذكاء بشري في العادي (زي فهم الكلام، التعرف على الصور، واتخاذ القرارات).
+            </p>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-1.5">
+              <div><strong class="text-indigo-700">أمثلة:</strong> <span class="ltr-inline">ChatGPT</span>، السيارات ذاتية القيادة.</div>
+            </div>
+          </div>
+
+          <!-- ML -->
+          <div class="bg-white rounded-3xl p-6 border-t-4 border-purple-600 shadow-sm hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-lg bg-purple-100 text-purple-800 font-bold text-xs ltr-inline">Machine Learning (ML)</span>
+              <span class="text-2xl">🧬</span>
+            </div>
+            <h4 class="font-extrabold text-lg text-slate-900 mb-2">تعلم الآلة (جزء من الـ AI)</h4>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              الكمبيوتر بيتعلم من البيانات ويكتشف الأنماط لوحده <strong>بدون برمجة قواعد ثابتة (<span class="ltr-inline">if-else</span>)</strong>.
+            </p>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-1.5">
+              <div><strong class="text-purple-700">مثال:</strong> تصنيف الإيميل إلى <span class="ltr-inline">Spam</span> أو <span class="ltr-inline">Not Spam</span>.</div>
+              <div><strong class="text-purple-700">الأدوات:</strong> <span class="ltr-inline font-semibold">scikit-learn, TensorFlow</span></div>
+            </div>
+          </div>
+
+          <!-- Data Science -->
+          <div class="bg-white rounded-3xl p-6 border-t-4 border-fuchsia-600 shadow-sm hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-lg bg-fuchsia-100 text-fuchsia-800 font-bold text-xs ltr-inline">Data Science</span>
+              <span class="text-2xl">🔬</span>
+            </div>
+            <h4 class="font-extrabold text-lg text-slate-900 mb-2">علم البيانات (استخراج القرارات)</h4>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              جمع البيانات وتنظيفها وتحليلها وعرضها لاستخراج معلومات تساعد في اتخاذ قرارات صحيحة.
+            </p>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-1.5">
+              <div><strong class="text-fuchsia-700">مثال:</strong> تحليل بيانات ودرجات الطلاب.</div>
+              <div><strong class="text-fuchsia-700">الأدوات:</strong> <span class="ltr-inline font-semibold">Python, Pandas, Matplotlib</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Types of AI -->
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+        <h3 class="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center">🚀</span>
+          أنواع الذكاء الاصطناعي (<span class="ltr-inline">Types of AI</span>)
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-extrabold text-emerald-900 ltr-inline">1. Narrow AI (Weak AI)</span>
+              <span class="px-2 py-0.5 text-[11px] font-bold bg-emerald-600 text-white rounded-full">موجود فعلياً اليوم ✅</span>
+            </div>
+            <p class="text-sm text-emerald-900/90 leading-relaxed">
+              ذكاء متخصص في <strong>مهمة واحدة محددة</strong>، وهو <strong>النوع الوحيد الموجود فعلياً النهاردة</strong> (زي <span class="ltr-inline font-semibold">ChatGPT</span> أو أنظمة التوصية).
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-extrabold text-amber-900 ltr-inline">2. General AI (AGI)</span>
+              <span class="px-2 py-0.5 text-[11px] font-bold bg-amber-600 text-white rounded-full">لم يتحقق بعد ⏳</span>
+            </div>
+            <p class="text-sm text-amber-900/90 leading-relaxed">
+              ذكاء بمستوى مرونة عقل الإنسان يقدر يتعلم وينفذ كل المهام البشرية بنفس الكفاءة.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-extrabold text-rose-900 ltr-inline">3. Super AI (ASI)</span>
+              <span class="px-2 py-0.5 text-[11px] font-bold bg-rose-600 text-white rounded-full">افتراضي حالياً 🔮</span>
+            </div>
+            <p class="text-sm text-rose-900/90 leading-relaxed">
+              ذكاء خارق يتجاوز قدرات وذكاء البشر في كل المجالات (مجرد تصور افتراضي حالياً).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Classification vs Regression Trainer -->
+      <div class="bg-white rounded-3xl p-6 border-2 border-indigo-200 shadow-sm">
+        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-4 rounded-2xl mb-5">
+          <h3 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
+            <span>🎯</span>
+            القاعدة الذهبية: <span class="ltr-inline">Classification vs Regression</span>
+          </h3>
+          <p class="text-sm text-indigo-100 mt-1">
+            <strong class="text-amber-300 ltr-inline">Classification</strong> = توقع فئة أو كلمة (<span class="ltr-inline">Predict a Class</span>) &nbsp;|&nbsp;
+            <strong class="text-emerald-300 ltr-inline">Regression</strong> = توقع رقم مستمر (<span class="ltr-inline">Predict a Number</span>)
+          </p>
+        </div>
+
+        <p class="text-sm font-bold text-slate-700 mb-3">
+          جرب بنفسك! اضغط على أي مثال من أمثلة المنهج وشوف هو <span class="ltr-inline text-indigo-600">Classification</span> ولا <span class="ltr-inline text-emerald-600">Regression</span> وليه:
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4" id="cr-examples">
+          <button onclick="checkCR(0)" class="cr-btn p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-xs sm:text-sm font-bold text-slate-800 transition-all">
+            📧 إيميل <span class="ltr-inline">Spam / Not Spam</span>
+          </button>
+          <button onclick="checkCR(1)" class="cr-btn p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 text-xs sm:text-sm font-bold text-slate-800 transition-all">
+            🏠 سعر منزل (<span class="ltr-inline">House Price</span>)
+          </button>
+          <button onclick="checkCR(2)" class="cr-btn p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-xs sm:text-sm font-bold text-slate-800 transition-all">
+            🎓 طالب <span class="ltr-inline">Pass / Fail</span>
+          </button>
+          <button onclick="checkCR(3)" class="cr-btn p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 text-xs sm:text-sm font-bold text-slate-800 transition-all">
+            🌡️ درجة الحرارة (<span class="ltr-inline">Temperature</span>)
+          </button>
+          <button onclick="checkCR(4)" class="cr-btn p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-xs sm:text-sm font-bold text-slate-800 transition-all">
+            🐱 صورة <span class="ltr-inline">Cat / Dog</span>
+          </button>
+          <button onclick="checkCR(5)" class="cr-btn p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 text-xs sm:text-sm font-bold text-slate-800 transition-all">
+            💰 راتب موظف (<span class="ltr-inline">Salary</span>)
+          </button>
+          <button onclick="checkCR(6)" class="cr-btn p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-xs sm:text-sm font-bold text-slate-800 transition-all">
+            ❤️ ملف <span class="ltr-inline">heart.csv (0 أو 1)</span>
+          </button>
+          <button onclick="checkCR(7)" class="cr-btn p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 text-xs sm:text-sm font-bold text-slate-800 transition-all">
+            📈 <span class="ltr-inline">Performance Index</span>
+          </button>
+        </div>
+
+        <div id="cr-result" class="p-4 rounded-2xl bg-slate-100 border border-slate-200 text-sm text-slate-700">
+          👆 اختر أي بطاقة من فوق عشان تظهرلك الإجابة والتفسير!
+        </div>
+      </div>
+
+      <!-- Data Science Lifecycle Interactive Stepper -->
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+        <h3 class="text-xl font-extrabold text-slate-900 mb-2 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center">🔄</span>
+          دورة حياة علم البيانات (<span class="ltr-inline">Data Science Lifecycle</span>) بالترتيب
+        </h3>
+        <p class="text-xs text-slate-500 mb-5">احفظ الترتيب الـ 7 خطوات دول بالظبط لأنهم سؤال أساسي في الامتحان:</p>
+
+        <div class="space-y-3" id="lifecycle-list">
+          <!-- Populated cleanly with interactive expandable cards -->
+          <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 flex items-start gap-3">
+            <span class="w-8 h-8 rounded-full bg-indigo-600 text-white font-black text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h4 class="font-extrabold text-indigo-950">جمع البيانات (<span class="ltr-inline">Data Collection</span>)</h4>
+              <p class="text-sm text-slate-700 mt-0.5">تجميع البيانات الخام من مصادر مختلفة أو تحميلها من منصات زي <span class="ltr-inline font-semibold text-indigo-700">Kaggle</span>.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-violet-50/70 border border-violet-200 flex items-start gap-3">
+            <span class="w-8 h-8 rounded-full bg-violet-600 text-white font-black text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h4 class="font-extrabold text-violet-950">معالجة البيانات (<span class="ltr-inline">Data Preprocessing</span>)</h4>
+              <p class="text-sm text-slate-700 mt-0.5">تنظيف البيانات وإزالة الصفوف المكررة (<span class="ltr-inline">Duplicates</span>) وعلاج القيم المفقودة (<span class="ltr-inline font-semibold text-rose-600">NaN</span>).</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-200 flex items-start gap-3">
+            <span class="w-8 h-8 rounded-full bg-purple-600 text-white font-black text-sm flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h4 class="font-extrabold text-purple-950">تحليل البيانات الاستكشافي (<span class="ltr-inline">EDA - Exploratory Data Analysis</span>)</h4>
+              <p class="text-sm text-slate-700 mt-0.5">استكشاف الأنماط والعلاقات بين الأعمدة عن طريق الإحصائيات والرسومات البيانية.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-fuchsia-50/70 border border-fuchsia-200 flex items-start gap-3">
+            <span class="w-8 h-8 rounded-full bg-fuchsia-600 text-white font-black text-sm flex items-center justify-center shrink-0">4</span>
+            <div>
+              <h4 class="font-extrabold text-fuchsia-950">تحديد المشكلة (<span class="ltr-inline">Problem Definition</span>)</h4>
+              <p class="text-sm text-slate-700 mt-0.5">تحديد الهدف بدقة: هل المسألة <span class="ltr-inline font-semibold">Classification</span> أم <span class="ltr-inline font-semibold">Regression</span>؟</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 flex items-start gap-3">
+            <span class="w-8 h-8 rounded-full bg-blue-600 text-white font-black text-sm flex items-center justify-center shrink-0">5</span>
+            <div>
+              <h4 class="font-extrabold text-blue-950">بناء النموذج (<span class="ltr-inline">Model Building</span>)</h4>
+              <p class="text-sm text-slate-700 mt-0.5">اختيار وتدريب خوارزميات <span class="ltr-inline font-semibold">ML</span> على البيانات النظيفة.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200 flex items-start gap-3">
+            <span class="w-8 h-8 rounded-full bg-teal-600 text-white font-black text-sm flex items-center justify-center shrink-0">6</span>
+            <div>
+              <h4 class="font-extrabold text-teal-950">تقييم النموذج (<span class="ltr-inline">Model Evaluation</span>)</h4>
+              <p class="text-sm text-slate-700 mt-0.5">قياس دقة وأداء النموذج والتأكد من إنه بيتوقع صح على بيانات جديدة.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex items-start gap-3">
+            <span class="w-8 h-8 rounded-full bg-emerald-600 text-white font-black text-sm flex items-center justify-center shrink-0">7</span>
+            <div>
+              <h4 class="font-extrabold text-emerald-950">نشر النموذج (<span class="ltr-inline">Deployment</span>)</h4>
+              <p class="text-sm text-slate-700 mt-0.5">وضعه في تطبيق أو نظام ذكي حقيقي مع وجود مراجعة وتحسين مستمر (<span class="ltr-inline font-semibold text-emerald-700">Feedback Loop</span>).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: NUMPY (CYAN/BLUE THEME)                                    -->
+    <!-- ===================================================================== -->
+    <section id="tab-numpy" class="tab-content hidden fade-in space-y-8">
+      <!-- Banner -->
+      <div class="rounded-3xl bg-gradient-to-l from-cyan-700 via-blue-700 to-sky-800 text-white p-6 sm:p-8 shadow-lg">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-cyan-100 text-xs font-bold mb-3">
+          الوحدة الثانية • المعالجة الرقمية السريعة
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black mb-2">
+          مكتبة <span class="ltr-inline">NumPy</span> (جميع الأكواد والنواتج)
+        </h2>
+        <p class="text-cyan-100 text-sm sm:text-base leading-relaxed">
+          مكتبة <span class="ltr-inline font-bold">NumPy</span> هي الأساس اللي اتبنت عليه مكتبة <span class="ltr-inline">Pandas</span>. بتتعامل مع المصفوفات (<span class="ltr-inline">Arrays</span>) بسرعة خارقة. جرب تختبر نفسك في كل كود بالضغط على زر <strong>"توقع / إظهار الناتج"</strong>!
+        </p>
+      </div>
+
+      <!-- 1. Creation & Placeholders -->
+      <div class="bg-white rounded-3xl p-6 border border-cyan-100 shadow-sm space-y-5">
+        <h3 class="text-xl font-extrabold text-cyan-950 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-cyan-100 text-cyan-700 flex items-center justify-center">1</span>
+          الاستيراد وإنشاء المصفوفات الجاهزة (<span class="ltr-inline">Creation & Placeholders</span>)
+        </h3>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Card A -->
+          <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slate-50">
+            <div class="px-4 py-2.5 bg-slate-900 text-slate-200 flex items-center justify-between text-xs">
+              <span class="font-bold text-cyan-400">إنشاء مصفوفات 1D و 2D</span>
+              <button onclick="copyCode(this)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition">نسخ الكود</button>
+            </div>
+            <pre class="code-font p-4 text-xs sm:text-sm text-emerald-300 bg-slate-950 overflow-x-auto">import numpy as np
+
+a = np.array([1, 2, 3])  # 1D Array
+b = np.array([[1.5, 2, 3], [4, 5, 6]], dtype=float)  # 2D (2x3)</pre>
+            <div class="p-4 text-xs sm:text-sm text-slate-700 space-y-1">
+              <p>• المصفوفة <span class="ltr-inline font-bold">a</span> هي صف واحد (أحادية البعد <span class="ltr-inline">1D</span>) فيها 3 عناصر.</p>
+              <p>• المصفوفة <span class="ltr-inline font-bold">b</span> ثنائية الأبعاد (<span class="ltr-inline">2D</span>) مكونة من <strong>صفين × 3 أعمدة</strong> وكل أرقامها عشرية (<span class="ltr-inline">float</span>).</p>
+            </div>
+          </div>
+
+          <!-- Card B: Placeholders -->
+          <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slate-50">
+            <div class="px-4 py-2.5 bg-slate-900 text-slate-200 flex items-center justify-between text-xs">
+              <span class="font-bold text-cyan-400">المصفوفات الجاهزة (<span class="ltr-inline">Placeholders</span>)</span>
+              <button onclick="copyCode(this)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition">نسخ الكود</button>
+            </div>
+            <pre class="code-font p-4 text-xs sm:text-sm text-sky-300 bg-slate-950 overflow-x-auto">np.arange(5)
+np.arange(0, 11, 2)
+np.linspace(1, 2, 9)
+np.zeros((2, 3))
+np.ones((4, 5))
+np.random.randint(20, 50, 10)</pre>
+            <div class="p-4">
+              <button onclick="toggleReveal('np-out-1')" class="w-full py-2 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs transition">
+                👁️ إظهار / إخفاء النواتج والشرح
+              </button>
+              <div id="np-out-1" class="hidden mt-3 p-3 rounded-xl bg-white border border-cyan-200 text-xs space-y-2">
+                <div><span class="ltr-inline font-bold text-cyan-800">np.arange(5)</span> ← <span class="ltr-inline bg-slate-100 px-1.5 py-0.5 rounded">array([0, 1, 2, 3, 4])</span> (النهاية 5 غير مشمولة).</div>
+                <div><span class="ltr-inline font-bold text-cyan-800">np.arange(0, 11, 2)</span> ← <span class="ltr-inline bg-slate-100 px-1.5 py-0.5 rounded">array([0, 2, 4, 6, 8, 10])</span> (البداية 0، النهاية 11 غير مشمولة، الخطوة 2).</div>
+                <div><span class="ltr-inline font-bold text-cyan-800">np.linspace(1, 2, 9)</span> ← <span class="ltr-inline bg-slate-100 px-1.5 py-0.5 rounded">[1., 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875, 2.]</span> (9 أعداد متساوية البعد و<strong>النهاية 2 مشمولة</strong>!).</div>
+                <div><span class="ltr-inline font-bold text-cyan-800">np.zeros((2, 3))</span> ← مصفوفة أصفار مقاس 2×3.</div>
+                <div><span class="ltr-inline font-bold text-cyan-800">np.ones((4, 5))</span> ← مصفوفة آحاد مقاس 4×5.</div>
+                <div><span class="ltr-inline font-bold text-cyan-800">np.random.randint(20, 50, 10)</span> ← 10 أعداد صحيحة عشوائية بين 20 و 49.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Inspecting & Manipulating -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Inspecting -->
+        <div class="bg-white rounded-3xl p-6 border border-blue-100 shadow-sm">
+          <h3 class="text-lg font-extrabold text-blue-950 mb-3 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-sm">2</span>
+            فحص المصفوفة (<span class="ltr-inline">Inspecting</span>)
+          </h3>
+          <div class="rounded-2xl overflow-hidden border border-slate-200 mb-3">
+            <pre class="code-font p-4 text-xs sm:text-sm text-amber-300 bg-slate-950 overflow-x-auto">a.shape       # (3,)
+len(b)        # 2  (عدد الصفوف فقط!)
+b.ndim        # 2  (عدد الأبعاد)
+b.size        # 6  (إجمالي عدد العناصر)
+b.dtype.name  # 'float64'
+b.astype(int) # [[1, 2, 3], [4, 5, 6]]</pre>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+            <strong>⚠️ تركة امتحان:</strong> الدالة <span class="ltr-inline font-bold">b.astype(int)</span> بتحول الأرقام العشرية لأعداد صحيحة عن طريق <strong>حذف الجزء العشري بدون تقريب</strong> (يعني <span class="ltr-inline">1.5</span> بتبقى <span class="ltr-inline">1</span> مش <span class="ltr-inline">2</span>!).
+          </div>
+        </div>
+
+        <!-- Manipulating -->
+        <div class="bg-white rounded-3xl p-6 border border-blue-100 shadow-sm">
+          <h3 class="text-lg font-extrabold text-blue-950 mb-3 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-sm">3</span>
+            تعديل المصفوفات (<span class="ltr-inline">Manipulating</span>)
+          </h3>
+          <div class="rounded-2xl overflow-hidden border border-slate-200 mb-3">
+            <pre class="code-font p-4 text-xs sm:text-sm text-cyan-300 bg-slate-950 overflow-x-auto">np.insert(a, 1, 5)  # [1, 5, 2, 3]
+np.delete(a, 1)     # [1, 3]
+b.reshape(3, 2)     # [[1.5, 2.], [3., 4.], [5., 6.]]
+np.append(a, b)     # [1., 2., 3., 1.5, 2., 3., 4., 5., 6.]</pre>
+          </div>
+          <div class="p-3.5 rounded-xl bg-cyan-50 border border-cyan-200 text-xs text-cyan-950 leading-relaxed space-y-1">
+            <p>• دوال التعديل <strong>تُرجع مصفوفة جديدة ولا تُعدّل الأصلية</strong> (تظل <span class="ltr-inline">a</span> الأصلية <span class="ltr-inline">[1, 2, 3]</span>).</p>
+            <p>• <span class="ltr-inline font-bold">reshape(3, 2)</span> بيشترط ثبات عدد العناصر الكلي (6 عناصر).</p>
+            <p>• <span class="ltr-inline font-bold">np.append(a, b)</span> بيدمج المصفوفتين ويسطح الناتج لمصفوفة <span class="ltr-inline">1D</span>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Indexing, Slicing, Math & Stats -->
+      <div class="bg-white rounded-3xl p-6 border border-cyan-100 shadow-sm space-y-5">
+        <h3 class="text-xl font-extrabold text-cyan-950 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-cyan-100 text-cyan-700 flex items-center justify-center">4</span>
+          الفهرسة والتقطيع والعمليات الحسابية والإحصائية
+        </h3>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Indexing & Slicing -->
+          <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slate-50">
+            <div class="px-4 py-2.5 bg-slate-900 text-cyan-400 font-bold text-xs flex justify-between items-center">
+              <span>الفهرسة والتقطيع (<span class="ltr-inline">Indexing & Slicing</span>)</span>
+              <button onclick="copyCode(this)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition">نسخ الكود</button>
+            </div>
+            <pre class="code-font p-4 text-xs sm:text-sm text-emerald-300 bg-slate-950 overflow-x-auto">a[1]        # 2
+b[1, 1]     # 5.0  (صف 1 عمود 1)
+a[0:2]      # [1, 2]
+b[:, 0:2]   # كل الصفوف وأول عمودين
+b[:1]       # الصف الأول فقط: [[1.5, 2., 3.]]
+a[a &lt; 2]    # [1]  (Boolean Indexing)</pre>
+          </div>
+
+          <!-- Math & Stats -->
+          <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slate-50">
+            <div class="px-4 py-2.5 bg-slate-900 text-cyan-400 font-bold text-xs flex justify-between items-center">
+              <span>العمليات الحسابية والإحصائية (<span class="ltr-inline">Broadcasting & Stats</span>)</span>
+              <button onclick="copyCode(this)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition">نسخ الكود</button>
+            </div>
+            <pre class="code-font p-4 text-xs sm:text-sm text-purple-300 bg-slate-950 overflow-x-auto">a + b  # Broadcasting: [[2.5, 4., 6.], [5., 7., 9.]]
+b - a  # [[0.5, 0., 0.], [3., 3., 3.]]
+np.multiply(b, a)  # [[1.5, 4., 9.], [4., 10., 18.]]
+np.sqrt(b) ; np.sin(b) ; np.log(b)
+
+# الإحصاء:
+a.sum()       # 6
+b.min()       # 1.5
+b.max()       # 6.0
+b.mean()      # 3.5833
+np.median(b)  # 3.5
+b.std()       # 1.592</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: PANDAS (EMERALD/TEAL THEME)                                -->
+    <!-- ===================================================================== -->
+    <section id="tab-pandas" class="tab-content hidden fade-in space-y-8">
+      <!-- Banner -->
+      <div class="rounded-3xl bg-gradient-to-l from-emerald-700 via-teal-700 to-green-800 text-white p-6 sm:p-8 shadow-lg">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-emerald-100 text-xs font-bold mb-3">
+          الوحدة الثالثة • تنظيم الجداول وتنظيف البيانات
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black mb-2">
+          مكتبة <span class="ltr-inline">Pandas</span> (الجداول وتنظيف البيانات)
+        </h2>
+        <p class="text-emerald-100 text-sm sm:text-base leading-relaxed">
+          مبنية فوق <span class="ltr-inline font-bold">NumPy</span>، وبتنظم بياناتك في عمود واحد (<span class="ltr-inline font-bold">Series 1D</span>) أو جدول كامل (<span class="ltr-inline font-bold">DataFrame 2D</span>). هنا هنتعلم إزاي نقرأ <span class="ltr-inline font-bold">grades.csv</span> ونعالج القيم الناقصة والتكرار!
+        </p>
+      </div>
+
+      <!-- Series vs DataFrame -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl p-6 border border-emerald-100 shadow-sm">
+          <h3 class="text-lg font-extrabold text-emerald-950 mb-3">
+            1. عمود واحد: <span class="ltr-inline text-emerald-700">pd.Series (1D)</span>
+          </h3>
+          <pre class="code-font p-4 rounded-2xl text-xs sm:text-sm text-emerald-300 bg-slate-950 overflow-x-auto mb-3">import pandas as pd
+
+s = pd.Series([3, 5, 7, 4], index=['a', 'b', 'c', 'd'])
+s['b']      # 5
+s['a'] = 6  # تعديل قيمة
+pd.Series({'Mon': True, 'Tue': False})
+pd.Series(120, index=np.arange(1, 11))</pre>
+          <p class="text-xs text-slate-600">الـ <span class="ltr-inline font-bold">Series</span> عبارة عن عمود واحد ليه فهرس (<span class="ltr-inline">Index</span>) تقدر تسميه بحروف أو أرقام.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-emerald-100 shadow-sm">
+          <h3 class="text-lg font-extrabold text-emerald-950 mb-3">
+            2. جدول كامل: <span class="ltr-inline text-emerald-700">pd.DataFrame (2D)</span>
+          </h3>
+          <pre class="code-font p-4 rounded-2xl text-xs sm:text-sm text-sky-300 bg-slate-950 overflow-x-auto mb-3">data = {
+  'Country': ['Egypt', 'India', 'Brazil'],
+  'Capital': ['Cairo', 'Delhi', 'Brasilia'],
+  'Population': [12054122, 1301710354, 2078472541]
+}
+df = pd.DataFrame(data, columns=['Country', 'Capital', 'Population'])</pre>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border border-slate-200 rounded-lg overflow-hidden ltr-inline">
+              <thead class="bg-emerald-700 text-white">
+                <tr>
+                  <th class="p-2">Index</th>
+                  <th class="p-2">Country</th>
+                  <th class="p-2">Capital</th>
+                  <th class="p-2">Population</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr><td class="p-2 font-bold">0</td><td class="p-2">Egypt</td><td class="p-2">Cairo</td><td class="p-2">12,054,122</td></tr>
+                <tr><td class="p-2 font-bold">1</td><td class="p-2">India</td><td class="p-2">Delhi</td><td class="p-2">1,301,710,354</td></tr>
+                <tr><td class="p-2 font-bold">2</td><td class="p-2">Brazil</td><td class="p-2">Brasilia</td><td class="p-2">2,078,472,541</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exploring grades.csv & loc vs iloc -->
+      <div class="bg-white rounded-3xl p-6 border border-emerald-100 shadow-sm space-y-5">
+        <h3 class="text-xl font-extrabold text-emerald-950">
+          3. قراءة الملفات والاستكشاف (<span class="ltr-inline">grades.csv</span>) والفرق الحاسم بين <span class="ltr-inline">loc</span> و <span class="ltr-inline">iloc</span>
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs sm:text-sm">
+            <h4 class="font-extrabold text-slate-900">📂 استكشاف ملف <span class="ltr-inline text-emerald-700">grades.csv</span>:</h4>
+            <ul class="space-y-1.5 text-slate-700">
+              <li>• القراءة: <span class="ltr-inline bg-white px-1.5 py-0.5 rounded border">df = pd.read_csv('grades.csv')</span> أو للإكسل <span class="ltr-inline bg-white px-1.5 py-0.5 rounded border">pd.read_excel('grades-xlsx.xlsx')</span>.</li>
+              <li>• الأبعاد والأعمدة: <span class="ltr-inline font-bold">df.shape</span> ← <span class="ltr-inline">(51, 3)</span> | <span class="ltr-inline font-bold">df.columns</span> ← <span class="ltr-inline">['exam', 'student_id', 'grade']</span>.</li>
+              <li>• <span class="ltr-inline font-bold">df.head()</span> (أول 5 صفوف) | <span class="ltr-inline font-bold">df.tail()</span> (آخر 5 صفوف).</li>
+              <li>• <span class="ltr-inline font-bold">df.info()</span>: يوضح الأنواع وعدد القيم غير الفارغة (<span class="ltr-inline">exam: 51, student_id: 51, grade: 48 non-null</span> ← يعني فيه <strong>3 قيم مفقودة NaN</strong> في الصفوف <span class="ltr-inline">5, 14, 23</span>).</li>
+              <li>• <span class="ltr-inline font-bold">df.describe()</span>: ملخص إحصائي (<span class="ltr-inline">count, mean, std, min, 25%, 50%, 75%, max</span>).</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3 text-xs sm:text-sm">
+            <h4 class="font-extrabold text-emerald-950">⚔️ الفرق الحاسم بين <span class="ltr-inline">loc</span> و <span class="ltr-inline">iloc</span>:</h4>
+            <div class="p-3 rounded-xl bg-white border border-emerald-200">
+              <div class="font-extrabold text-emerald-800 ltr-inline">df.loc[[0], ['Country']] → 'Egypt'</div>
+              <p class="text-slate-700 mt-1">يعتمد على <strong>الاسم (<span class="ltr-inline">Label</span>)</strong> وفي التقطيع <strong>النهاية مشمولة</strong>.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-emerald-200">
+              <div class="font-extrabold text-teal-800 ltr-inline">df.iloc[[0], [0]] → 'Egypt'</div>
+              <p class="text-slate-700 mt-1">يعتمد على <strong>الموقع الرقمي (<span class="ltr-inline">Position</span>)</strong> وفي التقطيع <strong>النهاية غير مشمولة</strong>.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-emerald-200">
+              <div class="font-extrabold text-blue-800 ltr-inline">df[df['Population'] > 130000000]</div>
+              <p class="text-slate-700 mt-1"><span class="ltr-inline font-semibold">Boolean Indexing</span>: يجلب <span class="ltr-inline font-bold">India</span> و <span class="ltr-inline font-bold">Brazil</span>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Data Cleaning Simulator -->
+      <div class="bg-white rounded-3xl p-6 border-2 border-emerald-300 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-xl font-extrabold text-emerald-950 flex items-center gap-2">
+              <span>🧹</span>
+              محاكي تنظيف البيانات التفاعلي (تطبيق عملي على <span class="ltr-inline">grades.csv</span>)
+            </h3>
+            <p class="text-xs text-slate-600 mt-1">
+              اكتشاف المفقود بـ <span class="ltr-inline font-bold">df.isnull().sum()</span> والتكرار بـ <span class="ltr-inline font-bold">df.duplicated().sum()</span>. جرب طرق العلاج وشوف الأرقام بتتغير إزاي:
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-5">
+          <button onclick="simulateClean('raw')" id="clean-btn-raw" class="clean-sim-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-white shadow">
+            1. البيانات الأصلية (بها NaN)
+          </button>
+          <button onclick="simulateClean('dropna')" id="clean-btn-dropna" class="clean-sim-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-100 text-rose-800 hover:bg-rose-200">
+            2. الحذف: df.dropna()
+          </button>
+          <button onclick="simulateClean('mean')" id="clean-btn-mean" class="clean-sim-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-100 text-amber-800 hover:bg-amber-200">
+            3. المتوسط: fillna(mean)
+          </button>
+          <button onclick="simulateClean('interpolate')" id="clean-btn-interpolate" class="clean-sim-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-100 text-emerald-800 hover:bg-emerald-200">
+            4. التعويض الخطي: interpolate(method='linear')
+          </button>
+        </div>
+
+        <div id="clean-explanation" class="mb-4 p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-xs sm:text-sm text-slate-800">
+          الجدول ده بيعرض الصفوف اللي فيها قيم مفقودة (<span class="ltr-inline font-bold text-rose-600">NaN</span>) في ملف <span class="ltr-inline font-bold">grades.csv</span> (الصفوف رقم 5 و 14 و 23). اضغط على أي طريقة تنظيف فوق عشان تشوف النتيجة!
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-center border border-slate-200 rounded-xl overflow-hidden ltr-inline">
+            <thead class="bg-slate-900 text-white">
+              <tr>
+                <th class="p-2.5">Row Index</th>
+                <th class="p-2.5">الدرجة السابقة (Before)</th>
+                <th class="p-2.5">قيمة grade الحالية</th>
+                <th class="p-2.5">الدرجة التالية (After)</th>
+                <th class="p-2.5">ملاحظة الحساب</th>
+              </tr>
+            </thead>
+            <tbody id="clean-table-body" class="divide-y divide-slate-200 bg-white">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-4 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-900 flex flex-wrap items-center justify-between gap-2">
+          <span><strong>حذف التكرار (<span class="ltr-inline">Duplicates</span>):</strong> نعد التكرار بـ <span class="ltr-inline bg-white px-1.5 py-0.5 rounded border">df.duplicated().sum()</span> ونحذفه نهائياً بـ <span class="ltr-inline bg-white px-1.5 py-0.5 rounded border">df = df.drop_duplicates()</span>.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: MATPLOTLIB & SEABORN (AMBER/ORANGE THEME)                  -->
+    <!-- ===================================================================== -->
+    <section id="tab-viz" class="tab-content hidden fade-in space-y-8">
+      <!-- Banner -->
+      <div class="rounded-3xl bg-gradient-to-l from-amber-600 via-orange-600 to-red-600 text-white p-6 sm:p-8 shadow-lg">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-100 text-xs font-bold mb-3">
+          الوحدة الرابعة • تحويل الأرقام لرسومات ناطقة
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black mb-2">
+          الرسم البياني (<span class="ltr-inline">Matplotlib & Seaborn</span>)
+        </h2>
+        <p class="text-amber-100 text-sm sm:text-base leading-relaxed">
+          العين بتفهم الرسمة أسرع من 1000 رقم في جدول. هنا هنفرق بين أنواع الرسومات في <span class="ltr-inline font-bold">Matplotlib</span>، والرسومات الإحصائية المتقدمة في <span class="ltr-inline font-bold">Seaborn</span>!
+        </p>
+      </div>
+
+      <!-- 4 Core Matplotlib Charts -->
+      <div class="bg-white rounded-3xl p-6 border border-amber-100 shadow-sm">
+        <h3 class="text-xl font-extrabold text-amber-950 mb-4">
+          1. أنواع الرسومات الأساسية في <span class="ltr-inline text-orange-600">Matplotlib</span> (<span class="ltr-inline text-xs text-slate-500">import matplotlib.pyplot as plt</span>)
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+            <div class="text-2xl mb-2">📈</div>
+            <div class="font-extrabold text-amber-950 ltr-inline text-sm mb-1">plt.plot(x, y)</div>
+            <span class="inline-block px-2 py-0.5 text-[11px] font-bold bg-amber-200 text-amber-900 rounded mb-2">رسم خطي (Line Plot)</span>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              لتتبع <strong>التغير عبر الزمن</strong> (مثل درجات حرارة القاهرة والسادات خلال 7 أيام).
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-orange-50/70 border border-orange-200">
+            <div class="text-2xl mb-2">✨</div>
+            <div class="font-extrabold text-orange-950 ltr-inline text-sm mb-1">plt.scatter(x, y)</div>
+            <span class="inline-block px-2 py-0.5 text-[11px] font-bold bg-orange-200 text-orange-900 rounded mb-2">رسم مبعثر (Scatter)</span>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              لمعرفة <strong>العلاقة والارتباط</strong> بين متغيرين رقميين.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-yellow-50/70 border border-yellow-200">
+            <div class="text-2xl mb-2">📊</div>
+            <div class="font-extrabold text-yellow-950 ltr-inline text-sm mb-1">plt.bar(x, y)</div>
+            <span class="inline-block px-2 py-0.5 text-[11px] font-bold bg-yellow-200 text-yellow-900 rounded mb-2">رسم بالأعمدة (Bar)</span>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              لمقارنة قيم بين <strong>فئات منفصلة</strong>.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-red-50/70 border border-red-200">
+            <div class="text-2xl mb-2">📶</div>
+            <div class="font-extrabold text-red-950 ltr-inline text-sm mb-1">plt.hist(my_data, bins=5)</div>
+            <span class="inline-block px-2 py-0.5 text-[11px] font-bold bg-red-200 text-red-900 rounded mb-2">مدرج تكراري (Histogram)</span>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              يقسم البيانات الرقمية المستمرة إلى <strong>فترات (<span class="ltr-inline">bins</span>)</strong> ويعد التكرار جوه كل فترة.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customization & Subplots Code -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-extrabold text-slate-900">تخصيص الرسمة (القاهرة vs السادات)</h4>
+            <button onclick="copyCode(this)" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">نسخ الكود</button>
+          </div>
+          <pre class="code-font p-4 rounded-2xl text-xs text-amber-300 bg-slate-950 overflow-x-auto">%matplotlib inline
+plt.plot(df_cairo['Day'], df_cairo['Temperature'], label='Cairo', marker='s', ls='--')
+plt.plot(df_sadat['Day'], df_sadat['Temperature'], label='Sadat', c='r')
+plt.xlabel('Days of the week')
+plt.ylabel('Temperature in cel.')
+plt.title('Temperature Degrees in cairo')
+plt.legend()
+plt.show()</pre>
+          <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+            • <span class="ltr-inline font-bold">marker='s'</span>: علامة مربع عند كل نقطة | <span class="ltr-inline font-bold">ls='--'</span>: خط متقطع | <span class="ltr-inline font-bold">c='r'</span>: لون أحمر | <span class="ltr-inline font-bold">plt.legend()</span>: إظهار مفتاح الرسمة.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-extrabold text-slate-900">الرسومات المتعددة (<span class="ltr-inline">Subplots</span>) وحفظ الصورة</h4>
+            <button onclick="copyCode(this)" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">نسخ الكود</button>
+          </div>
+          <pre class="code-font p-4 rounded-2xl text-xs text-emerald-300 bg-slate-950 overflow-x-auto">figure, axes = plt.subplots(1, 2, figsize=(10, 5))
+axes[0].plot(df_sadat['Day'], df_sadat['Temperature'])
+axes[0].set_title('Temperature Degrees in Sadat')
+axes[1].plot(df_cairo['Day'], df_cairo['Temperature'])
+axes[1].set_title('Temperature Degrees in Cairo')
+plt.savefig('temp.png')  # قبل show() دائماً!
+plt.show()</pre>
+          <div class="mt-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 font-bold">
+            🚨 قاعدة امتحان ذهبية: يجب استدعاء <span class="ltr-inline">plt.savefig('temp.png')</span> <u>قبل</u> <span class="ltr-inline">plt.show()</span> حتى لا تُحفظ صورة فارغة!
+          </div>
+        </div>
+      </div>
+
+      <!-- Seaborn Statistical Plots -->
+      <div class="bg-white rounded-3xl p-6 border border-orange-100 shadow-sm space-y-4">
+        <h3 class="text-xl font-extrabold text-orange-950">
+          2. مكتبة <span class="ltr-inline text-orange-600">Seaborn</span> الإحصائية (<span class="ltr-inline text-xs text-slate-500">import seaborn as sns</span>)
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="font-extrabold text-slate-900 ltr-inline text-sm mb-1">sns.boxplot(x='exam', y='grade', data=df)</div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              يعرض ملخص الـ 5 أرقام (<span class="ltr-inline font-semibold">Min, Q1 25%, Median 50%, Q3 75%, Max</span>) ويكشف بوضوح <strong>القيم الشاذة (<span class="ltr-inline text-rose-600 font-bold">Outliers</span>)</strong> مثل درجة <span class="ltr-inline font-bold">60</span>.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="font-extrabold text-slate-900 ltr-inline text-sm mb-1">sns.violinplot(x='exam', y='grade', data=df)</div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              يعرض <strong>كثافة التوزيع (<span class="ltr-inline font-semibold">KDE</span>)</strong> من الجانبين مع <span class="ltr-inline font-semibold">Box Plot</span> داخلي.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="font-extrabold text-slate-900 ltr-inline text-sm mb-1">sns.regplot(x='exam', y='grade', data=df)</div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              يرسم نقاط مبعثرة + <strong>خط الانحدار (<span class="ltr-inline font-semibold">Regression Line</span>)</strong> + ظل يمثل <strong>مجال الثقة (<span class="ltr-inline font-semibold">Confidence Interval</span>)</strong>.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-300">
+            <div class="font-extrabold text-amber-950 ltr-inline text-sm mb-1">sns.heatmap(df.corr(), annot=True)</div>
+            <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+              خريطة الارتباط (من <span class="ltr-inline font-bold">-1</span> إلى <span class="ltr-inline font-bold">+1</span>).
+              <br><span class="text-rose-700 font-extrabold">⚠️ تحذير:</span> لا تستخدم <span class="ltr-inline font-bold">sns.heatmap(df)</span> على البيانات الخام لأن اختلاف مقياس الأرقام يجعل الألوان بلا معنى!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5: ORANGE DATA MINING & PROJECT DATASETS (ROSE/PINK THEME)    -->
+    <!-- ===================================================================== -->
+    <section id="tab-orange" class="tab-content hidden fade-in space-y-8">
+      <!-- Banner -->
+      <div class="rounded-3xl bg-gradient-to-l from-rose-600 via-pink-600 to-purple-700 text-white p-6 sm:p-8 shadow-lg">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-rose-100 text-xs font-bold mb-3">
+          الوحدة الخامسة • التحليل البصري بدون كود + ملفات البيانات العملية
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black mb-2">
+          برنامج <span class="ltr-inline">Orange Data Mining</span> والمشروع العملي
+        </h2>
+        <p class="text-rose-100 text-sm sm:text-base leading-relaxed">
+          برنامج <span class="ltr-inline font-bold">Orange</span> بيخليك تبني مسار تحليل كامل (<span class="ltr-inline">Workflow</span>) عن طريق سحب الأدوات (<span class="ltr-inline">Widgets</span>) وتوصيلها ببعض بالماوس، وكل أداة فيه بتقابل كود في بايثون!
+        </p>
+      </div>
+
+      <!-- Orange Workflow Mapping -->
+      <div class="bg-white rounded-3xl p-6 border border-rose-100 shadow-sm">
+        <h3 class="text-xl font-extrabold text-rose-950 mb-4 flex items-center gap-2">
+          <span>🍊</span>
+          مسار العمل في <span class="ltr-inline">Orange Workflow</span> ومقابله في <span class="ltr-inline">Python</span>
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center mb-6">
+          <div class="p-4 rounded-2xl bg-rose-50 border-2 border-rose-300 text-center">
+            <div class="text-3xl mb-1">📁</div>
+            <div class="font-extrabold text-rose-950 ltr-inline">1. File Widget</div>
+            <div class="text-xs text-rose-700 mt-1">يقابل: <span class="ltr-inline font-bold bg-white px-2 py-0.5 rounded border">pd.read_csv()</span></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-pink-50 border-2 border-pink-300 text-center">
+            <div class="text-3xl mb-1">📋</div>
+            <div class="font-extrabold text-pink-950 ltr-inline">2. Data Table Widget</div>
+            <div class="text-xs text-pink-700 mt-1">يقابل: <span class="ltr-inline font-bold bg-white px-2 py-0.5 rounded border">df.head()</span></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-purple-50 border-2 border-purple-300 text-center">
+            <div class="text-3xl mb-1">📊</div>
+            <div class="font-extrabold text-purple-950 ltr-inline">3. Visualization Widgets</div>
+            <div class="text-xs text-purple-700 mt-1">
+              <span class="ltr-inline font-semibold">Scatter Plot / Box Plot / Distributions (Histogram) / Bar Plot</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Iris Dataset Visual Insight -->
+        <div class="p-5 rounded-2xl bg-gradient-to-r from-rose-50 via-pink-50 to-indigo-50 border border-rose-200 flex flex-col md:flex-row items-center gap-6">
+          <div class="flex-1 space-y-2">
+            <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold">تطبيق Iris Dataset في Orange</span>
+            <h4 class="text-lg font-extrabold text-slate-900">
+              إزاي <span class="ltr-inline text-rose-700">Scatter Plot</span> بيفصل أنواع الزهور بصرياً؟
+            </h4>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              لما نرسم <span class="ltr-inline font-bold bg-white px-1.5 py-0.5 rounded border">petal length</span> على محور <span class="ltr-inline font-bold">X</span> و <span class="ltr-inline font-bold bg-white px-1.5 py-0.5 rounded border">petal width</span> على محور <span class="ltr-inline font-bold">Y</span>، بنلاقي إن نوع الزهرة <span class="ltr-inline font-extrabold text-rose-700">Iris-setosa</span> بيتفصل بصرياً في <strong>مجموعة مستقلة تماماً</strong> بعيد عن <span class="ltr-inline font-semibold">Versicolor</span> و <span class="ltr-inline font-semibold">Virginica</span>!
+            </p>
+          </div>
+
+          <!-- Mini Visual Diagram of Iris Separation -->
+          <div class="w-full md:w-72 bg-white p-4 rounded-2xl border border-slate-200 shadow-inner">
+            <div class="text-[11px] font-bold text-slate-500 text-center mb-2 ltr-inline">petal width (Y) vs petal length (X)</div>
+            <svg viewBox="0 0 220 140" class="w-full h-32">
+              <!-- Axes -->
+              <line x1="25" y1="115" x2="205" y2="115" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="25" y1="15" x2="25" y2="115" stroke="#94a3b8" stroke-width="1.5"/>
+              <!-- Setosa Cluster (Bottom Left - Isolated) -->
+              <circle cx="45" cy="95" r="4" fill="#e11d48"/>
+              <circle cx="52" cy="98" r="4" fill="#e11d48"/>
+              <circle cx="48" cy="90" r="4" fill="#e11d48"/>
+              <circle cx="58" cy="92" r="4" fill="#e11d48"/>
+              <circle cx="42" cy="101" r="4" fill="#e11d48"/>
+              <rect x="33" y="81" width="35" height="27" rx="6" fill="none" stroke="#e11d48" stroke-dasharray="3,2"/>
+              <text x="34" y="75" font-size="9" font-weight="bold" fill="#e11d48">Iris-setosa</text>
+              <!-- Versicolor & Virginica (Top Right) -->
+              <circle cx="120" cy="60" r="4" fill="#2563eb"/>
+              <circle cx="132" cy="55" r="4" fill="#2563eb"/>
+              <circle cx="128" cy="65" r="4" fill="#2563eb"/>
+              <circle cx="140" cy="50" r="4" fill="#2563eb"/>
+              <circle cx="160" cy="35" r="4" fill="#16a34a"/>
+              <circle cx="172" cy="28" r="4" fill="#16a34a"/>
+              <circle cx="168" cy="40" r="4" fill="#16a34a"/>
+              <circle cx="182" cy="24" r="4" fill="#16a34a"/>
+              <text x="112" y="20" font-size="8" font-weight="bold" fill="#475569">Versicolor &amp; Virginica</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Project Datasets Reference -->
+      <div>
+        <h3 class="text-xl font-extrabold text-slate-900 mb-4">
+          📁 مرجع ملفات البيانات العملية الثلاثة في المنهج والمشروع
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- grades.csv -->
+          <div class="bg-white rounded-3xl p-6 border-t-4 border-emerald-500 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-extrabold text-base text-slate-900 ltr-inline">1. grades.csv</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">Data Cleaning & EDA</span>
+            </div>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-2 mt-3">
+              <li>• الأبعاد: <span class="ltr-inline font-bold">(51, 3)</span> والأعمدة: <span class="ltr-inline">exam, student_id, grade</span>.</li>
+              <li>• يحتوي على <strong>3 قيم مفقودة (<span class="ltr-inline text-rose-600">NaN</span>)</strong> في عمود <span class="ltr-inline">grade</span> عند الصفوف <span class="ltr-inline font-bold">5, 14, 23</span>.</li>
+              <li>• يكشف <span class="ltr-inline font-bold">Boxplot</span> وجود قيمة شاذة (<span class="ltr-inline">Outlier</span>) وهي درجة <span class="ltr-inline font-bold">60</span>.</li>
+            </ul>
+          </div>
+
+          <!-- heart.csv -->
+          <div class="bg-white rounded-3xl p-6 border-t-4 border-rose-500 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-extrabold text-base text-slate-900 ltr-inline">2. heart.csv</span>
+              <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-xs font-bold ltr-inline">Classification</span>
+            </div>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-2 mt-3">
+              <li>• يحتوي على أعمدة رقمية مستمرة للرسم ودراسة التوزيع: <span class="ltr-inline font-semibold">age, trestbps, chol, thalach</span>.</li>
+              <li>• عمود الهدف <span class="ltr-inline font-bold">target</span> فئوي (<span class="ltr-inline font-bold">0</span> سليم أو <span class="ltr-inline font-bold">1</span> مريض قلب).</li>
+              <li>• لذلك نوع المشكلة هنا هو <span class="ltr-inline font-extrabold text-rose-700">Classification</span>.</li>
+            </ul>
+          </div>
+
+          <!-- Student_performance.csv -->
+          <div class="bg-white rounded-3xl p-6 border-t-4 border-indigo-500 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-extrabold text-base text-slate-900 ltr-inline">3. Student_performance.csv</span>
+              <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-xs font-bold ltr-inline">Regression</span>
+            </div>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-2 mt-3">
+              <li>• الهدف المطلوب توقعه هو مؤشر أداء الطالب (<span class="ltr-inline font-bold">Performance Index</span>).</li>
+              <li>• بما إن <span class="ltr-inline font-semibold">Performance Index</span> قيمة رقمية مستمرة، فإن نوع المشكلة يُعد <span class="ltr-inline font-extrabold text-indigo-700">Regression</span>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 6: INTERACTIVE QUIZ BANK (PURPLE/GOLD THEME)                  -->
+    <!-- ===================================================================== -->
+    <section id="tab-quiz" class="tab-content hidden fade-in space-y-6">
+      <!-- Quiz Header -->
+      <div class="rounded-3xl bg-gradient-to-l from-purple-800 via-indigo-800 to-slate-900 text-white p-6 sm:p-8 shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold mb-2">
+              اختبر نفسك قبل الامتحان • 18 سؤال شامل ومتنوع
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black">
+              بنك الأسئلة والاختبار التفاعلي الشامل 🎯
+            </h2>
+            <p class="text-indigo-200 text-sm mt-1">
+              أسئلة اختيار من متعدد (<span class="ltr-inline">MCQ</span>)، توقع ناتج الكود، صح أم خطأ، وأسئلة ملفات المشروع مع تلميحات وشرح تفصيلي لكل إجابة!
+            </p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <button onclick="resetAndShuffleQuiz()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow transition flex items-center gap-2">
+              <span>🔀</span>
+              <span>إعادة الاختبار وترتيب الأسئلة</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Score Summary Banner -->
+      <div id="quiz-summary-card" class="hidden rounded-3xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-6 shadow-md">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <h3 class="text-2xl font-black" id="quiz-final-title">أحسنت يا بطل!</h3>
+            <p class="text-emerald-100 text-sm mt-1" id="quiz-final-msg">لقد أتممت جميع أسئلة الاختبار.</p>
+          </div>
+          <div class="text-center bg-white/15 px-6 py-3 rounded-2xl backdrop-blur-sm">
+            <div class="text-xs text-emerald-100 font-bold">نتيجتك النهائية</div>
+            <div class="text-3xl font-black" id="quiz-final-score">18 / 18</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="quiz-container" class="space-y-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>منصة المراجعة التفاعلية لمنهج علوم البيانات والذكاء الاصطناعي (<span class="ltr-inline font-semibold">Python, NumPy, Pandas, Matplotlib, Seaborn & Orange</span>)</div>
+      <div class="font-bold text-indigo-600">بالتوفيق في الامتحان يا مهندس! 🚀</div>
+    </div>
+  </footer>
+
+  <!-- Interactive Application Logic -->
+  <script>
+    // Track visited tabs for progress bar
+    const visitedTabs = new Set(['fundamentals']);
+    const totalTabs = 6;
+
+    function switchTab(tabId) {
+      // Hide all tab contents
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      // Show selected
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.remove('hidden');
+
+      // Update active button styling
+      const themeMap = {
+        fundamentals: 'bg-indigo-600 text-white shadow-sm',
+        numpy: 'bg-cyan-600 text-white shadow-sm',
+        pandas: 'bg-emerald-600 text-white shadow-sm',
+        viz: 'bg-amber-600 text-white shadow-sm',
+        orange: 'bg-rose-600 text-white shadow-sm',
+        quiz: 'bg-purple-700 text-white shadow-sm'
+      };
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const t = btn.getAttribute('data-tab');
+        btn.className = 'tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all ';
+        if (t === tabId) {
+          btn.className += themeMap[t];
+        } else if (t === 'quiz') {
+          btn.className += 'bg-purple-100 text-purple-800 hover:bg-purple-200 border border-purple-200';
+        } else {
+          btn.className += 'bg-slate-100 text-slate-700 hover:bg-slate-200';
         }
       });
 
-      // App UI States
-      const [showSplash, setShowSplash] = useState(true);
-      const [activeTab, setActiveTab] = useState('plan'); // 'plan', 'schedule', 'pomodoro', 'analytics'
-      const [selectedSubjectId, setSelectedSubjectId] = useState('all');
-      
-      // Modal / Task Editor States
-      const [editingTask, setEditingTask] = useState(null); // { subjectId, sectionId, task }
-      const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-      const [newTaskSubjectId, setNewTaskSubjectId] = useState('');
-      const [newTaskSectionTitle, setNewTaskSectionTitle] = useState('محاضرة');
-      const [newTaskName, setNewTaskName] = useState('');
-      const [newTaskDuration, setNewTaskDuration] = useState(45);
-      const [newTaskPriority, setNewTaskPriority] = useState('medium');
-      const [newTaskStartTime, setNewTaskStartTime] = useState('12:00');
-      const [newTaskNotes, setNewTaskNotes] = useState('');
-
-      // Focus Timer / Pomodoro States
-      const [pomodoroTask, setPomodoroTask] = useState(null);
-      const [pomodoroSeconds, setPomodoroSeconds] = useState(25 * 60);
-      const [pomodoroInitialSeconds, setPomodoroInitialSeconds] = useState(25 * 60);
-      const [isTimerRunning, setIsTimerRunning] = useState(false);
-
-      // Save to localStorage
-      useEffect(() => {
-        try {
-          localStorage.setItem('smart_plan_hub_data_v2', JSON.stringify(subjects));
-        } catch (e) {
-          console.error("Local storage save error", e);
-        }
-      }, [subjects]);
-
-      // Splash Screen timer (Auto fade after 2.6 seconds)
-      useEffect(() => {
-        const timer = setTimeout(() => {
-          setShowSplash(false);
-        }, 2600);
-        return () => clearTimeout(timer);
-      }, []);
-
-      // Pomodoro Countdown Logic
-      useEffect(() => {
-        let interval = null;
-        if (isTimerRunning && pomodoroSeconds > 0) {
-          interval = setInterval(() => {
-            setPomodoroSeconds(prev => prev - 1);
-          }, 1000);
-        } else if (pomodoroSeconds === 0 && isTimerRunning) {
-          setIsTimerRunning(false);
-          playChimeSound('complete');
-          confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
-          if (pomodoroTask) {
-            // Auto complete task if linked
-            toggleTaskCompletion(pomodoroTask.subjectId, pomodoroTask.taskId, true);
-          }
-        }
-        return () => clearInterval(interval);
-      }, [isTimerRunning, pomodoroSeconds, pomodoroTask]);
-
-      // Calculations & Statistics
-      const stats = useMemo(() => {
-        let total = 0;
-        let completed = 0;
-        let totalMinutes = 0;
-        let nextTask = null;
-
-        subjects.forEach(subject => {
-          subject.sections.forEach(sec => {
-            sec.tasks.forEach(t => {
-              total++;
-              totalMinutes += Number(t.durationMinutes || 0);
-              if (t.completed) {
-                completed++;
-              } else if (!nextTask) {
-                nextTask = { ...t, subjectTitle: subject.titleAr || subject.title };
-              }
-            });
-          });
-        });
-
-        const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
-        const totalHours = (totalMinutes / 60).toFixed(1);
-
-        return { total, completed, percent, totalHours, nextTask };
-      }, [subjects]);
-
-      // Handle Task Toggle
-      const toggleTaskCompletion = (subjectId, taskId, forceStatus = null) => {
-        let isNowAllComplete = false;
-
-        setSubjects(prevSubjects => {
-          const updated = prevSubjects.map(sub => {
-            if (sub.id !== subjectId) return sub;
-            return {
-              ...sub,
-              sections: sub.sections.map(sec => ({
-                ...sec,
-                tasks: sec.tasks.map(t => {
-                  if (t.id === taskId) {
-                    const newStatus = forceStatus !== null ? forceStatus : !t.completed;
-                    if (newStatus) playChimeSound('check');
-                    return { ...t, completed: newStatus };
-                  }
-                  return t;
-                })
-              }))
-            };
-          });
-
-          // Check if overall complete reaches 100%
-          let totalTasks = 0;
-          let doneTasks = 0;
-          updated.forEach(s => s.sections.forEach(sec => sec.tasks.forEach(t => {
-            totalTasks++;
-            if (t.completed) doneTasks++;
-          })));
-
-          if (totalTasks > 0 && doneTasks === totalTasks) {
-            isNowAllComplete = true;
-          }
-
-          return updated;
-        });
-
-        if (isNowAllComplete) {
-          playChimeSound('complete');
-          confetti({
-            particleCount: 150,
-            spread: 100,
-            origin: { y: 0.5 },
-            colors: ['#00f2fe', '#7f00ff', '#f107a3', '#00f5a0']
-          });
-        }
-      };
-
-      // Reset to original plan
-      const handleResetPlan = () => {
-        if (confirm('هل أنت تأكد من إرجاع الخطة إلى وضعها الأصلي المفصل؟')) {
-          setSubjects(INITIAL_PLAN_DATA);
-          localStorage.removeItem('smart_plan_hub_data_v2');
-          playChimeSound('check');
-        }
-      };
-
-      // Save Edited Task
-      const handleSaveEditedTask = (e) => {
-        e.preventDefault();
-        if (!editingTask) return;
-
-        setSubjects(prev => prev.map(sub => {
-          if (sub.id !== editingTask.subjectId) return sub;
-          return {
-            ...sub,
-            sections: sub.sections.map(sec => {
-              if (sec.id !== editingTask.sectionId) return sec;
-              return {
-                ...sec,
-                tasks: sec.tasks.map(t => t.id === editingTask.task.id ? editingTask.task : t)
-              };
-            })
-          };
-        }));
-
-        setEditingTask(null);
-        playChimeSound('check');
-      };
-
-      // Create New Task
-      const handleCreateTask = (e) => {
-        e.preventDefault();
-        if (!newTaskName.trim() || !newTaskSubjectId) return;
-
-        const newTaskObj = {
-          id: 'custom-t-' + Date.now(),
-          name: newTaskName,
-          completed: false,
-          durationMinutes: Number(newTaskDuration),
-          startTime: newTaskStartTime || '10:00',
-          priority: newTaskPriority,
-          notes: newTaskNotes
-        };
-
-        setSubjects(prev => prev.map(sub => {
-          if (sub.id !== newTaskSubjectId) return sub;
-
-          // Check if target section exists
-          let targetSec = sub.sections.find(s => s.title.includes(newTaskSectionTitle));
-          if (targetSec) {
-            return {
-              ...sub,
-              sections: sub.sections.map(s => s.id === targetSec.id ? { ...s, tasks: [...s.tasks, newTaskObj] } : s)
-            };
-          } else {
-            // Append to first section or create new
-            if (sub.sections.length > 0) {
-              return {
-                ...sub,
-                sections: sub.sections.map((s, idx) => idx === 0 ? { ...s, tasks: [...s.tasks, newTaskObj] } : s)
-              };
-            } else {
-              return {
-                ...sub,
-                sections: [{ id: 'sec-' + Date.now(), title: newTaskSectionTitle, tasks: [newTaskObj] }]
-              };
-            }
-          }
-        }));
-
-        setIsAddModalOpen(false);
-        setNewTaskName('');
-        setNewTaskNotes('');
-        playChimeSound('check');
-      };
-
-      // Delete Task
-      const handleDeleteTask = (subjectId, sectionId, taskId) => {
-        if (!confirm('هل تريد حذف هذه المهمة؟')) return;
-        setSubjects(prev => prev.map(sub => {
-          if (sub.id !== subjectId) return sub;
-          return {
-            ...sub,
-            sections: sub.sections.map(sec => {
-              if (sec.id !== sectionId) return sec;
-              return {
-                ...sec,
-                tasks: sec.tasks.filter(t => t.id !== taskId)
-              };
-            })
-          };
-        }));
-      };
-
-      // Trigger Focus Timer for a task
-      const startTaskTimer = (subjectId, task) => {
-        setPomodoroTask({ subjectId, taskId: task.id, name: task.name });
-        const minutes = task.durationMinutes || 25;
-        setPomodoroSeconds(minutes * 60);
-        setPomodoroInitialSeconds(minutes * 60);
-        setIsTimerRunning(true);
-        setActiveTab('pomodoro');
-      };
-
-      // Format seconds to MM:SS
-      const formatTime = (secs) => {
-        const m = Math.floor(secs / 60);
-        const s = secs % 60;
-        return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
-      };
-
-      return (
-        <div className="relative min-h-screen pb-20 overflow-hidden">
-          {/* Ambient Glowing Background Lights */}
-          <div className="ambient-orb w-[500px] h-[500px] bg-cyan-600 top-[-100px] right-[-100px]"></div>
-          <div className="ambient-orb w-[600px] h-[600px] bg-purple-700 bottom-[-150px] left-[-150px]"></div>
-          <div className="ambient-orb w-[400px] h-[400px] bg-pink-600 top-[40%] left-[30%]"></div>
-
-          {/* 1. WELCOME SPLASH OVERLAY */}
-          {showSplash && (
-            <div className="fixed inset-0 z-50 bg-[#050508] flex flex-col items-center justify-center p-6 transition-opacity duration-700">
-              <div className="relative text-center max-w-2xl mx-auto flex flex-col items-center">
-                {/* Glowing Aura Ring */}
-                <div className="absolute -inset-10 rounded-full bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 opacity-30 blur-2xl animate-spin-slow"></div>
-
-                <div className="relative z-10 animate-welcome-text flex flex-col items-center">
-                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center mb-6 shadow-glow-cyan">
-                    <i className="fa-solid fa-bolt text-4xl text-black"></i>
-                  </div>
-
-                  <h1 className="font-outfit text-6xl md:text-8xl font-black tracking-widest text-gradient-welcome uppercase mb-2">
-                    WELCOME
-                  </h1>
-                  
-                  <p className="text-xl md:text-2xl font-bold text-gray-300 mt-2 tracking-wide">
-                    منصة التخطيط والإنتاجية التفاعلية
-                  </p>
-
-                  <div className="mt-8 flex items-center space-x-2 space-x-reverse text-cyan-400 font-medium text-sm">
-                    <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-                    <span>جاري تحميل الخطه الدراسية الذكية...</span>
-                  </div>
-
-                  <button 
-                    onClick={() => setShowSplash(false)}
-                    className="mt-8 px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold tracking-wider text-gray-200 transition"
-                  >
-                    تخطي المقدمة <i className="fa-solid fa-arrow-left mr-2"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* 2. MAIN NAVBAR & HEADER */}
-          <header className="sticky top-0 z-30 glass-panel border-b border-white/10 px-4 md:px-8 py-4">
-            <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-              
-              {/* Logo & Platform Name */}
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 via-purple-500 to-pink-500 p-[2px] shadow-glow-cyan">
-                  <div className="w-full h-full bg-[#080c14] rounded-[10px] flex items-center justify-center">
-                    <i className="fa-solid fa-chart-pie text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400 text-xl"></i>
-                  </div>
-                </div>
-                <div>
-                  <h1 className="text-xl font-extrabold tracking-wide text-white flex items-center gap-2">
-                    منصة التخطيط الذكي
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">التطويري</span>
-                  </h1>
-                  <p className="text-xs text-gray-400 font-outfit">Interactive Study & Project Hub</p>
-                </div>
-              </div>
-
-              {/* Navigation Tabs */}
-              <nav className="flex items-center gap-1 bg-black/40 p-1.5 rounded-2xl border border-white/10 overflow-x-auto max-w-full">
-                <button
-                  onClick={() => setActiveTab('plan')}
-                  className={`px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap ${
-                    activeTab === 'plan' 
-                      ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-black shadow-glow-cyan' 
-                      : 'text-gray-400 hover:text-white hover:bg-white/5'
-                  }`}
-                >
-                  <i className="fa-solid fa-list-check"></i>
-                  <span>خطة المواد</span>
-                </button>
-
-                <button
-                  onClick={() => setActiveTab('schedule')}
-                  className={`px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap ${
-                    activeTab === 'schedule' 
-                      ? 'bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow-glow-purple' 
-                      : 'text-gray-400 hover:text-white hover:bg-white/5'
-                  }`}
-                >
-                  <i className="fa-solid fa-calendar-timeline"></i>
-                  <span>الجدول الزمني</span>
-                </button>
-
-                <button
-                  onClick={() => setActiveTab('pomodoro')}
-                  className={`px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap ${
-                    activeTab === 'pomodoro' 
-                      ? 'bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-glow-magenta' 
-                      : 'text-gray-400 hover:text-white hover:bg-white/5'
-                  }`}
-                >
-                  <i className="fa-solid fa-stopwatch"></i>
-                  <span>مؤقت التركيز</span>
-                  {isTimerRunning && (
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                  )}
-                </button>
-
-                <button
-                  onClick={() => setActiveTab('analytics')}
-                  className={`px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap ${
-                    activeTab === 'analytics' 
-                      ? 'bg-gradient-to-r from-emerald-500 to-teal-600 text-black shadow-glow-emerald' 
-                      : 'text-gray-400 hover:text-white hover:bg-white/5'
-                  }`}
-                >
-                  <i className="fa-solid fa-chart-column"></i>
-                  <span>الإحصائيات</span>
-                </button>
-              </nav>
-
-              {/* Actions & Add Button */}
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => setIsAddModalOpen(true)}
-                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-black font-extrabold text-xs md:text-sm shadow-glow-cyan hover:scale-105 active:scale-95 transition flex items-center gap-2"
-                >
-                  <i className="fa-solid fa-plus"></i>
-                  <span>إضافة مهمة</span>
-                </button>
-
-                <button
-                  onClick={handleResetPlan}
-                  title="إعادة ضبط الخطة إلى الافتراضي"
-                  className="p-2.5 rounded-xl bg-white/5 hover:bg-red-500/20 text-gray-400 hover:text-red-400 border border-white/10 transition"
-                >
-                  <i className="fa-solid fa-rotate-right"></i>
-                </button>
-              </div>
-
-            </div>
-          </header>
-
-          {/* 3. HERO OVERVIEW STATS & DASHBOARD */}
-          <main className="max-w-7xl mx-auto px-4 md:px-8 pt-6">
-            
-            {/* Quick Banner Alert for Next Task */}
-            {stats.nextTask && (
-              <div className="mb-6 p-4 rounded-2xl glass-panel border border-cyan-500/30 flex flex-col md:flex-row items-center justify-between gap-4 bg-gradient-to-r from-cyan-950/30 via-slate-900/60 to-purple-950/30">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 border border-cyan-500/30">
-                    <i className="fa-solid fa-bullseye text-lg animate-pulse"></i>
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-bold text-cyan-400 uppercase tracking-wider">المهمة التالية المقترحة</span>
-                    <h4 className="text-sm md:text-base font-bold text-white flex items-center gap-2">
-                      {stats.nextTask.name}
-                      <span className="text-xs px-2 py-0.5 rounded bg-white/10 text-gray-300 font-normal">
-                        ({stats.nextTask.subjectTitle})
-                      </span>
-                    </h4>
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => startTaskTimer(subjects.find(s => s.sections.some(sec => sec.tasks.some(t => t.id === stats.nextTask.id)))?.id, stats.nextTask)}
-                  className="px-4 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 text-xs font-bold transition flex items-center gap-2 shrink-0"
-                >
-                  <i className="fa-solid fa-play text-xs"></i>
-                  <span>بدء مذاكرة المهمة ({stats.nextTask.durationMinutes} دقيقة)</span>
-                </button>
-              </div>
-            )}
-
-            {/* Overall Summary Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-              
-              {/* Progress Ring Card */}
-              <div className="p-5 rounded-2xl glass-panel relative overflow-hidden flex items-center justify-between">
-                <div>
-                  <span className="text-xs text-gray-400 font-medium">معدل الانجاز الكلي</span>
-                  <h3 className="text-3xl font-black text-white mt-1 font-outfit">{stats.percent}%</h3>
-                  <p className="text-xs text-cyan-400 mt-1">
-                    {stats.completed} من أصل {stats.total} مهمة
-                  </p>
-                </div>
-                <div className="relative w-16 h-16 flex items-center justify-center">
-                  <svg className="w-full h-full transform -rotate-90">
-                    <circle cx="32" cy="32" r="26" stroke="rgba(255,255,255,0.1)" strokeWidth="6" fill="transparent" />
-                    <circle 
-                      cx="32" cy="32" r="26" 
-                      stroke="#00f2fe" 
-                      strokeWidth="6" 
-                      fill="transparent" 
-                      strokeDasharray="163.3"
-                      strokeDashoffset={163.3 - (163.3 * stats.percent) / 100}
-                      strokeLinecap="round"
-                      className="transition-all duration-1000 ease-out"
-                    />
-                  </svg>
-                  <i className="fa-solid fa-trophy absolute text-cyan-400 text-sm"></i>
-                </div>
-              </div>
-
-              {/* Tasks Count Card */}
-              <div className="p-5 rounded-2xl glass-panel relative overflow-hidden flex items-center justify-between">
-                <div>
-                  <span className="text-xs text-gray-400 font-medium">المهام المنجزة</span>
-                  <h3 className="text-3xl font-black text-white mt-1 font-outfit">
-                    {stats.completed} <span className="text-sm font-normal text-gray-500">/ {stats.total}</span>
-                  </h3>
-                  <p className="text-xs text-purple-400 mt-1">
-                    متبقي {stats.total - stats.completed} مهمة
-                  </p>
-                </div>
-                <div className="w-12 h-12 rounded-2xl bg-purple-500/20 text-purple-400 border border-purple-500/30 flex items-center justify-center text-xl">
-                  <i className="fa-solid fa-circle-check"></i>
-                </div>
-              </div>
-
-              {/* Total Hours Card */}
-              <div className="p-5 rounded-2xl glass-panel relative overflow-hidden flex items-center justify-between">
-                <div>
-                  <span className="text-xs text-gray-400 font-medium">إجمالي الساعات المخُططة</span>
-                  <h3 className="text-3xl font-black text-white mt-1 font-outfit">{stats.totalHours} <span className="text-sm font-normal text-gray-500">ساعة</span></h3>
-                  <p className="text-xs text-pink-400 mt-1">
-                    موزعة على كافة المواد
-                  </p>
-                </div>
-                <div className="w-12 h-12 rounded-2xl bg-pink-500/20 text-pink-400 border border-pink-500/30 flex items-center justify-center text-xl">
-                  <i className="fa-solid fa-clock"></i>
-                </div>
-              </div>
-
-              {/* Focus Streak / Active Pomodoro Status */}
-              <div className="p-5 rounded-2xl glass-panel relative overflow-hidden flex items-center justify-between">
-                <div>
-                  <span className="text-xs text-gray-400 font-medium">وضع التركيز الحالي</span>
-                  <h3 className="text-xl font-bold text-white mt-1">
-                    {isTimerRunning ? 'مؤقت نشط الأن' : 'خامل'}
-                  </h3>
-                  <p className="text-xs text-emerald-400 mt-1 font-outfit">
-                    {isTimerRunning ? formatTime(pomodoroSeconds) : 'جاهز للبدء'}
-                  </p>
-                </div>
-                <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-xl">
-                  <i className={`fa-solid ${isTimerRunning ? 'fa-fire animate-bounce text-amber-400' : 'fa-brain'}`}></i>
-                </div>
-              </div>
-
-            </div>
-
-            {/* TAB 1: MAIN SUBJECTS PLAN VIEW */}
-            {activeTab === 'plan' && (
-              <div className="space-y-6">
-                
-                {/* Filter Selector */}
-                <div className="flex items-center gap-2 overflow-x-auto pb-2">
-                  <button
-                    onClick={() => setSelectedSubjectId('all')}
-                    className={`px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap border ${
-                      selectedSubjectId === 'all'
-                        ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/50 shadow-glow-cyan'
-                        : 'bg-white/5 text-gray-400 border-white/10 hover:text-white'
-                    }`}
-                  >
-                    عرض الكل ({subjects.length})
-                  </button>
-                  {subjects.map(sub => (
-                    <button
-                      key={sub.id}
-                      onClick={() => setSelectedSubjectId(sub.id)}
-                      className={`px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap border ${
-                        selectedSubjectId === sub.id
-                          ? 'bg-purple-500/20 text-purple-300 border-purple-500/50 shadow-glow-purple'
-                          : 'bg-white/5 text-gray-400 border-white/10 hover:text-white'
-                      }`}
-                    >
-                      <i className={`fa-solid ${sub.icon || 'fa-book'} ml-2`}></i>
-                      {sub.title}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Cards Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  {subjects
-                    .filter(sub => selectedSubjectId === 'all' || sub.id === selectedSubjectId)
-                    .map(subject => {
-                      // Calc subject stats
-                      let subTotal = 0;
-                      let subDone = 0;
-                      subject.sections.forEach(s => s.tasks.forEach(t => {
-                        subTotal++;
-                        if (t.completed) subDone++;
-                      }));
-                      const subPercent = subTotal > 0 ? Math.round((subDone / subTotal) * 100) : 0;
-
-                      return (
-                        <div 
-                          key={subject.id} 
-                          className="glass-panel glass-panel-interactive rounded-3xl p-6 relative overflow-hidden flex flex-col justify-between"
-                        >
-                          {/* Subject Header Bar */}
-                          <div>
-                            <div className="flex items-start justify-between gap-4 mb-4">
-                              <div className="flex items-center gap-3">
-                                <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${subject.color} flex items-center justify-center text-white text-xl shadow-lg shrink-0`}>
-                                  <i className={`fa-solid ${subject.icon || 'fa-book'}`}></i>
-                                </div>
-                                <div>
-                                  <span className={`text-[10px] px-2 py-0.5 rounded-full border ${subject.badgeColor} font-bold uppercase tracking-wider`}>
-                                    {subject.category === 'project' ? 'مشروع / فعالية' : 'مادة أكاديمية'}
-                                  </span>
-                                  <h3 className="text-xl font-black text-white tracking-wide mt-1">
-                                    {subject.title}
-                                  </h3>
-                                  <p className="text-xs text-gray-400 font-semibold">{subject.titleAr}</p>
-                                </div>
-                              </div>
-
-                              {/* Progress Pill */}
-                              <div className="text-left">
-                                <span className="text-2xl font-black text-white font-outfit">{subPercent}%</span>
-                                <div className="text-[10px] text-gray-400 font-medium">{subDone}/{subTotal} مكتمل</div>
-                              </div>
-                            </div>
-
-                            {/* Mini Progress Bar */}
-                            <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden mb-6 border border-white/5">
-                              <div 
-                                className={`h-full bg-gradient-to-r ${subject.color} transition-all duration-500`}
-                                style={{ width: `${subPercent}%` }}
-                              ></div>
-                            </div>
-
-                            {/* Sections & Tasks */}
-                            <div className="space-y-5">
-                              {subject.sections.map(section => (
-                                <div key={section.id} className="space-y-2">
-                                  <div className="flex items-center justify-between text-xs font-bold text-gray-400 border-b border-white/5 pb-1">
-                                    <span className="flex items-center gap-2 text-cyan-400">
-                                      <i className="fa-solid fa-layer-group text-[10px]"></i>
-                                      {section.title}
-                                    </span>
-                                    <span className="text-[10px] text-gray-500">{section.tasks.length} مهام</span>
-                                  </div>
-
-                                  <div className="space-y-2">
-                                    {section.tasks.map(task => (
-                                      <div
-                                        key={task.id}
-                                        className={`p-3 rounded-2xl border transition-all duration-200 flex items-center justify-between gap-3 group ${
-                                          task.completed
-                                            ? 'bg-emerald-950/20 border-emerald-500/30 text-gray-400 line-through'
-                                            : 'bg-white/[0.03] border-white/5 hover:border-white/20 text-gray-200'
-                                        }`}
-                                      >
-                                        {/* Checkbox & Task Title */}
-                                        <div className="flex items-center gap-3 flex-1 min-w-0">
-                                          <button
-                                            onClick={() => toggleTaskCompletion(subject.id, task.id)}
-                                            className={`w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition ${
-                                              task.completed
-                                                ? 'bg-emerald-500 border-emerald-400 text-black'
-                                                : 'border-white/20 hover:border-cyan-400 bg-white/5'
-                                            }`}
-                                          >
-                                            {task.completed && <i className="fa-solid fa-check text-xs font-black"></i>}
-                                          </button>
-
-                                          <div className="truncate">
-                                            <p className={`text-sm font-bold truncate ${task.completed ? 'text-gray-500' : 'text-gray-100'}`}>
-                                              {task.name}
-                                            </p>
-                                            {task.notes && (
-                                              <p className="text-[11px] text-gray-400 truncate mt-0.5">
-                                                <i className="fa-regular fa-note-sticky text-[9px] ml-1 text-cyan-400/70"></i>
-                                                {task.notes}
-                                              </p>
-                                            )}
-                                          </div>
-                                        </div>
-
-                                        {/* Task Actions & Metadata */}
-                                        <div className="flex items-center gap-2 shrink-0">
-                                          {/* Duration Badge */}
-                                          <span className="text-[10px] px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-gray-400 font-outfit flex items-center gap-1">
-                                            <i className="fa-regular fa-clock text-[9px]"></i>
-                                            {task.durationMinutes}m
-                                          </span>
-
-                                          {/* Start Timer Button */}
-                                          <button
-                                            onClick={() => startTaskTimer(subject.id, task)}
-                                            title="بدء مؤقت التركيز لهذه المهمة"
-                                            className="w-7 h-7 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/30 text-cyan-400 border border-cyan-500/30 flex items-center justify-center text-xs transition"
-                                          >
-                                            <i className="fa-solid fa-play"></i>
-                                          </button>
-
-                                          {/* Edit Task Button */}
-                                          <button
-                                            onClick={() => setEditingTask({ subjectId: subject.id, sectionId: section.id, task: { ...task } })}
-                                            className="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center text-xs transition opacity-80 group-hover:opacity-100"
-                                          >
-                                            <i className="fa-solid fa-pen"></i>
-                                          </button>
-
-                                          {/* Delete Task */}
-                                          <button
-                                            onClick={() => handleDeleteTask(subject.id, section.id, task.id)}
-                                            className="w-7 h-7 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 flex items-center justify-center text-xs transition opacity-0 group-hover:opacity-100"
-                                          >
-                                            <i className="fa-solid fa-trash-can"></i>
-                                          </button>
-                                        </div>
-
-                                      </div>
-                                    ))}
-                                  </div>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-
-                        </div>
-                      );
-                    })}
-                </div>
-
-              </div>
-            )}
-
-            {/* TAB 2: SMART DAILY TIMELINE SCHEDULE */}
-            {activeTab === 'schedule' && (
-              <div className="glass-panel rounded-3xl p-6 md:p-8 space-y-6">
-                <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-white/10 pb-6">
-                  <div>
-                    <h2 className="text-2xl font-black text-white flex items-center gap-3">
-                      <i className="fa-solid fa-calendar-week text-purple-400"></i>
-                      الجدول الترتيبي اليومي المٌقترح
-                    </h2>
-                    <p className="text-xs text-gray-400 mt-1">
-                      عرض جميع المهام مرتبة زمنياً وفقاً للوقت المخصص لكل جزء في الخطه
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 font-bold">
-                      تنظيم أوقات المذاكرة
-                    </span>
-                  </div>
-                </div>
-
-                {/* Timeline Grid */}
-                <div className="relative border-r-2 border-purple-500/30 mr-4 md:mr-8 pr-6 space-y-6 py-2">
-                  {subjects.flatMap(s => 
-                    s.sections.flatMap(sec => 
-                      sec.tasks.map(t => ({
-                        ...t,
-                        subjectTitle: s.titleAr || s.title,
-                        sectionTitle: sec.title,
-                        subjectColor: s.color
-                      }))
-                    )
-                  )
-                  .sort((a, b) => (a.startTime || '10:00').localeCompare(b.startTime || '10:00'))
-                  .map((task, idx) => (
-                    <div key={task.id || idx} className="relative group">
-                      
-                      {/* Timeline Dot Indicator */}
-                      <div className={`absolute -right-[31px] top-3 w-4 h-4 rounded-full border-2 ${task.completed ? 'bg-emerald-500 border-black shadow-glow-emerald' : 'bg-purple-500 border-black shadow-glow-purple'} transition`}></div>
-
-                      <div className={`p-4 rounded-2xl glass-panel border transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 ${task.completed ? 'opacity-60 bg-white/[0.01]' : 'hover:border-purple-500/40 bg-white/[0.03]'}`}>
-                        
-                        <div className="flex items-start gap-4">
-                          <div className="text-center shrink-0 min-w-[70px] bg-black/40 p-2 rounded-xl border border-white/10">
-                            <span className="text-sm font-black text-purple-300 font-outfit block">{task.startTime || '10:00'}</span>
-                            <span className="text-[10px] text-gray-400 font-outfit">{task.durationMinutes} دقيقة</span>
-                          </div>
-
-                          <div>
-                            <div className="flex items-center gap-2">
-                              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-white/10 text-cyan-300">
-                                {task.subjectTitle}
-                              </span>
-                              <span className="text-[10px] text-gray-400">
-                                ({task.sectionTitle})
-                              </span>
-                            </div>
-                            <h4 className={`text-base font-bold mt-1 ${task.completed ? 'line-through text-gray-500' : 'text-white'}`}>
-                              {task.name}
-                            </h4>
-                            {task.notes && (
-                              <p className="text-xs text-gray-400 mt-1">{task.notes}</p>
-                            )}
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-3 self-end md:self-center shrink-0">
-                          <button
-                            onClick={() => startTaskTimer(task.subjectId, task)}
-                            className="px-3 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/40 text-xs font-bold transition flex items-center gap-1.5"
-                          >
-                            <i className="fa-solid fa-stopwatch text-xs"></i>
-                            <span>بدء الـ Focus</span>
-                          </button>
-                        </div>
-
-                      </div>
-
-                    </div>
-                  ))}
-                </div>
-
-              </div>
-            )}
-
-            {/* TAB 3: POMODORO FOCUS TIMER HUB */}
-            {activeTab === 'pomodoro' && (
-              <div className="glass-panel rounded-3xl p-6 md:p-12 text-center max-w-3xl mx-auto space-y-8 relative overflow-hidden">
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-                <div>
-                  <span className="px-4 py-1.5 rounded-full bg-pink-500/20 text-pink-400 border border-pink-500/30 text-xs font-bold uppercase tracking-wider">
-                    مؤقت التركيز والانجاز (Focus Pomodoro)
-                  </span>
-                  <h2 className="text-3xl font-black text-white mt-3">
-                    {pomodoroTask ? pomodoroTask.name : 'جلسة مذاكرة فائقة التركيز'}
-                  </h2>
-                  <p className="text-xs text-gray-400 mt-1">
-                    اختر وقتاً محدداً، أغلق المشتتات وابدأ في الانجاز والتعلم
-                  </p>
-                </div>
-
-                {/* Big Timer Circle */}
-                <div className="relative w-64 h-64 mx-auto flex items-center justify-center">
-                  <svg className="w-full h-full transform -rotate-90">
-                    <circle cx="128" cy="128" r="110" stroke="rgba(255,255,255,0.05)" strokeWidth="12" fill="transparent" />
-                    <circle 
-                      cx="128" cy="128" r="110" 
-                      stroke="#f107a3" 
-                      strokeWidth="12" 
-                      fill="transparent" 
-                      strokeDasharray="691"
-                      strokeDashoffset={691 - (691 * (pomodoroInitialSeconds - pomodoroSeconds)) / pomodoroInitialSeconds}
-                      strokeLinecap="round"
-                      className="transition-all duration-1000 ease-linear shadow-glow-magenta"
-                    />
-                  </svg>
-                  <div className="absolute flex flex-col items-center">
-                    <span className="text-5xl font-black text-white font-outfit tracking-wider">
-                      {formatTime(pomodoroSeconds)}
-                    </span>
-                    <span className="text-xs text-pink-400 font-bold mt-2">
-                      {isTimerRunning ? 'مستمر الآن...' : 'مُتوقف'}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Preset Duration Selector */}
-                <div className="flex items-center justify-center gap-2">
-                  {[15, 25, 45, 60].map(m => (
-                    <button
-                      key={m}
-                      onClick={() => {
-                        setIsTimerRunning(false);
-                        setPomodoroSeconds(m * 60);
-                        setPomodoroInitialSeconds(m * 60);
-                      }}
-                      className={`px-4 py-2 rounded-xl text-xs font-bold transition border ${
-                        pomodoroInitialSeconds === m * 60
-                          ? 'bg-pink-500 text-white border-pink-400 shadow-glow-magenta'
-                          : 'bg-white/5 text-gray-400 border-white/10 hover:text-white'
-                      }`}
-                    >
-                      {m} دقيقة
-                    </button>
-                  ))}
-                </div>
-
-                {/* Controls */}
-                <div className="flex items-center justify-center gap-4 pt-2">
-                  <button
-                    onClick={() => setIsTimerRunning(!isTimerRunning)}
-                    className={`w-16 h-16 rounded-2xl flex items-center justify-center text-xl font-bold transition shadow-lg ${
-                      isTimerRunning 
-                        ? 'bg-amber-500 text-black shadow-amber-500/30' 
-                        : 'bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-glow-magenta hover:scale-105'
-                    }`}
-                  >
-                    <i className={`fa-solid ${isTimerRunning ? 'fa-pause' : 'fa-play'}`}></i>
-                  </button>
-
-                  <button
-                    onClick={() => {
-                      setIsTimerRunning(false);
-                      setPomodoroSeconds(pomodoroInitialSeconds);
-                    }}
-                    title="إعادة ضبط المؤقت"
-                    className="w-12 h-12 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 flex items-center justify-center text-lg transition"
-                  >
-                    <i className="fa-solid fa-rotate-left"></i>
-                  </button>
-                </div>
-
-              </div>
-            )}
-
-            {/* TAB 4: ANALYTICS & BREAKDOWN */}
-            {activeTab === 'analytics' && (
-              <div className="space-y-6">
-                <div className="glass-panel rounded-3xl p-6 md:p-8">
-                  <h2 className="text-2xl font-black text-white flex items-center gap-3 mb-6">
-                    <i className="fa-solid fa-chart-pie text-emerald-400"></i>
-                    تحليل التقدم لكل مادة ومفهوم
-                  </h2>
-
-                  <div className="space-y-6">
-                    {subjects.map(subject => {
-                      let totalTasks = 0;
-                      let completedTasks = 0;
-                      subject.sections.forEach(s => s.tasks.forEach(t => {
-                        totalTasks++;
-                        if (t.completed) completedTasks++;
-                      }));
-                      const p = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
-
-                      return (
-                        <div key={subject.id} className="space-y-2">
-                          <div className="flex items-center justify-between text-sm font-bold text-gray-200">
-                            <span className="flex items-center gap-2">
-                              <i className={`fa-solid ${subject.icon || 'fa-book'} text-cyan-400`}></i>
-                              {subject.title} ({subject.titleAr})
-                            </span>
-                            <span className="font-outfit text-cyan-400">{completedTasks} / {totalTasks} مهمة ({p}%)</span>
-                          </div>
-                          <div className="w-full h-3 bg-white/5 rounded-full overflow-hidden border border-white/10 p-0.5">
-                            <div 
-                              className={`h-full bg-gradient-to-r ${subject.color} rounded-full transition-all duration-700`}
-                              style={{ width: `${p}%` }}
-                            ></div>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            )}
-
-          </main>
-
-          {/* 4. TASK EDIT MODAL */}
-          {editingTask && (
-            <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-              <div className="glass-panel rounded-3xl p-6 md:p-8 max-w-lg w-full border border-white/20 space-y-6 shadow-2xl relative">
-                <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                    <i className="fa-solid fa-pen-to-square text-cyan-400"></i>
-                    تعديل تفاصيل المهمة ووقتها
-                  </h3>
-                  <button onClick={() => setEditingTask(null)} className="text-gray-400 hover:text-white">
-                    <i className="fa-solid fa-xmark text-lg"></i>
-                  </button>
-                </div>
-
-                <form onSubmit={handleSaveEditedTask} className="space-y-4">
-                  <div>
-                    <label className="block text-xs font-bold text-gray-300 mb-1">عنوان المهمة</label>
-                    <input 
-                      type="text" 
-                      value={editingTask.task.name} 
-                      onChange={e => setEditingTask({ ...editingTask, task: { ...editingTask.task, name: e.target.value } })}
-                      className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-cyan-400 focus:outline-none"
-                      required
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-bold text-gray-300 mb-1">المدة التقديرية (بالدقائق)</label>
-                      <input 
-                        type="number" 
-                        value={editingTask.task.durationMinutes} 
-                        onChange={e => setEditingTask({ ...editingTask, task: { ...editingTask.task, durationMinutes: Number(e.target.value) } })}
-                        className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-cyan-400 focus:outline-none"
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-gray-300 mb-1">وقت البدء المخطط</label>
-                      <input 
-                        type="time" 
-                        value={editingTask.task.startTime || '10:00'} 
-                        onChange={e => setEditingTask({ ...editingTask, task: { ...editingTask.task, startTime: e.target.value } })}
-                        className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-cyan-400 focus:outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-gray-300 mb-1">ملاحظات وإرشادات إضافية</label>
-                    <textarea 
-                      rows="3"
-                      value={editingTask.task.notes || ''} 
-                      onChange={e => setEditingTask({ ...editingTask, task: { ...editingTask.task, notes: e.target.value } })}
-                      className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-cyan-400 focus:outline-none"
-                      placeholder="أضف أي تفاصيل تود تذكرها..."
-                    ></textarea>
-                  </div>
-
-                  <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
-                    <button
-                      type="button"
-                      onClick={() => setEditingTask(null)}
-                      className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 text-xs font-bold"
-                    >
-                      إلغاء
-                    </button>
-                    <button
-                      type="submit"
-                      className="px-6 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black text-xs font-extrabold shadow-glow-cyan"
-                    >
-                      حفظ التغييرات
-                    </button>
-                  </div>
-                </form>
-              </div>
-            </div>
-          )}
-
-          {/* 5. ADD NEW TASK MODAL */}
-          {isAddModalOpen && (
-            <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-              <div className="glass-panel rounded-3xl p-6 md:p-8 max-w-lg w-full border border-white/20 space-y-6 shadow-2xl relative">
-                <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                    <i className="fa-solid fa-plus-circle text-emerald-400"></i>
-                    إضافة مهمة جديدة للخطه
-                  </h3>
-                  <button onClick={() => setIsAddModalOpen(false)} className="text-gray-400 hover:text-white">
-                    <i className="fa-solid fa-xmark text-lg"></i>
-                  </button>
-                </div>
-
-                <form onSubmit={handleCreateTask} className="space-y-4">
-                  <div>
-                    <label className="block text-xs font-bold text-gray-300 mb-1">اختر المادة / المشروع</label>
-                    <select
-                      value={newTaskSubjectId}
-                      onChange={e => setNewTaskSubjectId(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-emerald-400 focus:outline-none"
-                      required
-                    >
-                      <option value="">-- اختر المادة --</option>
-                      {subjects.map(s => (
-                        <option key={s.id} value={s.id}>{s.title} ({s.titleAr})</option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-gray-300 mb-1">عنوان المهمة</label>
-                    <input 
-                      type="text" 
-                      value={newTaskName} 
-                      onChange={e => setNewTaskName(e.target.value)}
-                      placeholder="مثال: مذاكرة الشابتر الثالث وتلخيص القوانين"
-                      className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-emerald-400 focus:outline-none"
-                      required
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-bold text-gray-300 mb-1">القسم</label>
-                      <select
-                        value={newTaskSectionTitle}
-                        onChange={e => setNewTaskSectionTitle(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-emerald-400 focus:outline-none"
-                      >
-                        <option value="محاضرة">محاضرة</option>
-                        <option value="سكشن">سكشن</option>
-                        <option value="عام">عام</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-gray-300 mb-1">المدة (بالدقائق)</label>
-                      <input 
-                        type="number" 
-                        value={newTaskDuration} 
-                        onChange={e => setNewTaskDuration(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-emerald-400 focus:outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-gray-300 mb-1">ملاحظات إضافية</label>
-                    <textarea 
-                      rows="2"
-                      value={newTaskNotes} 
-                      onChange={e => setNewTaskNotes(e.target.value)}
-                      placeholder="ملاحظات توضيحية..."
-                      className="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-emerald-400 focus:outline-none"
-                    ></textarea>
-                  </div>
-
-                  <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
-                    <button
-                      type="button"
-                      onClick={() => setIsAddModalOpen(false)}
-                      className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 text-xs font-bold"
-                    >
-                      إلغاء
-                    </button>
-                    <button
-                      type="submit"
-                      className="px-6 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-black text-xs font-extrabold shadow-glow-emerald"
-                    >
-                      إضافة المهمة
-                    </button>
-                  </div>
-                </form>
-              </div>
-            </div>
-          )}
-
-        </div>
-      );
+      // Update progress
+      visitedTabs.add(tabId);
+      const pct = Math.round((visitedTabs.size / totalTabs) * 100);
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('progress-text').textContent = `${visitedTabs.size}/${totalTabs}`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Render App
-    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    // Copy code helper
+    function copyCode(btn) {
+      const card = btn.closest('.rounded-2xl, .bg-white');
+      const pre = card.querySelector('pre');
+      if (!pre) return;
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'تم النسخ ✅';
+        setTimeout(() => { btn.textContent = orig; }, 1500);
+      });
+    }
+
+    // Toggle reveal output
+    function toggleReveal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    // Pipeline interactive nodes
+    const pipelineData = [
+      {
+        icon: '🧠',
+        title: '1. المفاهيم النظرية (AI / ML / Data Science)',
+        desc: 'دي البوصلة بتاعتك قبل ما تكتب سطر كود واحد! بتحدد إنت عايز تعمل إيه بالبيانات: هل بتحللها عشان تاخد قرار (Data Science)، ولا بتدرب نموذج يتوقع فئة (Classification) ولا يتوقع رقم (Regression)؟',
+        color: 'from-indigo-50 to-violet-50 border-indigo-200'
+      },
+      {
+        icon: '⚡',
+        title: '2. مكتبة NumPy (الموتور الرياضي)',
+        desc: 'الأساس البرمجي السريع للتعامل مع الأرقام والمصفوفات متعددة الأبعاد (1D و 2D Arrays) وإجراء العمليات الحسابية والإحصائية بسرعة عالية جداً.',
+        color: 'from-cyan-50 to-sky-50 border-cyan-200'
+      },
+      {
+        icon: '📊',
+        title: '3. مكتبة Pandas (منظم الجداول)',
+        desc: 'مبنية فوق NumPy، وبتنظم البيانات في جداول (Series 1D و DataFrame 2D) عشان نقدر نقرأ ملفات CSV و Excel وننظف القيم المفقودة (NaN) والتكرار.',
+        color: 'from-emerald-50 to-teal-50 border-emerald-200'
+      },
+      {
+        icon: '🎨',
+        title: '4. مكتبات الرسم (Matplotlib & Seaborn)',
+        desc: 'بتحول جداول Pandas والأرقام الصماء لرسومات مرئية وإحصائية (خطية، مبعثرة، أعمدة، Boxplot، و Heatmap) عشان العين تكتشف الأنماط والقيم الشاذة بسهولة.',
+        color: 'from-amber-50 to-orange-50 border-amber-200'
+      },
+      {
+        icon: '🍊',
+        title: '5. برنامج Orange Data Mining (No-Code)',
+        desc: 'أداة تحليل بصري بدون كتابة كود! بتشتغل بنظام السحب والإفلات (Widgets & Workflow) وبتؤدي نفس وظائف Pandas و Matplotlib بالماوس.',
+        color: 'from-rose-50 to-pink-50 border-rose-200'
+      }
+    ];
+
+    function selectPipelineNode(idx) {
+      const btns = document.querySelectorAll('.pipeline-btn');
+      btns.forEach((b, i) => {
+        if (i === idx) {
+          b.className = 'pipeline-btn p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50 text-right transition-all shadow-sm';
+        } else {
+          b.className = 'pipeline-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-right transition-all';
+        }
+      });
+      const item = pipelineData[idx];
+      const box = document.getElementById('pipeline-detail');
+      box.className = `mt-5 p-5 rounded-2xl bg-gradient-to-r ${item.color} border transition-all`;
+      box.innerHTML = `
+        <div class="flex items-start gap-3">
+          <span class="text-3xl">${item.icon}</span>
+          <div>
+            <h4 class="font-extrabold text-slate-950 text-base">${item.title}</h4>
+            <p class="text-sm text-slate-700 mt-1 leading-relaxed">${item.desc}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // Classification vs Regression interactive checker
+    const crData = [
+      { type: 'Classification', color: 'indigo', reason: 'لأن الناتج المتوقع هو فئة/كلمة محددة (Spam أو Not Spam) وليس رقماً مستمراً.' },
+      { type: 'Regression', color: 'emerald', reason: 'لأن سعر المنزل قيمة رقمية مستمرة (Predict a Number).' },
+      { type: 'Classification', color: 'indigo', reason: 'لأن الناتج فئة محددة من اختيارين (Pass أو Fail).' },
+      { type: 'Regression', color: 'emerald', reason: 'لأن درجة الحرارة قيمة رقمية مستمرة يمكن أن تأخذ أي رقم أو كسر.' },
+      { type: 'Classification', color: 'indigo', reason: 'لأننا نصنف الصورة إلى فئة (Cat أو Dog).' },
+      { type: 'Regression', color: 'emerald', reason: 'لأن راتب الموظف قيمة رقمية مستمرة.' },
+      { type: 'Classification', color: 'indigo', reason: 'في ملف heart.csv عمود target هو فئة ثنائية: مريض قلب (1) أو سليم (0).' },
+      { type: 'Regression', color: 'emerald', reason: 'في ملف Student_performance.csv مؤشر الأداء (Performance Index) هو رقم مستمر.' }
+    ];
+
+    function checkCR(idx) {
+      const item = crData[idx];
+      const resBox = document.getElementById('cr-result');
+      const isClass = item.type === 'Classification';
+      resBox.className = isClass
+        ? 'p-4 rounded-2xl bg-indigo-50 border-2 border-indigo-400 text-sm text-indigo-950 transition-all'
+        : 'p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-sm text-emerald-950 transition-all';
+      resBox.innerHTML = `
+        <div class="flex items-center gap-2 font-extrabold text-base mb-1">
+          <span>${isClass ? '🏷️' : '🔢'}</span>
+          <span>الإجابة: <span class="ltr-inline underline">${item.type}</span></span>
+        </div>
+        <p>${item.reason}</p>
+      `;
+    }
+
+    // Interactive Data Cleaning Simulator for grades.csv
+    const cleaningModes = {
+      raw: {
+        desc: 'الوضع الأصلي: ملف grades.csv فيه 51 صف، لكن عمود grade فيه 48 قيمة غير فارغة فقط، أي يوجد 3 قيم مفقودة (NaN) في الصفوف رقم 5 و 14 و 23.',
+        rows: [
+          { idx: 5, prev: 87, val: 'NaN', next: 65, note: 'قيمة مفقودة بين 87 و 65', status: 'nan' },
+          { idx: 14, prev: 77, val: 'NaN', next: 66, note: 'قيمة مفقودة بين 77 و 66', status: 'nan' },
+          { idx: 23, prev: 68, val: 'NaN', next: 85, note: 'قيمة مفقودة بين 68 و 85', status: 'nan' }
+        ]
+      },
+      dropna: {
+        desc: 'بعد تنفيذ df.dropna(): تم حذف الصفوف الثلاثة (5 و 14 و 23) بالكامل من الجدول، ليصبح عدد الصفوف المتبقية 48 صفاً فقط.',
+        rows: [
+          { idx: 5, prev: 87, val: 'DELETED (تم الحذف)', next: 65, note: 'حُذف الصف بالكامل', status: 'del' },
+          { idx: 14, prev: 77, val: 'DELETED (تم الحذف)', next: 66, note: 'حُذف الصف بالكامل', status: 'del' },
+          { idx: 23, prev: 68, val: 'DELETED (تم الحذف)', next: 85, note: 'حُذف الصف بالكامل', status: 'del' }
+        ]
+      },
+      mean: {
+        desc: "بعد تنفيذ df['grade'].fillna(df['grade'].mean()): تم تعويض كل خانات NaN بالمتوسط الحسابي العام لعمود الدرجات.",
+        rows: [
+          { idx: 5, prev: 87, val: 'Mean (المتوسط العام)', next: 65, note: 'تعويض بمتوسط العمود', status: 'mean' },
+          { idx: 14, prev: 77, val: 'Mean (المتوسط العام)', next: 66, note: 'تعويض بمتوسط العمود', status: 'mean' },
+          { idx: 23, prev: 68, val: 'Mean (المتوسط العام)', next: 85, note: 'تعويض بمتوسط العمود', status: 'mean' }
+        ]
+      },
+      interpolate: {
+        desc: "بعد تنفيذ df = df.interpolate(method='linear'): يحسب متوسط القيمتين المجاورتين (اللي قبلها واللي بعدها مباشرة) بدقة!",
+        rows: [
+          { idx: 5, prev: 87, val: '76.0', next: 65, note: '(87 + 65) / 2 = 76.0', status: 'ok' },
+          { idx: 14, prev: 77, val: '71.5', next: 66, note: '(77 + 66) / 2 = 71.5', status: 'ok' },
+          { idx: 23, prev: 68, val: '76.5', next: 85, note: '(68 + 85) / 2 = 76.5', status: 'ok' }
+        ]
+      }
+    };
+
+    function simulateClean(mode) {
+      const info = cleaningModes[mode];
+      document.getElementById('clean-explanation').textContent = info.desc;
+      const tbody = document.getElementById('clean-table-body');
+      tbody.innerHTML = info.rows.map(r => {
+        let badgeClass = 'bg-rose-100 text-rose-800 font-bold';
+        if (r.status === 'del') badgeClass = 'bg-slate-200 text-slate-600 line-through';
+        if (r.status === 'mean') badgeClass = 'bg-amber-100 text-amber-800 font-bold';
+        if (r.status === 'ok') badgeClass = 'bg-emerald-100 text-emerald-800 font-extrabold';
+        return `
+          <tr>
+            <td class="p-2.5 font-bold">${r.idx}</td>
+            <td class="p-2.5">${r.prev}</td>
+            <td class="p-2.5"><span class="px-2.5 py-1 rounded-lg ${badgeClass}">${r.val}</span></td>
+            <td class="p-2.5">${r.next}</td>
+            <td class="p-2.5 text-slate-600 font-sans text-xs">${r.note}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+    // Initialize cleaning table
+    simulateClean('raw');
+
+    // =========================================================================
+    // INTERACTIVE QUIZ BANK (18 CURRICULUM-ALIGNED QUESTIONS)
+    // =========================================================================
+    const rawQuestions = [
+      {
+        type: 'MCQ • الأساسيات',
+        q: 'ما هو نوع الذكاء الاصطناعي الوحيد الموجود والمطبق فعلياً في عالمنا اليوم (مثل ChatGPT)؟',
+        options: [
+          'General AI (AGI)',
+          'Narrow AI (Weak AI)',
+          'Super AI (ASI)',
+          'Quantum AI'
+        ],
+        correct: 1,
+        hint: 'تذكر: الذكاء المتخصص في مهمة واحدة محددة هو الموجود حالياً.',
+        explanation: 'النوع الوحيد الموجود فعلياً اليوم هو Narrow AI (Weak AI) لأنه متخصص في أداء مهام محددة، أما AGI و ASI فلم يتحققا بعد.'
+      },
+      {
+        type: 'MCQ • التصنيف والانحدار',
+        q: 'في مشروع تحليل بيانات الطلاب (Student_performance.csv)، إذا كان الهدف هو توقع قيمة Performance Index (رقم مستمر)، فما نوع هذه المشكلة؟',
+        options: [
+          'Classification',
+          'Clustering',
+          'Regression',
+          'Data Collection'
+        ],
+        correct: 2,
+        hint: 'القاعدة الذهبية: توقع فئة = Classification، توقع رقم مستمر = Regression.',
+        explanation: 'بما أن Performance Index هو قيمة رقمية مستمرة (Predict a Number)، فإن المشكلة تُعد Regression.'
+      },
+      {
+        type: 'MCQ • ملفات المشروع',
+        q: 'في ملف heart.csv، عمود الهدف (target) يأخذ القيمة 0 (سليم) أو 1 (مريض قلب). ما نوع هذه المهمة؟',
+        options: [
+          'Regression',
+          'Classification',
+          'Linear Interpolation',
+          'Dimensionality Reduction'
+        ],
+        correct: 1,
+        hint: 'الـ target هنا عبارة عن فئتين محددتين (0 أو 1) وليس رقماً مستمراً.',
+        explanation: 'لأن الهدف هو تصنيف الحالة إلى فئة من فئتين (0 أو 1)، فهي مهمة Classification.'
+      },
+      {
+        type: 'MCQ • دورة حياة علم البيانات',
+        q: 'ما هو الترتيب الصحيح للخطوات الثلاث الأولى في دورة حياة علم البيانات (Data Science Lifecycle)؟',
+        options: [
+          'EDA → Data Collection → Model Building',
+          'Data Collection → Data Preprocessing → EDA',
+          'Problem Definition → Data Collection → Deployment',
+          'Model Evaluation → Data Preprocessing → EDA'
+        ],
+        correct: 1,
+        hint: 'أولاً نجمع البيانات، ثم ننظفها، ثم نستكشفها.',
+        explanation: 'الترتيب الصحيح يبدأ بـ (1) Data Collection ثم (2) Data Preprocessing لتنظيف البيانات ثم (3) EDA لاستكشاف الأنماط.'
+      },
+      {
+        type: 'توقع ناتج الكود • NumPy',
+        q: 'ما هو ناتج تنفيذ الكود التالي في مكتبة NumPy؟',
+        code: 'import numpy as np\nnp.arange(0, 11, 2)',
+        options: [
+          'array([0, 2, 4, 6, 8])',
+          'array([0, 2, 4, 6, 8, 10])',
+          'array([2, 4, 6, 8, 10])',
+          'array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10])'
+        ],
+        correct: 1,
+        hint: 'البداية 0 مشمولة، والنهاية 11 غير مشمولة، والخطوة بمقدار 2.',
+        explanation: 'تبدأ الدالة من 0 وتزيد بمقدار 2 في كل خطوة حتى تصل إلى 10 (لأن 11 غير مشمولة)، فيكون الناتج array([0, 2, 4, 6, 8, 10]).'
+      },
+      {
+        type: 'MCQ • NumPy',
+        q: 'ما الفرق الأساسي بين np.arange و np.linspace(1, 2, 9) فيما يخص قيمة النهاية (Stop)؟',
+        options: [
+          'في linspace النهاية (2) مشمولة ضمن الناتج',
+          'في linspace النهاية (2) غير مشمولة أبداً',
+          'كلاهما يحذف قيمة النهاية دائماً',
+          'linspace تُرجع أعداداً صحيحة فقط'
+        ],
+        correct: 0,
+        hint: 'تذكر ناتج np.linspace(1, 2, 9) الذي ينتهي بـ 2.',
+        explanation: 'في np.linspace(1, 2, 9) يتم توليد 9 أعداد متساوية البعد بين 1 و 2 وتكون النهاية (2) مشمولة في المصفوفة.'
+      },
+      {
+        type: 'توقع ناتج الكود • NumPy',
+        q: 'إذا كانت b = np.array([[1.5, 2, 3], [4, 5, 6]])، فماذا تُرجع b.astype(int)؟',
+        code: 'b = np.array([[1.5, 2, 3], [4, 5, 6]])\nb.astype(int)',
+        options: [
+          '[[2, 2, 3], [4, 5, 6]] (مع التقريب لأقرب عدد صحيح)',
+          '[[1, 2, 3], [4, 5, 6]] (حذف الجزء العشري بدون تقريب)',
+          'خطأ برمجي TypeError',
+          '[1, 2, 3, 4, 5, 6]'
+        ],
+        correct: 1,
+        hint: 'astype(int) تقص الكسور العشرية ولا تقوم بالتقريب.',
+        explanation: 'التحويل باستخدام astype(int) يحذف الجزء العشري بدون تقريب، فتتحول 1.5 إلى 1 ويصبح الناتج [[1, 2, 3], [4, 5, 6]].'
+      },
+      {
+        type: 'توقع ناتج الكود • NumPy',
+        q: 'إذا كانت a = np.array([1, 2, 3])، ونفذنا np.insert(a, 1, 5)، فما هي قيمة المصفوفة الأصلية a بعدها؟',
+        code: 'a = np.array([1, 2, 3])\nnp.insert(a, 1, 5)\nprint(a)',
+        options: [
+          '[1, 5, 2, 3]',
+          '[5, 1, 2, 3]',
+          '[1, 2, 3]',
+          '[1, 2, 5, 3]'
+        ],
+        correct: 2,
+        hint: 'دوال التعديل في NumPy تُرجع مصفوفة جديدة ولا تُعدّل الأصلية.',
+        explanation: 'دالة np.insert تُرجع مصفوفة جديدة [1, 5, 2, 3] ولكنها لا تعدل المصفوفة الأصلية a، فتظل a كما هي [1, 2, 3].'
+      },
+      {
+        type: 'توقع ناتج الكود • NumPy',
+        q: 'ما ناتج جمع a + b باستخدام خاصية Broadcasting في الكود التالي؟',
+        code: 'a = np.array([1, 2, 3])\nb = np.array([[1.5, 2, 3], [4, 5, 6]])\na + b',
+        options: [
+          '[[2.5, 4., 6.], [5., 7., 9.]]',
+          '[[2.5, 3., 4.], [6., 7., 8.]]',
+          'ValueError: operands could not be broadcast',
+          '[2.5, 4., 6., 5., 7., 9.]'
+        ],
+        correct: 0,
+        hint: 'يتم جمع الصف [1, 2, 3] على كل صف من صفي المصفوفة b.',
+        explanation: 'بفضل Broadcasting، يُجمع [1, 2, 3] على الصف الأول [1.5, 2, 3] ليعطي [2.5, 4., 6.]، وعلى الصف الثاني [4, 5, 6] ليعطي [5., 7., 9.].'
+      },
+      {
+        type: 'MCQ • Pandas',
+        q: 'ما الفرق الحاسم عند التقطيع (Slicing) بين loc و iloc في مكتبة Pandas؟',
+        options: [
+          'loc يعتمد على الموقع الرقمي والنهاية غير مشمولة، بينما iloc يعتمد على الاسم',
+          'loc يعتمد على الاسم (Label) والنهاية مشمولة، بينما iloc يعتمد على الموقع (Position) والنهاية غير مشمولة',
+          'كلاهما يعتمد على الاسم فقط',
+          'iloc تُستخدم مع النصوص فقط'
+        ],
+        correct: 1,
+        hint: 'تذكر حرف i في iloc يعني Integer Position.',
+        explanation: 'loc يعتمد على اسم الصف/العمود (Label) وتكون النهاية مشمولة، بينما iloc يعتمد على الترتيب الرقمي (Position) وتكون النهاية غير مشمولة.'
+      },
+      {
+        type: 'MCQ • تنظيف البيانات (grades.csv)',
+        q: 'في ملف grades.csv، توجد قيمة مفقودة NaN في الصف 5 بين الدرجتين 87 و 65. ما القيمة التي يضعها df.interpolate(method="linear")؟',
+        options: [
+          '87.0',
+          '65.0',
+          '76.0',
+          '0.0'
+        ],
+        correct: 2,
+        hint: 'التعويض الخطي يحسب متوسط القيمتين المجاورتين مباشرة.',
+        explanation: 'التعويض الخطي يحسب متوسط القيمة السابقة والتالية: (87 + 65) / 2 = 76.0.'
+      },
+      {
+        type: 'MCQ • Pandas',
+        q: 'أي أمر يُستخدم لحذف الصفوف المكررة نهائياً من DataFrame اسمه df؟',
+        options: [
+          'df.duplicated().sum()',
+          'df = df.drop_duplicates()',
+          'df = df.dropna()',
+          'df.isnull().sum()'
+        ],
+        correct: 1,
+        hint: 'duplicated().sum() للعد فقط، أما الحذف فيتم بدالة drop_duplicates.',
+        explanation: 'الدالة df.drop_duplicates() هي المسؤولة عن حذف الصفوف المكررة وإرجاع جدول نظيف بدون تكرار.'
+      },
+      {
+        type: 'MCQ • Matplotlib',
+        q: 'لماذا يجب استدعاء plt.savefig("temp.png") قبل plt.show() في Matplotlib؟',
+        options: [
+          'لأن plt.show() تمسح اللوحة بعد عرضها، فإذا جاءت savefig بعدها ستحفظ صورة بيضاء فارغة',
+          'لأن savefig لا تعمل إلا في أول سطر في البرنامج',
+          'لتقليل حجم الصورة تلقائياً',
+          'لا يوجد فرق في الترتيب بينهما'
+        ],
+        correct: 0,
+        hint: 'بعد show() يتم تفريغ الشكل من الذاكرة.',
+        explanation: 'استدعاء plt.show() يعرض الرسمة ثم يفرغ الشكل الحالي، لذلك استدعاء savefig() بعدها يؤدي لحفظ صورة فارغة.'
+      },
+      {
+        type: 'MCQ • Matplotlib',
+        q: 'أي دالة رسم تُستخدم لتقسيم البيانات الرقمية المستمرة إلى فترات (bins) وعدّ التكرار داخل كل فترة؟',
+        options: [
+          'plt.scatter(x, y)',
+          'plt.bar(x, y)',
+          'plt.hist(my_data, bins=5)',
+          'plt.plot(x, y)'
+        ],
+        correct: 2,
+        hint: 'المدرج التكراري يأخذ معامل bins.',
+        explanation: 'المدرج التكراري plt.hist(my_data, bins=5) يقسم البيانات الرقمية المستمرة إلى 5 فترات ويحسب تكرار القيم في كل فترة.'
+      },
+      {
+        type: 'MCQ • Seaborn',
+        q: 'ما الخطأ في تنفيذ sns.heatmap(df) مباشرة على البيانات الخام بدلاً من sns.heatmap(df.corr(), annot=True)؟',
+        options: [
+          'اختلاف مقياس الأرقام بين الأعمدة يجعل الألوان بلا معنى إحصائي',
+          'الدالة heatmap لا تقبل إلا عموداً واحداً فقط',
+          'تؤدي لحذف القيم المفقودة تلقائياً',
+          'تعمل فقط مع النصوص'
+        ],
+        correct: 0,
+        hint: 'تخيل مقارنة عمود العمر (20-60) مع عمود عدد السكان (بالملايين) في نفس الخريطة!',
+        explanation: 'اختلاف مقياس الأرقام (Scale) بين الأعمدة الخام يجعل الألوان غير معبرة، بينما df.corr() توحد المقياس بين -1 و +1 لقياس الارتباط.'
+      },
+      {
+        type: 'MCQ • Seaborn',
+        q: 'أي رسم بياني في Seaborn يعرض ملخص الـ 5 أرقام (Min, Q1, Median, Q3, Max) ويكشف القيم الشاذة Outliers مثل درجة 60؟',
+        options: [
+          'sns.regplot()',
+          'sns.boxplot()',
+          'sns.heatmap()',
+          'plt.plot()'
+        ],
+        correct: 1,
+        hint: 'رسم الصندوق والشاربين يكشف القيم الشاذة كنقاط خارج الصندوق.',
+        explanation: 'رسم sns.boxplot() يعرض الـ 5 أرقام الإحصائية ويكشف القيم الشاذة (Outliers) بوضوح.'
+      },
+      {
+        type: 'MCQ • Orange Data Mining',
+        q: 'في برنامج Orange Data Mining، ما هي الأداة (Widget) التي تقابل دالة pd.read_csv() في بايثون؟',
+        options: [
+          'Data Table',
+          'Distributions',
+          'File',
+          'Scatter Plot'
+        ],
+        correct: 2,
+        hint: 'هي أول أداة تسحبها لتحميل ملف البيانات.',
+        explanation: 'أداة File في Orange هي المسؤولة عن قراءة وتحميل ملفات البيانات وتقابل pd.read_csv() في Pandas.'
+      },
+      {
+        type: 'MCQ • Orange & Iris Dataset',
+        q: 'عند رسم بيانات Iris Dataset في أداة Scatter Plot داخل Orange بوضع petal length على X و petal width على Y، ماذا نلاحظ؟',
+        options: [
+          'تداخل جميع الأنواع الثلاثة بالكامل',
+          'انفصال نوع Iris-setosa بصرياً في مجموعة مستقلة تماماً عن Versicolor و Virginica',
+          'اختفاء بيانات Iris-setosa من الرسمة',
+          'ظهور خط انحدار عمودي'
+        ],
+        correct: 1,
+        hint: 'أبعاد البتلة (petal) تميز Iris-setosa بوضوح تام.',
+        explanation: 'رسم petal length مقابل petal width يفصل نوع Iris-setosa بصرياً في مجموعة مستقلة تماماً عن النوعين الآخرين.'
+      }
+    ];
+
+    let currentQuestions = [...rawQuestions];
+    let userAnswers = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = currentQuestions.map((item, qIdx) => {
+        const answered = userAnswers[qIdx] !== undefined;
+        const userChoice = userAnswers[qIdx];
+        const isCorrect = userChoice === item.correct;
+
+        let codeHtml = '';
+        if (item.code) {
+          codeHtml = `<pre class="code-font p-3.5 my-3 rounded-xl text-xs sm:text-sm text-emerald-300 bg-slate-950 overflow-x-auto">${item.code}</pre>`;
+        }
+
+        const optionsHtml = item.options.map((opt, oIdx) => {
+          let btnClass = 'border-slate-200 bg-slate-50 hover:bg-purple-50 hover:border-purple-300 text-slate-800';
+          let badge = '';
+
+          if (answered) {
+            if (oIdx === item.correct) {
+              btnClass = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-extrabold ring-2 ring-emerald-200';
+              badge = '<span class="text-emerald-600 font-black">✅ الإجابة الصحيحة</span>';
+            } else if (oIdx === userChoice) {
+              btnClass = 'border-rose-500 bg-rose-50 text-rose-950 font-bold';
+              badge = '<span class="text-rose-600 font-black">❌ اختيارك</span>';
+            } else {
+              btnClass = 'border-slate-200 bg-slate-50/50 text-slate-400';
+            }
+          }
+
+          return `
+            <button
+              onclick="answerQuestion(${qIdx}, ${oIdx})"
+              ${answered ? 'disabled' : ''}
+              class="w-full p-3.5 rounded-xl border-2 text-right text-xs sm:text-sm transition-all flex items-center justify-between gap-2 ${btnClass}">
+              <span class="ltr-inline text-right font-sans">${opt}</span>
+              ${badge}
+            </button>
+          `;
+        }).join('');
+
+        let feedbackHtml = '';
+        if (answered) {
+          feedbackHtml = `
+            <div class="mt-4 p-4 rounded-2xl ${isCorrect ? 'bg-emerald-50 border border-emerald-200 text-emerald-950' : 'bg-rose-50 border border-rose-200 text-rose-950'} text-xs sm:text-sm space-y-1">
+              <div class="font-extrabold">${isCorrect ? '🎉 ممتاز! إجابة صحيحة' : '💡 ركز في السبب ده عشان متغلطش فيها في الامتحان:'}</div>
+              <p class="leading-relaxed">${item.explanation}</p>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-extrabold">
+                سؤال ${qIdx + 1} من ${currentQuestions.length} • ${item.type}
+              </span>
+              <button onclick="toggleReveal('hint-${qIdx}')" class="px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition">
+                💡 تلميح (Hint)
+              </button>
+            </div>
+
+            <h4 class="text-base sm:text-lg font-extrabold text-slate-900 leading-relaxed">${item.q}</h4>
+            ${codeHtml}
+
+            <div id="hint-${qIdx}" class="hidden my-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-semibold">
+              <strong>تلميح:</strong> ${item.hint}
+            </div>
+
+            <div class="space-y-2.5 mt-4">
+              ${optionsHtml}
+            </div>
+
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join('');
+
+      updateQuizScore();
+    }
+
+    function answerQuestion(qIdx, oIdx) {
+      if (userAnswers[qIdx] !== undefined) return;
+      userAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function updateQuizScore() {
+      const total = currentQuestions.length;
+      const answeredCount = Object.keys(userAnswers).length;
+      let score = 0;
+      for (const [qIdx, ans] of Object.entries(userAnswers)) {
+        if (currentQuestions[qIdx].correct === ans) score++;
+      }
+
+      document.getElementById('header-score').textContent = `${score} / ${total}`;
+
+      const summaryCard = document.getElementById('quiz-summary-card');
+      if (answeredCount === total) {
+        summaryCard.classList.remove('hidden');
+        document.getElementById('quiz-final-score').textContent = `${score} / ${total}`;
+        if (score >= 15) {
+          document.getElementById('quiz-final-title').textContent = 'أداء أسطوري يا باشمهندس! 🏆';
+          document.getElementById('quiz-final-msg').textContent = 'أنت جاهز تماماً لتقفيل امتحان علوم البيانات والذكاء الاصطناعي!';
+        } else if (score >= 11) {
+          document.getElementById('quiz-final-title').textContent = 'مجهود ممتاز جداً! 👏';
+          document.getElementById('quiz-final-msg').textContent = 'راجع الأسئلة اللي غلطت فيها فوق وهتبقى 100% جاهز.';
+        } else {
+          document.getElementById('quiz-final-title').textContent = 'بداية كويسة! 💪';
+          document.getElementById('quiz-final-msg').textContent = 'ارجع للأقسام التفاعلية فوق راجع الأكواد وبعدين عيد الاختبار.';
+        }
+      } else {
+        summaryCard.classList.add('hidden');
+      }
+    }
+
+    function resetAndShuffleQuiz() {
+      userAnswers = {};
+      currentQuestions = [...rawQuestions].sort(() => Math.random() - 0.5);
+      renderQuiz();
+    }
+
+    // Initialize quiz on load
+    renderQuiz();
   </script>
 </body>
 </html>
