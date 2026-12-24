@@ -1,1432 +1,1506 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="ar" dir="rtl" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Exam Prep Platform | Management & Scientific Communication</title>
+  <title>Probability Master Lab | منصة الاحتمالات التفاعلية</title>
+
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Google Fonts: Tajawal, Cairo (Arabic) & Inter (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX via CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           colors: {
-            obsidian: '#0B1120',
-            slatecard: '#0F172A',
-            slateborder: '#1E293B',
-            electric: '#38BDF8',
-            gold: '#F59E0B',
+            obsidian: '#090d16',
+            cardbg: '#111827',
+            borderdark: '#1e293b',
+            gold: '#f59e0b',
+            neonblue: '#38bdf8',
           },
           fontFamily: {
-            sans: ['Inter', 'Segoe UI', 'sans-serif'],
-            arabic: ['Cairo', 'Tajawal', 'sans-serif'],
+            ar: ['Tajawal', 'Cairo', 'sans-serif'],
+            en: ['Inter', 'sans-serif'],
           }
         }
       }
-    }
+    };
   </script>
+
   <style>
     body {
-      background-color: #0B1120;
-      color: #F1F5F9;
-      font-family: 'Inter', 'Segoe UI', sans-serif;
+      background-color: #090d16;
+      background-image:
+        radial-gradient(at 88% 4%, rgba(56, 189, 248, 0.1) 0px, transparent 42%),
+        radial-gradient(at 12% 10%, rgba(245, 158, 11, 0.08) 0px, transparent 42%);
+      color: #f3f4f6;
+      font-family: 'Tajawal', 'Cairo', 'Inter', sans-serif;
     }
-    .arabic-hint {
-      font-family: 'Cairo', 'Tajawal', sans-serif;
-      direction: rtl;
-      text-align: right;
+
+    .glass-card {
+      background: rgba(17, 24, 39, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid #1e293b;
     }
-    .custom-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+
+    .ltr-block {
+      direction: ltr !important;
+      text-align: left !important;
+      font-family: 'Inter', sans-serif;
     }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: #0B1120;
+
+    .katex {
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+      display: inline-block;
     }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: #334155;
-      border-radius: 9999px;
+
+    .katex-display {
+      direction: ltr !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.4rem 0;
     }
-    .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: #475569;
+
+    /* Smooth accordion */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease-out, opacity 0.22s ease;
+      opacity: 0;
     }
+    .accordion-content.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .accordion-inner { overflow: hidden; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-electric/30 selection:text-white">
-  <!-- App Container -->
-  <div id="app" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20">
-    <!-- Top Header & Subject Switcher -->
-    <header class="mb-6">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
-        <div>
-          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white flex items-center gap-2.5">
-            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-electric/15 text-electric border border-electric/30">
-              🎓
-            </span>
-            University Exam Prep
-          </h1>
-          <p class="text-sm text-slate-400 mt-1 arabic-hint text-left md:text-left" dir="rtl">
-            منصة المراجعة التفاعلية — مادتان منفصلتان مع هنتات بالعربي وحفظ تلقائي للتقدم
-          </p>
-        </div>
+<body class="min-h-screen antialiased pb-20">
 
-        <!-- Subject Switcher -->
-        <div class="flex flex-col sm:flex-row bg-slatecard p-1.5 rounded-2xl border border-slateborder shadow-lg gap-1.5">
-          <button id="btn-subj-mgmt" onclick="switchSubject('mgmt')"
-            class="flex-1 md:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 arabic-hint">
-            <span>📘 بصمجيات البشمهندسه جنه (الاختياري فقط - 39 سؤال)</span>
-          </button>
-          <button id="btn-subj-scicomm" onclick="switchSubject('scicomm')"
-            class="flex-1 md:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 arabic-hint">
-            <span>🔬 التواصل العلمي Scientific Communication (كل الأسئلة - 90 سؤال)</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Subject Hero Banner + Live Progress -->
-      <div id="subject-banner" class="bg-slatecard border border-slateborder rounded-2xl p-5 shadow-xl relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-r from-electric/5 via-transparent to-gold/5 pointer-events-none"></div>
-        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 glass-card border-b border-[#1e293b] shadow-2xl">
+    <div class="max-w-7xl mx-auto px-4 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-500 to-sky-400 flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0">
+            <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </div>
           <div>
-            <div class="flex flex-wrap items-center gap-2 mb-1.5">
-              <span id="banner-badge" class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-electric/15 text-electric border border-electric/30"></span>
-              <span id="banner-arabic-tag" class="arabic-hint text-xs font-semibold px-2.5 py-1 rounded-full bg-gold/15 text-gold border border-gold/30"></span>
-            </div>
-            <h2 id="banner-title" class="text-xl font-bold text-white"></h2>
-            <p id="banner-subtitle" class="text-sm text-slate-400 mt-1"></p>
-          </div>
-
-          <!-- Stats Cards -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full lg:w-auto">
-            <div class="bg-obsidian/80 border border-slateborder rounded-xl px-4 py-2.5 text-center">
-              <div class="text-xs text-slate-400">Answered</div>
-              <div id="stat-answered" class="text-lg font-bold text-white mt-0.5">0/0</div>
-            </div>
-            <div class="bg-obsidian/80 border border-slateborder rounded-xl px-4 py-2.5 text-center">
-              <div class="text-xs text-slate-400">Correct</div>
-              <div id="stat-correct" class="text-lg font-bold text-emerald-400 mt-0.5">0</div>
-            </div>
-            <div class="bg-obsidian/80 border border-slateborder rounded-xl px-4 py-2.5 text-center">
-              <div class="text-xs text-slate-400">Mistakes</div>
-              <div id="stat-wrong" class="text-lg font-bold text-rose-400 mt-0.5">0</div>
-            </div>
-            <div class="bg-obsidian/80 border border-slateborder rounded-xl px-4 py-2.5 text-center">
-              <div class="text-xs text-slate-400">Accuracy</div>
-              <div id="stat-accuracy" class="text-lg font-bold text-electric mt-0.5">0%</div>
-            </div>
+            <h1 class="text-base sm:text-xl font-extrabold text-white flex flex-wrap items-center gap-2">
+              <span>منصة الاحتمالات التفاعلية</span>
+              <span class="text-slate-600 font-light">|</span>
+              <span class="font-en text-sky-400 text-sm sm:text-lg" dir="ltr">Probability Master Lab</span>
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-400">جميع أسئلة <span class="font-en" dir="ltr">mcq on probability.pdf</span> — 90 سؤالاً (1–32 و 43–100) مع تلميحات وحلول تفصيلية بالعربي</p>
           </div>
         </div>
 
-        <!-- Progress Bar -->
-        <div class="mt-4">
-          <div class="flex justify-between text-xs text-slate-400 mb-1.5">
-            <span>Progress</span>
-            <span id="progress-label">0% Completed</span>
+        <!-- Score Tracker & Controls -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <!-- Timer (Exam Mode) -->
+          <div id="timer-wrap" class="hidden items-center gap-2 bg-amber-500/15 border border-amber-400/40 rounded-xl px-3 py-1.5 text-amber-300 font-en text-sm font-bold" dir="ltr">
+            <span>⏱</span>
+            <span id="timer-display">90:00</span>
+            <select id="timer-select" onchange="changeTimerDuration(this.value)" class="bg-slate-900 text-xs text-amber-200 rounded-lg px-1.5 py-0.5 border border-amber-500/30 focus:outline-none cursor-pointer">
+              <option value="90" selected>90m</option>
+              <option value="60">60m</option>
+              <option value="45">45m</option>
+              <option value="30">30m</option>
+            </select>
           </div>
-          <div class="w-full h-2.5 bg-obsidian rounded-full overflow-hidden border border-slateborder">
-            <div id="progress-bar" class="h-full bg-gradient-to-r from-electric to-gold transition-all duration-300" style="width: 0%"></div>
+
+          <div class="flex items-center gap-3 bg-slate-900/90 border border-[#1e293b] rounded-xl px-3.5 py-1.5 text-xs sm:text-sm">
+            <div class="text-center">
+              <span class="block text-[10px] text-slate-400">الدرجة</span>
+              <span id="stat-score" class="font-bold text-amber-400 font-en">0</span>
+            </div>
+            <div class="w-px h-6 bg-slate-800"></div>
+            <div class="text-center">
+              <span class="block text-[10px] text-slate-400">المُجاب</span>
+              <span id="stat-answered" class="font-bold text-sky-400 font-en">0/90</span>
+            </div>
+            <div class="w-px h-6 bg-slate-800"></div>
+            <div class="text-center">
+              <span class="block text-[10px] text-slate-400">الدقة</span>
+              <span id="stat-accuracy" class="font-bold text-emerald-400 font-en">0%</span>
+            </div>
           </div>
+
+          <button onclick="toggleShuffle()" id="shuffle-btn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-[#1e293b] text-xs font-semibold text-sky-300 transition cursor-pointer flex items-center gap-1.5">
+            <span>🔀</span> خلط الأسئلة
+          </button>
+          <button onclick="openResetModal()" class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-xs font-semibold text-amber-300 transition cursor-pointer flex items-center gap-1.5">
+            <span>↻</span> إعادة
+          </button>
         </div>
       </div>
-    </header>
 
-    <!-- Sub-Tabs Navigation -->
-    <nav id="subtabs-bar" class="flex flex-wrap gap-2 mb-5"></nav>
-
-    <!-- Controls Bar -->
-    <section class="bg-slatecard border border-slateborder rounded-2xl p-4 mb-6 flex flex-col gap-3">
-      <!-- Search Bar -->
-      <div class="relative w-full">
-        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 pointer-events-none">🔍</span>
-        <input id="search-input" type="text" oninput="handleSearch(this.value)"
-          placeholder="Search questions or keywords (English / عربي)..."
-          class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-obsidian border border-slateborder text-sm text-white placeholder-slate-500 focus:outline-none focus:border-electric transition" />
-        <button id="clear-search" onclick="clearSearch()"
-          class="hidden absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-white text-sm">
-          ✕
-        </button>
+      <!-- Progress Bar -->
+      <div class="mt-3 w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-gradient-to-l from-sky-400 via-amber-400 to-emerald-400 transition-all duration-500" style="width: 0%;"></div>
       </div>
+    </div>
+  </header>
 
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Left/Main Column -->
+    <div class="lg:col-span-9 space-y-5">
+
+      <!-- Mode Switcher & Bookmark Filter -->
+      <div class="glass-card rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <button id="mode-practice-btn" onclick="setMode('practice')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-sky-500/20 text-sky-300 border-sky-400/50">
+            ⚡ وضع التدريب (Practice Mode)
+          </button>
+          <button id="mode-exam-btn" onclick="setMode('exam')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-slate-800/60 text-slate-400 border-[#1e293b] hover:text-white">
+            📝 وضع الامتحان (Exam Mode)
+          </button>
+        </div>
+
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-medium text-slate-400 mr-1 arabic-hint">تصفية:</span>
-          <button onclick="setFilter('all')" data-filter="all" class="filter-btn arabic-hint px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">الكل</button>
-          <button onclick="setFilter('answered')" data-filter="answered" class="filter-btn arabic-hint px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">تم الحل</button>
-          <button onclick="setFilter('unanswered')" data-filter="unanswered" class="filter-btn arabic-hint px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">لم تُحل</button>
-          <button onclick="setFilter('wrong')" data-filter="wrong" class="filter-btn arabic-hint px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">إجابات خاطئة</button>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-shuffle" onclick="toggleShuffle()"
-            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slateborder bg-obsidian text-slate-300 hover:border-electric/50 hover:text-white transition-all flex items-center gap-1.5">
-            🔀 <span>Shuffle</span>
+          <button id="bookmark-filter-btn" onclick="toggleBookmarkFilter()" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-[#1e293b] bg-slate-800/60 text-slate-300 hover:border-amber-400/50 hover:text-amber-300 transition cursor-pointer">
+            ⭐ المحفوظة (<span id="bookmark-count">0</span>)
           </button>
-          <button id="btn-all-hints" onclick="toggleAllHints()"
-            class="arabic-hint px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-gold/40 bg-gold/10 text-gold hover:bg-gold/20 transition-all flex items-center gap-1.5">
-            💡 <span id="label-all-hints">إظهار كل الهنتات</span>
-          </button>
-          <button onclick="openResetModal()"
-            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-rose-500/30 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition-all flex items-center gap-1.5">
-            ↺ <span>Reset Progress</span>
+          <button id="submit-exam-btn" onclick="finishExam()" class="hidden px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-l from-amber-500 to-amber-400 text-slate-950 hover:brightness-110 shadow-lg shadow-amber-500/20 transition cursor-pointer">
+            ✅ إنهاء وتصحيح الامتحان
           </button>
         </div>
       </div>
-    </section>
 
-    <!-- Questions List -->
-    <main id="questions-container" class="space-y-4"></main>
+      <!-- Category Filter Pills -->
+      <div id="category-tabs" class="flex flex-wrap gap-2"></div>
 
-    <!-- Empty State -->
-    <div id="empty-state" class="hidden text-center py-16 bg-slatecard border border-slateborder rounded-2xl">
-      <div class="text-4xl mb-3">🔍</div>
-      <h3 class="text-lg font-semibold text-white">No questions match this filter</h3>
-      <p class="text-sm text-slate-400 mt-1">Try switching back to "All" or another sub-tab.</p>
-      <button onclick="setFilter('all')" class="mt-4 px-4 py-2 rounded-xl bg-electric text-obsidian text-sm font-semibold hover:bg-electric/90 transition">
-        Show All Questions
-      </button>
+      <!-- Active Filter Banner -->
+      <div id="filter-banner" class="hidden glass-card rounded-xl px-4 py-2.5 border border-rose-500/30 bg-rose-500/10 flex items-center justify-between gap-2 text-xs sm:text-sm">
+        <span class="text-rose-200 font-semibold">🔍 يتم الآن عرض الأسئلة الخاطئة أو المحفوظة فقط للمراجعة.</span>
+        <button onclick="resetFilters()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold cursor-pointer">عرض الكل</button>
+      </div>
+
+      <!-- PDF Numbering Notice -->
+      <div class="rounded-xl px-4 py-2.5 bg-slate-900/70 border border-[#1e293b] text-xs text-slate-400 flex items-center gap-2">
+        <span class="text-amber-400">ℹ️</span>
+        <span>تم تضمين جميع أسئلة الملف الأصلي (90 سؤالاً): الأرقام <strong>1–32</strong> و <strong>43–100</strong> (الأسئلة 33–42 غير موجودة في ملف الـ PDF الأصلي).</span>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="questions-container" class="space-y-5"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden glass-card rounded-2xl p-12 text-center space-y-3">
+        <div class="text-4xl">✨</div>
+        <h3 class="text-lg font-bold text-white">لا توجد أسئلة مطابقة لهذا الفلتر</h3>
+        <p class="text-sm text-slate-400">يمكنك العودة لعرض جميع الأسئلة أو اختيار تصنيف آخر.</p>
+        <button onclick="resetFilters()" class="mt-2 px-5 py-2 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-400/40 text-sm font-semibold cursor-pointer">عرض جميع الأسئلة</button>
+      </div>
+    </div>
+
+    <!-- Sidebar: Question Navigator Grid -->
+    <aside class="lg:col-span-3">
+      <div class="glass-card rounded-2xl p-4 lg:sticky lg:top-28 space-y-4">
+        <div class="flex items-center justify-between border-b border-[#1e293b] pb-2.5">
+          <h2 class="text-sm font-bold text-white">🧭 خريطة الأسئلة</h2>
+          <span class="text-[11px] text-slate-400 font-en">90 Qs</span>
+        </div>
+
+        <div id="navigator-grid" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-[340px] lg:max-h-[480px] overflow-y-auto pr-0.5"></div>
+
+        <!-- Legend -->
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#1e293b] text-[11px] text-slate-300">
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-800 border border-slate-700 inline-block"></span> لم يُجب</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-500/40 border border-sky-400 inline-block"></span> مُجاب</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500/40 border border-emerald-400 inline-block"></span> صحيح</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500/40 border border-rose-400 inline-block"></span> خطأ</div>
+          <div class="flex items-center gap-1.5 col-span-2"><span class="w-3 h-3 rounded ring-2 ring-amber-400 bg-slate-800 inline-block"></span> محفوظ (Starred)</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Custom Reset Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-amber-500/30 shadow-2xl space-y-4 text-center">
+      <div class="w-12 h-12 mx-auto rounded-full bg-amber-500/15 text-amber-400 flex items-center justify-center text-2xl">↻</div>
+      <h3 class="text-lg font-bold text-white">إعادة تعيين الامتحان</h3>
+      <p class="text-sm text-slate-300">هل أنت متأكد من مسح جميع إجاباتك الحالية وإعادة تشغيل المؤقت؟</p>
+      <div class="flex items-center gap-3 pt-2">
+        <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition cursor-pointer">إلغاء</button>
+        <button onclick="confirmResetExam()" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold transition cursor-pointer">نعم، ابدأ من جديد</button>
+      </div>
     </div>
   </div>
 
-  <!-- Custom Reset Confirmation Modal (No native alert/confirm) -->
-  <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-    <div class="bg-slatecard border border-slateborder rounded-2xl max-w-md w-full p-6 shadow-2xl">
-      <h3 class="text-lg font-bold text-white mb-2">Reset Subject Progress?</h3>
-      <p class="text-sm text-slate-400 mb-5">
-        This will clear all saved answers and essay drafts for <strong id="reset-subj-name" class="text-white"></strong>. The other subject will not be affected.
-      </p>
-      <div class="flex justify-end gap-3">
-        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-obsidian border border-slateborder text-slate-300 hover:text-white transition">
-          Cancel
+  <!-- Results Summary Modal -->
+  <div id="summary-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-sky-400/30 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
+      <div class="text-center space-y-1.5">
+        <div class="text-4xl">🏆</div>
+        <h2 class="text-2xl font-extrabold text-white">ملخص نتيجة الامتحان</h2>
+        <p class="text-sm text-slate-400">تحليل أدائك التفصيلي حسب كل قسم والوقت المستغرق</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+        <div class="bg-slate-900/90 rounded-2xl p-3.5 border border-[#1e293b]">
+          <div class="text-[11px] text-slate-400">النسبة المئوية</div>
+          <div id="sum-acc" class="text-2xl font-extrabold text-amber-400 mt-1 font-en">0%</div>
+        </div>
+        <div class="bg-slate-900/90 rounded-2xl p-3.5 border border-[#1e293b]">
+          <div class="text-[11px] text-slate-400">صحيح</div>
+          <div id="sum-correct" class="text-2xl font-extrabold text-emerald-400 mt-1 font-en">0</div>
+        </div>
+        <div class="bg-slate-900/90 rounded-2xl p-3.5 border border-[#1e293b]">
+          <div class="text-[11px] text-slate-400">خطأ</div>
+          <div id="sum-wrong" class="text-2xl font-extrabold text-rose-400 mt-1 font-en">0</div>
+        </div>
+        <div class="bg-slate-900/90 rounded-2xl p-3.5 border border-[#1e293b]">
+          <div class="text-[11px] text-slate-400">متروك</div>
+          <div id="sum-skipped" class="text-2xl font-extrabold text-slate-300 mt-1 font-en">0</div>
+        </div>
+      </div>
+
+      <div class="text-center text-xs text-sky-300 bg-sky-500/10 border border-sky-400/20 rounded-xl py-2 px-3">
+        ⏱ الوقت المستغرق: <span id="sum-time" class="font-bold font-en">00:00</span>
+      </div>
+
+      <div class="space-y-2.5">
+        <h4 class="text-sm font-bold text-slate-200">📊 دقة الإجابات حسب القسم:</h4>
+        <div id="summary-breakdown" class="space-y-2.5"></div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 pt-2">
+        <button onclick="retryWrongQuestions()" class="flex-1 py-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-sm font-bold transition cursor-pointer">
+          🔄 إعادة الأسئلة الخاطئة
         </button>
-        <button onclick="confirmResetSubject()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-500 text-white hover:bg-rose-600 transition">
-          Yes, Reset
+        <button onclick="closeSummaryModal(); openResetModal();" class="flex-1 py-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-sm font-bold transition cursor-pointer">
+          ↻ ابدأ من جديد (Start Over)
+        </button>
+        <button onclick="closeSummaryModal()" class="flex-1 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-bold transition cursor-pointer">
+          مراجعة الامتحان
         </button>
       </div>
     </div>
   </div>
 
+  <!-- Application Script -->
   <script>
-    // =========================================================
-    // 1. COMPLETE VERBATIM QUESTION DATA
-    // =========================================================
-    const DATA = {
-      mgmt: {
-        id: 'mgmt',
-        name: 'Management & Operations',
-        badge: 'Subject 1 • 39 MCQs Only',
-        arabicTag: 'بصمجيات البشمهندسه جنه — الاختياري فقط',
-        subtitle: 'Foundations & Excellence (19 MCQs) + Management Functions & Skills (20 MCQs). No True/False questions included.',
-        tabs: [
-          { id: 'part1', label: 'الجزء الأول: الأساسيات والتميز المؤسسي', count: 19 },
-          { id: 'part2', label: 'الجزء الثاني: وظائف ومهارات الإدارة', count: 20 }
-        ],
-        questions: [
-          // PART 1: Foundations & Excellence (19 MCQs)
-          {
-            id: 'm1-1', tab: 'part1', num: 1, type: 'mcq',
-            q: 'The difference between data and information; data is a set of facts like',
-            options: { A: 'Sales percentage and statistics', B: 'Sales percentage only', C: 'Treating only', D: 'Collecting only' },
-            correct: 'A',
-            hint: 'البيانات (Data) هي حقائق خام وأرقام وإحصائيات قبل المعالجة، مثل نسب المبيعات والإحصائيات.'
-          },
-          {
-            id: 'm1-2', tab: 'part1', num: 2, type: 'mcq',
-            q: 'The difference between information and data.',
-            options: { A: 'Treating only', B: 'Sales percentage only', C: 'Treating and collecting', D: 'Pictures' },
-            correct: 'C',
-            hint: 'المعلومات (Information) تنتج عن جمع البيانات ومعالجتها (Treating and collecting).'
-          },
-          {
-            id: 'm1-3', tab: 'part1', num: 3, type: 'mcq',
-            q: 'Effectiveness: Measured by the extent to which ... are achieved.',
-            options: { A: 'Objectives', B: 'Processes', C: 'Competitive', D: 'Resources' },
-            correct: 'A',
-            hint: 'الفاعلية (Effectiveness) تُقاس بمدى تحقيق الأهداف (Objectives).'
-          },
-          {
-            id: 'm1-4', tab: 'part1', num: 4, type: 'mcq',
-            q: '... means doing the right things.',
-            options: { A: 'Effectiveness', B: 'Competitive', C: 'Efficiency', D: 'Effort only' },
-            correct: 'A',
-            hint: 'فعل الأشياء الصحيحة (Doing the right things) = الفاعلية (Effectiveness).'
-          },
-          {
-            id: 'm1-5', tab: 'part1', num: 5, type: 'mcq',
-            q: '... means doing things right.',
-            options: { A: 'Efficiency, Effectiveness', B: 'Competitive', C: 'Efficiency', D: 'Effort only' },
-            correct: 'C',
-            hint: 'فعل الأشياء بطريقة صحيحة (Doing things right) = الكفاءة (Efficiency).'
-          },
-          {
-            id: 'm1-6', tab: 'part1', num: 6, type: 'mcq',
-            q: 'Means the ability to accomplish the required tasks and work accurately.',
-            options: { A: 'Effectiveness', B: 'Efficiency', C: 'Competitive', D: 'Processes' },
-            correct: 'B',
-            hint: 'القدرة على إنجاز المهام المطلوبة بدقة بأقل موارد = الكفاءة (Efficiency).'
-          },
-          {
-            id: 'm1-7', tab: 'part1', num: 7, type: 'mcq',
-            q: '... it means achieving the desired goals and results. It focuses on achieving the right and effective results.',
-            options: { A: 'Effectiveness', B: 'Efficiency', C: 'Competitive', D: 'Processes' },
-            correct: 'A',
-            hint: 'التركيز على تحقيق الأهداف والنتائج الصحيحة والمرغوبة = الفاعلية (Effectiveness).'
-          },
-          {
-            id: 'm1-8', tab: 'part1', num: 8, type: 'mcq',
-            q: "The inputs to the organization's operations are...",
-            options: { A: 'Raw materials', B: 'Human resources', C: 'Products', D: 'Equipment' },
-            correct: 'A',
-            hint: 'المدخلات الأساسية لعمليات المؤسسة هي المواد الخام (Raw materials).'
-          },
-          {
-            id: 'm1-9', tab: 'part1', num: 9, type: 'mcq',
-            q: "Today's business organizations cannot succeed without...",
-            options: { A: 'Application', B: 'Good data', C: 'Competitive advantage', D: 'Environment' },
-            correct: 'B',
-            hint: 'منظمات الأعمال الحديثة لا تنجح بدون بيانات جيدة (Good data).'
-          },
-          {
-            id: 'm1-10', tab: 'part1', num: 10, type: 'mcq',
-            q: "Today's business organizations cannot succeed without good data about their...",
-            options: { A: 'Isolation', B: 'Environment', C: 'Strategic', D: 'Internal & external environment' },
-            correct: 'D',
-            hint: 'البيانات الجيدة يجب أن تشمل البيئة الداخلية والخارجية معاً (Internal & external environment).'
-          },
-          {
-            id: 'm1-11', tab: 'part1', num: 11, type: 'mcq',
-            q: 'Organizations need good data to analyze, get information and then make decisions...',
-            options: { A: 'Isolation', B: 'Competitive advantage', C: 'Asymmetry', D: 'External environment' },
-            correct: 'B',
-            hint: 'تحليل البيانات واتخاذ القرارات يؤدي إلى تحقيق ميزة تنافسية (Competitive advantage).'
-          },
-          {
-            id: 'm1-12', tab: 'part1', num: 12, type: 'mcq',
-            q: '... refers to any assets that give organization an advantage competitor in some respect such as cost, quality.',
-            options: { A: 'Competitive', B: 'Competitive advantage', C: 'Organizational processes', D: 'Processes' },
-            correct: 'B',
-            hint: 'أي أصول أو قدرات تعطي المؤسسة تفوقاً على المنافسين في التكلفة أو الجودة = الميزة التنافسية (Competitive advantage).'
-          },
-          {
-            id: 'm1-13', tab: 'part1', num: 13, type: 'mcq',
-            q: 'The set of activities through which an organization delivers a product of value to its customers.',
-            options: { A: 'Organizational processes', B: 'Competitive', C: 'Competitive advantage', D: 'Processes' },
-            correct: 'A',
-            hint: 'مجموعة الأنشطة التي تقدم من خلالها المؤسسة منتجاً ذا قيمة للعملاء = العمليات التنظيمية (Organizational processes).'
-          },
-          {
-            id: 'm1-14', tab: 'part1', num: 14, type: 'mcq',
-            q: 'The environmental pressures and changes surrounding business organizations have forced organizations to choose strategies that help them achieve...',
-            options: { A: 'Competitive advantages', B: 'Competitive', C: 'Strategies', D: 'Effectiveness' },
-            correct: 'A',
-            hint: 'الضغوط البيئية تدفع المنظمات لاختيار استراتيجيات تحقق المزايا التنافسية (Competitive advantages).'
-          },
-          {
-            id: 'm1-15', tab: 'part1', num: 15, type: 'mcq',
-            q: '... & ... Measures of excellence in organizational operations.',
-            options: { A: 'Productivity & Customer Satisfaction', B: 'Time only', C: 'Quality only', D: 'Differentiation only' },
-            correct: 'A',
-            hint: 'من مقاييس التميز في العمليات: الإنتاجية ورضا العملاء (Productivity & Customer Satisfaction).'
-          },
-          {
-            id: 'm1-16', tab: 'part1', num: 16, type: 'mcq',
-            q: 'Measures of excellence in organizational operations.',
-            options: { A: 'Productivity only', B: 'Time Reduction only', C: 'Quality only', D: 'Differentiation' },
-            correct: 'D',
-            hint: 'التميز أو التمايز (Differentiation) يُعد من مقاييس التميز، ولاحظ أن باقي الاختيارات مقيدة بكلمة (only).'
-          },
-          {
-            id: 'm1-17', tab: 'part1', num: 17, type: 'mcq',
-            q: '... Measures of excellence in organizational operations.',
-            options: { A: 'Customer Satisfaction only', B: 'Time', C: 'Quality only', D: 'Differentiation only' },
-            correct: 'B',
-            hint: 'الوقت (Time) مقياس أساسي للتميز في العمليات.'
-          },
-          {
-            id: 'm1-18', tab: 'part1', num: 18, type: 'mcq',
-            q: '... Measures of excellence in organizational operations.',
-            options: { A: 'Customer Satisfaction only', B: 'Time only', C: 'Quality', D: 'Differentiation only' },
-            correct: 'C',
-            hint: 'الجودة (Quality) مقياس أساسي للتميز في العمليات.'
-          },
-          {
-            id: 'm1-19', tab: 'part1', num: 19, type: 'mcq',
-            q: '... Measures of excellence in organizational operations.',
-            options: { A: 'Customer Satisfaction only', B: 'Cost', C: 'Quality only', D: 'Differentiation only' },
-            correct: 'B',
-            hint: 'التكلفة (Cost) مقياس أساسي للتميز في العمليات.'
-          },
+    const CATEGORIES = [
+      { id: 'all', ar: 'الكل (All)' },
+      { id: 'basics', ar: 'الاحتمالات الأساسية والشرطية' },
+      { id: 'independent', ar: 'الأحداث المستقلة' },
+      { id: 'rv', ar: 'المتغيرات العشوائية' },
+      { id: 'binomial', ar: 'ثنائي الحدين وبرنولي' },
+      { id: 'poisson_exp', ar: 'بواسون والأسي' },
+      { id: 'normal', ar: 'التوزيع الطبيعي' },
+      { id: 'sampling', ar: 'المعاينة والإحصاء' }
+    ];
 
-          // PART 2: Management Functions & Skills (20 MCQs)
-          {
-            id: 'm2-1', tab: 'part2', num: 1, type: 'mcq',
-            q: 'The primary goal of the management process is to ensure:',
-            options: { a: 'Complete reliance on personal experience', b: 'Optimal resource utilization and the achievement of the best results', c: 'Increased waste of resources', d: 'Ceasing prior planning' },
-            correct: 'b',
-            hint: 'الهدف الأساسي للإدارة هو الاستخدام الأمثل للموارد وتحقيق أفضل النتائج.'
-          },
-          {
-            id: 'm2-2', tab: 'part2', num: 2, type: 'mcq',
-            q: 'Among the elements of the management concept is:',
-            options: { a: 'Prior planning', b: 'Neglect and control', c: 'Reliance on intuition', d: 'Random organization' },
-            correct: 'a',
-            hint: 'من عناصر مفهوم الإدارة الأساسية: التخطيط المسبق (Prior planning).'
-          },
-          {
-            id: 'm2-3', tab: 'part2', num: 3, type: 'mcq',
-            q: 'Successful management, within the limits of available resources, seeks to:',
-            options: { a: 'Reduce waste', b: 'Achieve the best possible results', c: 'Make data-based decisions', d: 'All of the above' },
-            correct: 'd',
-            hint: 'الإدارة الناجحة تجمع بين تقليل الهدر وتحقيق أفضل النتائج واتخاذ القرارات المبنية على البيانات.'
-          },
-          {
-            id: 'm2-4', tab: 'part2', num: 4, type: 'mcq',
-            q: 'What is the process that ensures a balance between efficiency, effectiveness, and performance monitoring within the organization?',
-            options: { a: 'Making appropriate decisions', b: 'Performance control', c: 'Adapting to changes', d: 'Make data' },
-            correct: 'b',
-            hint: 'الرقابة على الأداء (Performance control) هي التي تضمن التوازن بين الكفاءة والفاعلية.'
-          },
-          {
-            id: 'm2-5', tab: 'part2', num: 5, type: 'mcq',
-            q: 'Successful management is that which achieves a balance between the interests of the various parties namely:',
-            options: { a: 'Employees only', b: 'Various stakeholders', c: 'Executive managers only', d: 'Not make data' },
-            correct: 'b',
-            hint: 'الإدارة الناجحة توازن بين مصالح مختلف أصحاب المصلحة (Various stakeholders).'
-          },
-          {
-            id: 'm2-6', tab: 'part2', num: 6, type: 'mcq',
-            q: 'The field of management is considered one of the most important areas related to:',
-            options: { a: 'Increasing the number of employees only', b: 'The success of organizations and their ability to achieve their goals', c: 'Reducing reliance on technology', d: 'Environment' },
-            correct: 'b',
-            hint: 'الإدارة ترتبط بشكل مباشر بنجاح المنظمات وقدرتها على تحقيق أهدافها.'
-          },
-          {
-            id: 'm2-7', tab: 'part2', num: 7, type: 'mcq',
-            q: 'The environment in which organizations operate and achieve their goals is characterized by:',
-            options: { a: 'Constant change', b: 'Complete stability and stagnation', c: 'Disappearance', d: 'A lack of complexity' },
-            correct: 'a',
-            hint: 'بيئة الأعمال الحالية تتميز بالتغير المستمر (Constant change).'
-          },
-          {
-            id: 'm2-8', tab: 'part2', num: 8, type: 'mcq',
-            q: 'The importance of management increases in direct proportion to:',
-            options: { a: 'A decrease in the number of competing companies', b: 'Continuous developments in the business environment', c: 'The stability of local laws and regulations', d: 'A drop in overall productivity' },
-            correct: 'b',
-            hint: 'تزداد أهمية الإدارة طردياً مع التطورات المستمرة في بيئة الأعمال.'
-          },
-          {
-            id: 'm2-9', tab: 'part2', num: 9, type: 'mcq',
-            q: 'Modern management relies primarily on the following for decision-making:',
-            options: { a: 'Personal experience only', b: 'Intuition and guesswork', c: 'Data, analysis, and information', d: 'Randomness' },
-            correct: 'c',
-            hint: 'الإدارة الحديثة تعتمد على البيانات والتحليل والمعلومات لاتخاذ القرارات.'
-          },
-          {
-            id: 'm2-10', tab: 'part2', num: 10, type: 'mcq',
-            q: 'The comprehensive management process includes:',
-            options: { a: 'Planning and organization', b: 'Continuous direction and effective control', c: 'Optimal resource utilization and waste reduction', d: 'All of the above' },
-            correct: 'd',
-            hint: 'العملية الإدارية الشاملة تضم كل ما سبق (تخطيط، تنظيم، توجيه، رقابة، واستغلال أمثل للموارد).'
-          },
-          {
-            id: 'm2-11', tab: 'part2', num: 11, type: 'mcq',
-            q: 'Which of the following are functions of management?',
-            options: { a: 'Planning, Organizing', b: 'Selling, Buying', c: 'Purchasing', d: 'Reading' },
-            correct: 'a',
-            hint: 'وظائف الإدارة الأساسية هي التخطيط والتنظيم (Planning, Organizing).'
-          },
-          {
-            id: 'm2-12', tab: 'part2', num: 12, type: 'mcq',
-            q: 'Which of the following refers to arranging resources and assigning tasks?',
-            options: { a: 'Planning', b: 'Organizing', c: 'Advertising', d: 'Selling' },
-            correct: 'b',
-            hint: 'ترتيب الموارد وتوزيع المهام = التنظيم (Organizing).'
-          },
-          {
-            id: 'm2-13', tab: 'part2', num: 13, type: 'mcq',
-            q: 'Which of the following involves guiding and motivating employees?',
-            options: { a: 'Planning', b: 'Organizing', c: 'Directing', d: 'Selling' },
-            correct: 'c',
-            hint: 'توجيه وتحفيز الموظفين = التوجيه (Directing).'
-          },
-          {
-            id: 'm2-14', tab: 'part2', num: 14, type: 'mcq',
-            q: 'Which of the following involves comparing actual performance with planned goals?',
-            options: { a: 'Planning', b: 'Organizing', c: 'Directing', d: 'Selling' },
-            correct: 'a',
-            note: '⚠️ ملاحظة مهمة: علمياً مقارنة الأداء الفعلي بالأهداف المخططة هي الرقابة (Controlling) وليست في الاختيارات، لكن في ملف البشمهندسة الإجابة المعلّمة هي (a) Planning.',
-            hint: 'ملاحظة: التعريف العلمي الصحيح لمقارنة الأداء الفعلي بالأهداف المخططة هو الرقابة (Controlling)، ولكن في ملف البشمهندسة الإجابة المعلّمة بصح هي (a) Planning.'
-          },
-          {
-            id: 'm2-15', tab: 'part2', num: 15, type: 'mcq',
-            q: 'Which skill helps a manager understand employees and work well with them?',
-            options: { a: 'Human skills', b: 'Organizing', c: 'Directing', d: 'Selling' },
-            correct: 'a',
-            hint: 'فهم الموظفين والعمل معهم جيداً = المهارات الإنسانية (Human skills).'
-          },
-          {
-            id: 'm2-16', tab: 'part2', num: 16, type: 'mcq',
-            q: 'Which skill helps a manager share information clearly and listen to others?',
-            options: { a: 'Human skills', b: 'Communication skills', c: 'Directing', d: 'Selling' },
-            correct: 'b',
-            hint: 'مشاركة المعلومات بوضوح والاستماع للآخرين = مهارات التواصل (Communication skills).'
-          },
-          {
-            id: 'm2-17', tab: 'part2', num: 17, type: 'mcq',
-            q: 'Which skills help a manager stay organized, responsible, and confident?',
-            options: { a: 'Human skills', b: 'Communication skills', c: 'Personal skills', d: 'Selling' },
-            correct: 'c',
-            hint: 'التنظيم والمسؤولية والثقة بالنفس = المهارات الشخصية (Personal skills).'
-          },
-          {
-            id: 'm2-18', tab: 'part2', num: 18, type: 'mcq',
-            q: 'Which skill means having the knowledge and experience needed to do the job well?',
-            options: { a: 'Human skills', b: 'Communication skills', c: 'Personal skills', d: 'Professional skills' },
-            correct: 'd',
-            hint: 'امتلاك المعرفة والخبرة اللازمة لأداء الوظيفة = المهارات المهنية (Professional skills).'
-          },
-          {
-            id: 'm2-19', tab: 'part2', num: 19, type: 'mcq',
-            q: 'Which skills help a manager use the tools, methods, and technology needed for the job?',
-            options: { a: 'Human skills', b: 'Technical skills', c: 'Personal skills', d: 'Professional skills' },
-            correct: 'b',
-            hint: 'استخدام الأدوات والأساليب والتكنولوجيا = المهارات التقنية (Technical skills).'
-          },
-          {
-            id: 'm2-20', tab: 'part2', num: 20, type: 'mcq',
-            q: 'Which skills help a manager organize work, use resources, and guide the team through change?',
-            options: { a: 'Human', b: 'Technical', c: 'Change management skills', d: 'Professional' },
-            correct: 'c',
-            hint: 'قيادة الفريق خلال التغيير واستخدام الموارد = مهارات إدارة التغيير (Change management skills).'
-          }
-        ]
+    const QUESTIONS_DATA = [
+      {
+        num: 1, category: 'basics',
+        question: "Let A and B be two events in the same sample space S. If $P(A)=0.5$, $P(B)=0.6$, and $P(A|B)=0.2$. Then:",
+        options: ["$P(A\\cap B^c)=0.55$", "$P(A^c\\cap B)=0.66$", "$P(A\\cap B^c)=0.30$", "$P(A^c\\cap B)=0.77$"],
+        correct: 2,
+        note: "تنبيه دقة من ملف PDF: كما هو مطبوع، فإن $P(A\\cap B)=P(A|B)P(B)=0.12$، وبالتالي $P(A\\cap B^c)=0.5-0.12=0.38$ و $P(A^c\\cap B)=0.6-0.12=0.48$ فلا يطابق أي خيار تماماً. الخيار (c) يفترض أن المقصود هو $P(A\\cap B)=0.2$ ليصبح $0.5-0.2=0.30$.",
+        hint: "استخدم قانون الاحتمال الشرطي: $P(A\\cap B)=P(A|B)\\cdot P(B)$ ثم $P(A\\cap B^c)=P(A)-P(A\\cap B)$.",
+        solution: "1. نحسب التقاطع:\n$$P(A\\cap B) = P(A|B)\\cdot P(B) = 0.2 \\times 0.6 = 0.12$$\n2. نحسب $P(A\\cap B^c)$:\n$$P(A\\cap B^c) = P(A)-P(A\\cap B) = 0.5 - 0.12 = 0.38$$\n3. إذا اعتبرنا أن المعطى في الأصل كان $P(A\\cap B)=0.2$:\n$$P(A\\cap B^c) = 0.5 - 0.2 = 0.30 \\quad \\text{(c)}$$"
       },
-
-      scicomm: {
-        id: 'scicomm',
-        name: 'Scientific Communication',
-        badge: 'Subject 2 • 90 Questions Total',
-        arabicTag: 'التواصل العلمي — جميع الأسئلة (د. خالد الكيلاني)',
-        subtitle: 'Complete question bank: 60 Multiple-Choice + 20 True/False + 10 Short Essay questions with official model answer points.',
-        tabs: [
-          { id: 'mcq', label: 'اختياري MCQ', count: 60 },
-          { id: 'tf', label: 'صح أم خطأ True/False', count: 20 },
-          { id: 'essay', label: 'أسئلة مقالية قصيرة Short Essay', count: 10 }
-        ],
-        questions: [
-          // PART I: 60 MCQs
-          {
-            id: 'sc-1', tab: 'mcq', num: 1, type: 'mcq',
-            q: 'Which element of the communication process represents anything that interferes with accurate transmission or interpretation of a message?',
-            options: { A: 'Feedback', B: 'Noise', C: 'Channel', D: 'Context' },
-            correct: 'B',
-            hint: 'أي شيء يشوّش أو يعيق نقل الرسالة وفهمها بدقة يُسمى الضوضاء (Noise).'
-          },
-          {
-            id: 'sc-2', tab: 'mcq', num: 2, type: 'mcq',
-            q: 'Which communication approach is best suited when presenting scientific findings to the general public?',
-            options: { A: 'Dense technical jargon and raw statistical tables', B: 'Exhaustive methodological caveats without examples', C: 'Plain language, relevant examples, limited jargon, and clear significance', D: 'Unabbreviated disciplinary acronyms and multi-page equations' },
-            correct: 'C',
-            hint: 'عند مخاطبة الجمهور العام نستخدم لغة بسيطة وأمثلة قريبة ومصطلحات فنية محدودة.'
-          },
-          {
-            id: 'sc-3', tab: 'mcq', num: 3, type: 'mcq',
-            q: 'What distinguishes precision from clarity in scientific writing?',
-            options: { A: 'Precision means avoiding passive voice; clarity means using Latin terms', B: 'Precision means exactness of wording/measurement; clarity means ease of understanding without unnecessary effort', C: 'Precision applies only to figures; clarity applies only to titles', D: 'Precision requires longer sentences; clarity requires omitting units' },
-            correct: 'B',
-            hint: 'الدقة (Precision) تعني التحديد في الألفاظ والقياسات، أما الوضوح (Clarity) فيعني سهولة الفهم.'
-          },
-          {
-            id: 'sc-4', tab: 'mcq', num: 4, type: 'mcq',
-            q: 'Which replacement best improves conciseness without losing meaning?',
-            options: { A: 'Replacing "because" with "due to the fact that"', B: 'Replacing "currently" with "at the present time"', C: 'Replacing "in order to" with "to"', D: 'Replacing "several studies" with "a large number of various studies"' },
-            correct: 'C',
-            hint: 'الإيجاز (Conciseness) يتحقق باستبدال العبارة الطويلة بكلمة أقصر لها نفس المعنى مثل in order to ← to.'
-          },
-          {
-            id: 'sc-5', tab: 'mcq', num: 5, type: 'mcq',
-            q: 'In scientific writing, which verb tense is most commonly used to state established scientific knowledge?',
-            options: { A: 'Past tense', B: 'Future tense', C: 'Present tense', D: 'Conditional past tense' },
-            correct: 'C',
-            hint: 'الحقائق العلمية الثابتة والمعرفة المستقرة تُكتب دائماً في زمن المضارع (Present tense).'
-          },
-          {
-            id: 'sc-6', tab: 'mcq', num: 6, type: 'mcq',
-            q: 'Which verb tense is typically used when describing experimental procedures already performed in the Methods section?',
-            options: { A: 'Present tense', B: 'Past tense', C: 'Future progressive tense', D: 'Imperative mood' },
-            correct: 'B',
-            hint: 'الإجراءات والتجارب التي تم تنفيذها بالفعل في قسم Methods تُكتب في زمن الماضي (Past tense).'
-          },
-          {
-            id: 'sc-7', tab: 'mcq', num: 7, type: 'mcq',
-            q: 'Which statement demonstrates appropriately cautious claim strength for experimental results with limited scope?',
-            options: { A: '"The results prove X causes Y in all biological systems."', B: '"This treatment completely eliminates the problem universally."', C: '"The findings support the conclusion that X contributes to Y under the tested conditions."', D: '"The data indisputably confirm permanent mechanism mastery."' },
-            correct: 'C',
-            hint: 'الكتابة العلمية الحذرة تتجنب التعميم المبالغ فيه (prove/all/universally) وتربط النتيجة بشروط التجربة.'
-          },
-          {
-            id: 'sc-8', tab: 'mcq', num: 8, type: 'mcq',
-            q: 'What is a common problem caused by using "this" or "it" without a clear antecedent in scientific prose?',
-            options: { A: 'Improved paragraph coherence', B: 'Unclear pronoun reference', C: 'Stronger quantitative precision', D: 'Better active-to-passive conversion' },
-            correct: 'B',
-            hint: 'استخدام ضمائر مثل this أو it بدون مرجع واضح يسبب غموضاً يُسمى Unclear pronoun reference.'
-          },
-          {
-            id: 'sc-9', tab: 'mcq', num: 9, type: 'mcq',
-            q: 'In the IMRAD structure, which question does the Introduction primarily answer?',
-            options: { A: 'How was the study performed?', B: 'Why was the study needed?', C: 'What was found?', D: 'What do the findings mean?' },
-            correct: 'B',
-            hint: 'المقدمة (Introduction) تجيب عن سؤال: لماذا كانت الدراسة مطلوبة؟ (Why was the study needed?).'
-          },
-          {
-            id: 'sc-10', tab: 'mcq', num: 10, type: 'mcq',
-            q: 'What is a recommended funnel sequence when building an Introduction?',
-            options: { A: 'Conclusion → Results → Methods → Broad context', B: 'Established knowledge → Limitation or gap → Research problem/objective → Hypothesis or expected contribution', C: 'Raw tables → Statistical tests → Historical timeline → Title', D: 'Future grants → Author roles → Reference list → Abstract' },
-            correct: 'B',
-            hint: 'التسلسل الهرمي المقلوب (Funnel): معرفة معروفة ← فجوة بحثية ← مشكلة/هدف البحث ← الفرضية.'
-          },
-          {
-            id: 'sc-11', tab: 'mcq', num: 11, type: 'mcq',
-            q: 'Which section should present observations and measurements without extensive interpretation (where the journal separates Results and Discussion)?',
-            options: { A: 'Introduction', B: 'Methods', C: 'Results', D: 'Cover letter' },
-            correct: 'C',
-            hint: 'قسم النتائج (Results) يعرض الملاحظات والقياسات فقط بدون تفسير موسّع.'
-          },
-          {
-            id: 'sc-12', tab: 'mcq', num: 12, type: 'mcq',
-            q: 'What should a Conclusion section avoid doing?',
-            options: { A: 'Returning to the research objective', B: 'Stating the principal contribution supported by the design', C: 'Introducing major new evidence not presented in the study', D: 'Identifying applicable conditions or boundaries of the finding' },
-            correct: 'C',
-            hint: 'الخاتمة (Conclusion) يجب أن تتجنب إدخال أدلة أو نتائج جديدة لم تُعرض داخل الدراسة.'
-          },
-          {
-            id: 'sc-13', tab: 'mcq', num: 13, type: 'mcq',
-            q: 'Changing only a few words of a source while keeping its sentence structure and distinctive phrasing—even with a citation—is known as:',
-            options: { A: 'Direct quotation', B: 'Adequate synthesis', C: 'Inadequate paraphrasing / patchwriting risk', D: 'Tertiary literature review' },
-            correct: 'C',
-            hint: 'تغيير كلمات قليلة مع الإبقاء على نفس تركيب الجملة يُسمى إعادة صياغة غير كافية (Patchwriting).'
-          },
-          {
-            id: 'sc-14', tab: 'mcq', num: 14, type: 'mcq',
-            q: 'Before designing slides for an oral presentation, what should a presenter establish first?',
-            options: { A: 'Slide transitions and background animations', B: 'Audience, objective, and a one-sentence central message', C: 'Full-sentence scripts on every slide', D: 'Reference list formatting' },
-            correct: 'B',
-            hint: 'قبل تصميم الشرائح يجب تحديد: الجمهور، الهدف، والرسالة المحورية في جملة واحدة.'
-          },
-          {
-            id: 'sc-15', tab: 'mcq', num: 15, type: 'mcq',
-            q: 'What is signposting in an oral presentation?',
-            options: { A: 'Reading slide bullet points word for word', B: 'Language that guides the audience through structure, transitions, and connections', C: 'Dimming room lights during data slides', D: 'Adding decorative borders around every figure' },
-            correct: 'B',
-            hint: 'Signposting هي العبارات الإرشادية التي تقود الجمهور أثناء العرض وتوضح الانتقالات بين الأجزاء.'
-          },
-          {
-            id: 'sc-16', tab: 'mcq', num: 16, type: 'mcq',
-            q: 'When asked a question during Q&A whose answer is outside what was tested, what is the recommended response?',
-            options: { A: 'Guess confidently to appear authoritative', B: 'Acknowledge what was not directly tested, avoid overstating conclusions, and explain what evidence is needed', C: 'Dismiss the question as irrelevant', D: 'Read unrelated background slides' },
-            correct: 'B',
-            hint: 'أفضل رد هو الاعتراف بصدق بأن النقطة لم تُختبر مباشرة، وتوضيح الدليل المطلوب للإجابة.'
-          },
-          {
-            id: 'sc-17', tab: 'mcq', num: 17, type: 'mcq',
-            q: 'Which visual is generally best for showing change over an ordered variable such as time?',
-            options: { A: 'Line graph', B: 'Pie chart', C: 'Flowchart', D: 'Photograph' },
-            correct: 'A',
-            hint: 'الرسم البياني الخطي (Line graph) هو الأفضل لإظهار التغير عبر الزمن.'
-          },
-          {
-            id: 'sc-18', tab: 'mcq', num: 18, type: 'mcq',
-            q: 'Which visual is most appropriate when readers need exact numerical values across multiple variables?',
-            options: { A: 'Table', B: 'Scatter plot', C: 'Schematic diagram', D: 'Infographic banner' },
-            correct: 'A',
-            hint: 'عندما يحتاج القارئ لقيم رقمية دقيقة عبر عدة متغيرات نستخدم الجدول (Table).'
-          },
-          {
-            id: 'sc-19', tab: 'mcq', num: 19, type: 'mcq',
-            q: 'Why should color not be the only cue used to distinguish categories in scientific figures?',
-            options: { A: 'Color reduces file resolution in PDFs', B: 'Viewers with color-vision deficiencies or grayscale printouts may not distinguish colors', C: 'Journals forbid color in all figures', D: 'Color prevents adding axis units' },
-            correct: 'B',
-            hint: 'مراعاة لمصابي عمى الألوان والطباعة بالأبيض والأسود، لا يجب الاعتماد على اللون وحده.'
-          },
-          {
-            id: 'sc-20', tab: 'mcq', num: 20, type: 'mcq',
-            q: 'Which practice violates ethical data visualization?',
-            options: { A: 'Labeling axes with variables and units', B: 'Defining error bars in the figure legend', C: 'Removing inconvenient data points solely to make a trend look cleaner', D: 'Using accessible contrast and symbols' },
-            correct: 'C',
-            hint: 'حذف نقاط بيانات غير مريحة لتجميل الشكل البياني يُعد انتهاكاً لأخلاقيات البحث العلمي.'
-          },
-          {
-            id: 'sc-21', tab: 'mcq', num: 21, type: 'mcq',
-            q: 'In a four-pass revision strategy, what should be evaluated before sentence-level grammar and proofreading?',
-            options: { A: 'Font type and margin size', B: 'Scientific content, evidence, and logical organization', C: 'Running head capitalization', D: 'Page number alignment' },
-            correct: 'B',
-            hint: 'دائماً نراجع المحتوى العلمي والأدلة والتنظيم المنطقي قبل التدقيق اللغوي والقواعد.'
-          },
-          {
-            id: 'sc-22', tab: 'mcq', num: 22, type: 'mcq',
-            q: 'Which example represents constructive peer feedback?',
-            options: { A: '"This paragraph makes no sense."', B: '"Your discussion is weak."', C: '"The axis labels are too small to read; increase their size and include measurement units."', D: '"Rewrite the whole paper."' },
-            correct: 'C',
-            hint: 'التغذية الراجعة البنّاءة تكون محددة وعملية وتقدم حلاً واضحاً للتحسين.'
-          },
-          {
-            id: 'sc-23', tab: 'mcq', num: 23, type: 'mcq',
-            q: 'In collaborative meetings, what should be recorded afterward to ensure follow-through?',
-            options: { A: 'Verbatim transcripts of every comment', B: 'Decisions, action items, responsible persons, and deadlines', C: 'Personal opinions about team members', D: 'Drafts without version dates' },
-            correct: 'B',
-            hint: 'محضر الاجتماع الفعال يوثق القرارات، المهام المطلوبة، المسؤولين عنها، والمواعيد النهائية.'
-          },
-          {
-            id: 'sc-24', tab: 'mcq', num: 24, type: 'mcq',
-            q: 'Why should authorship contributions and order be discussed early in a collaborative project?',
-            options: { A: 'To eliminate the need to document actual contributions', B: 'To clarify expectations, prevent disputes, and align with ethical criteria', C: 'To ensure honorary authors are added automatically', D: 'To bypass journal authorship policies' },
-            correct: 'B',
-            hint: 'مناقشة ترتيب المؤلفين مبكراً تمنع الخلافات وتوضح التوقعات وفق المعايير الأخلاقية.'
-          },
-          {
-            id: 'sc-25', tab: 'mcq', num: 25, type: 'mcq',
-            q: 'Which type of information generally requires confidentiality in collaborative research?',
-            options: { A: 'Published open-access articles', B: 'Unpublished manuscripts, raw/sensitive data, and proprietary information', C: 'Publicly available course syllabi', D: 'Standard textbook definitions' },
-            correct: 'B',
-            hint: 'المسودات غير المنشورة والبيانات الخام أو الحساسة تتطلب السرية التامة.'
-          },
-          {
-            id: 'sc-26', tab: 'mcq', num: 26, type: 'mcq',
-            q: 'In the Integrated Scientific Communication Project, what is a key purpose of retaining drafts and revisions in a portfolio?',
-            options: { A: 'To hide earlier mistakes from reviewers', B: 'To demonstrate how feedback and iterative reasoning improved the work', C: 'To replace the final report and presentation', D: 'To inflate word count' },
-            correct: 'B',
-            hint: 'الاحتفاظ بالمسودات في ملف الإنجاز (Portfolio) يوضح كيف طوّرت الملاحظات العمل تدريجياً.'
-          },
-          {
-            id: 'sc-27', tab: 'mcq', num: 27, type: 'mcq',
-            q: 'How does secondary literature differ from primary literature?',
-            options: { A: 'Secondary literature reports original experiments; primary literature summarizes textbooks', B: 'Secondary literature interprets or synthesizes primary studies; primary literature reports original observations/experiments', C: 'Secondary literature always has higher scientific quality than primary studies', D: 'Primary literature never includes methods or data' },
-            correct: 'B',
-            hint: 'الأدبيات الأولية (Primary) تعرض تجارب أصلية، بينما الثانوية (Secondary) تفسر أو تلخص الدراسات الأولية.'
-          },
-          {
-            id: 'sc-28', tab: 'mcq', num: 28, type: 'mcq',
-            q: 'What characterizes a systematic review compared to a casual list of summaries?',
-            options: { A: 'Explicit protocol, transparent eligibility criteria, structured appraisal, and reproducible search reporting', B: 'Skipping inclusion/exclusion rules to save space', C: 'Always pooling statistics even when studies are incompatible', D: 'Relying solely on a single database without search dates' },
-            correct: 'A',
-            hint: 'المراجعة المنهجية (Systematic review) تتميز ببروتوكول واضح ومعايير اختيار شفافة وبحث قابل للتكرار.'
-          },
-          {
-            id: 'sc-29', tab: 'mcq', num: 29, type: 'mcq',
-            q: 'What is a key characteristic of a registered report?',
-            options: { A: 'It is published only after clinical trials end with positive results', B: 'Research question and proposed methods are peer-reviewed before results are known', C: 'It skips peer review entirely', D: 'It is a brief opinion letter about a published paper' },
-            correct: 'B',
-            hint: 'في التقرير المسجل (Registered report) يتم تحكيم سؤال البحث والطرق قبل معرفة النتائج.'
-          },
-          {
-            id: 'sc-30', tab: 'mcq', num: 30, type: 'mcq',
-            q: 'What should authors keep in mind when reading or citing a preprint?',
-            options: { A: 'Preprints have always completed formal journal peer review', B: 'Preprints may not have completed journal peer review, so review status and journal policies must be checked', C: 'Preprints cannot be discussed or evaluated critically', D: 'Preprints replace final published records permanently' },
-            correct: 'B',
-            hint: 'المطبوعة المسبقة (Preprint) قد لا تكون قد خضعت للتحكيم الرسمي بعد، لذا يجب الحذر والتحقق.'
-          },
-          {
-            id: 'sc-31', tab: 'mcq', num: 31, type: 'mcq',
-            q: 'What is the primary role of a data paper?',
-            options: { A: 'To argue a controversial policy opinion without data', B: 'To make datasets discoverable and reusable by documenting provenance, variables, quality control, and access', C: 'To replace all original research articles in a field', D: 'To present a single clinical case without metadata' },
-            correct: 'B',
-            hint: 'ورقة البيانات (Data paper) تجعل مجموعات البيانات قابلة للاكتشاف وإعادة الاستخدام عبر توثيق تفاصيلها.'
-          },
-          {
-            id: 'sc-32', tab: 'mcq', num: 32, type: 'mcq',
-            q: 'When planning a research article before drafting, what is a helpful starting step?',
-            options: { A: 'Writing a one-sentence statement of the study\'s contribution and mapping sections/visuals to the research question', B: 'Formatting references before knowing the results', C: 'Writing the conclusion before defining the research gap', D: 'Adding decorative graphics before analyzing data' },
-            correct: 'A',
-            hint: 'أفضل بداية قبل الكتابة هي صياغة مساهمة الدراسة في جملة واحدة وربط الأقسام بسؤال البحث.'
-          },
-          {
-            id: 'sc-33', tab: 'mcq', num: 33, type: 'mcq',
-            q: 'What makes a research gap statement effective in an Introduction?',
-            options: { A: 'Claiming no one has ever thought of the topic', B: 'Connecting prior evidence, a specific limitation/gap (e.g., conflicting findings, untested mechanism, under-studied group), and the study\'s contribution', C: 'Listing every paper published in the last 50 years', D: 'Stating personal preferences of the authors' },
-            correct: 'B',
-            hint: 'الفجوة البحثية القوية تربط بين الدراسات السابقة وقصور محدد ثم توضح كيف تسد الدراسة هذه الفجوة.'
-          },
-          {
-            id: 'sc-34', tab: 'mcq', num: 34, type: 'mcq',
-            q: 'What is a CRediT taxonomy used for in research papers?',
-            options: { A: 'Calculating journal impact factors', B: 'Documenting contributor roles transparently (such as conceptualization, methodology, analysis, and writing)', C: 'Automatically detecting plagiarism', D: 'Replacing journal authorship criteria completely' },
-            correct: 'B',
-            hint: 'تصنيف CRediT يُستخدم لتوثيق أدوار كل مساهم في البحث بشفافية.'
-          },
-          {
-            id: 'sc-35', tab: 'mcq', num: 35, type: 'mcq',
-            q: 'What should be checked during a technical pre-submission audit?',
-            options: { A: 'Alignment of in-text citations and reference list, file format, figure resolution, anonymization (if required), and metadata', B: 'Whether p-values can be rounded to favor a hypothesis', C: 'Whether reviewers can be paid directly', D: 'Removing ethics numbers to save lines' },
-            correct: 'A',
-            hint: 'المراجعة الفنية قبل الإرسال تشمل مطابقة المراجع، صيغة الملفات، دقة الصور، والبيانات الوصفية.'
-          },
-          {
-            id: 'sc-36', tab: 'mcq', num: 36, type: 'mcq',
-            q: 'What is the difference between integral and non-integral in-text citations?',
-            options: { A: 'Integral citations foreground the author in the sentence; non-integral citations foreground the claim/information', B: 'Integral citations are only for books; non-integral citations are only for websites', C: 'Integral citations omit the reference list; non-integral citations omit page numbers', D: 'There is no functional difference in emphasis' },
-            correct: 'A',
-            hint: 'الاقتباس المدمج (Integral) يبرز اسم المؤلف داخل الجملة، وغير المدمج يبرز المعلومة أو الفكرة.'
-          },
-          {
-            id: 'sc-37', tab: 'mcq', num: 37, type: 'mcq',
-            q: 'In numbered citation systems (such as Vancouver/citation-sequence), how are numbers assigned?',
-            options: { A: 'Alphabetically by first author\'s last name', B: 'In order of first appearance in the text, retaining the same number upon reuse', C: 'By publication year from oldest to newest', D: 'Randomly by reference manager software' },
-            correct: 'B',
-            hint: 'في نظام الترقيم مثل فانكوفر، تُمنح الأرقام حسب ترتيب أول ظهور للمرجع في النص.'
-          },
-          {
-            id: 'sc-38', tab: 'mcq', num: 38, type: 'mcq',
-            q: 'When is a secondary citation appropriate?',
-            options: { A: 'Whenever it is slightly faster than opening the original paper', B: 'Only when the original source cannot reasonably be accessed or assessed, with the indirect nature made clear', C: 'Whenever citing a famous author\'s work', D: 'Never under any circumstances' },
-            correct: 'B',
-            hint: 'الاقتباس الثانوي مسموح فقط عند تعذّر الوصول للمصدر الأصلي مع توضيح ذلك.'
-          },
-          {
-            id: 'sc-39', tab: 'mcq', num: 39, type: 'mcq',
-            q: 'Why must researchers still inspect bibliographies generated by reference management software (e.g., Zotero, Mendeley, EndNote)?',
-            options: { A: 'Reference managers never import metadata', B: 'Imported records can contain incorrect capitalization, missing fields, duplicates, or errors', C: 'Reference managers automatically verify scientific validity of claims', D: 'Manual checking is prohibited by journals' },
-            correct: 'B',
-            hint: 'برامج إدارة المراجع قد تستورد بيانات ناقصة أو مكررة أو بها أخطاء في الحروف الكبيرة، لذا يجب مراجعتها.'
-          },
-          {
-            id: 'sc-40', tab: 'mcq', num: 40, type: 'mcq',
-            q: 'How does plagiarism differ from fabrication and falsification?',
-            options: { A: 'Plagiarism uses others\' words/ideas/work without proper acknowledgment; fabrication invents data; falsification manipulates materials/processes/results', B: 'Fabrication means copying text; plagiarism means inventing numbers', C: 'Falsification means forgetting a reference; plagiarism means deleting outliers', D: 'All three terms mean identical misconduct' },
-            correct: 'A',
-            hint: 'الانتحال (Plagiarism) = سرقة أفكار/كلمات، التلفيق (Fabrication) = اختلاق بيانات، التزوير (Falsification) = التلاعب بالنتائج.'
-          },
-          {
-            id: 'sc-41', tab: 'mcq', num: 41, type: 'mcq',
-            q: 'What is mosaic plagiarism?',
-            options: { A: 'Publishing the exact same article in two languages without disclosure', B: 'Weaving phrases or fragments from sources with minimal changes without proper attribution/quotation', C: 'Citing a primary study directly', D: 'Using open-access images with permission' },
-            correct: 'B',
-            hint: 'الانتحال الفسيفسائي (Mosaic) هو تجميع عبارات ومقاطع من مصادر بتعديلات طفيفة بدون توثيق صحيح.'
-          },
-          {
-            id: 'sc-42', tab: 'mcq', num: 42, type: 'mcq',
-            q: 'What is salami slicing in scientific publishing?',
-            options: { A: 'Cutting figures into smaller panels for clarity', B: 'Dividing one coherent study into minimally differentiated papers to inflate publication counts', C: 'Summarizing multiple studies in a systematic review', D: 'Editing long sentences into shorter ones' },
-            correct: 'B',
-            hint: 'تقطيع السلامي (Salami slicing) يعني تقسيم دراسة واحدة متماسكة إلى عدة أوراق صغيرة لزيادة عدد الأبحاث.'
-          },
-          {
-            id: 'sc-43', tab: 'mcq', num: 43, type: 'mcq',
-            q: 'How should similarity reports (such as Turnitin or iThenticate) be used?',
-            options: { A: 'As an automatic verdict of guilt or innocence based solely on a percentage threshold', B: 'As a screening aid that requires contextual inspection of matched sources, quotations, references, and attribution', C: 'To replace reading the manuscript', D: 'Only after an article is retracted' },
-            correct: 'B',
-            hint: 'تقارير التشابه هي أداة فحص مبدئي فقط، وتحتاج مراجعة بشرية للسياق والاقتباسات والمراجع.'
-          },
-          {
-            id: 'sc-44', tab: 'mcq', num: 44, type: 'mcq',
-            q: 'On a scientific poster, what is the role of white space?',
-            options: { A: 'Wasted area that should be filled with smaller text', B: 'Functional space that separates sections, guides the reading path, and reduces visual overload', C: 'A place to hide low-resolution figures', D: 'A mandatory decorative border' },
-            correct: 'B',
-            hint: 'المساحة البيضاء في البوستر العلمي مساحة وظيفية تفصل الأقسام وتقلل التشتت البصري.'
-          },
-          {
-            id: 'sc-45', tab: 'mcq', num: 45, type: 'mcq',
-            q: 'What is a practical way to test a poster\'s clarity before a conference?',
-            options: { A: 'Ask colleagues to view it without explanation to see if they can identify the objective, main result, and conclusion', B: 'Print it at postage-stamp size and read it with a magnifying glass', C: 'Remove figure captions so viewers guess the meaning', D: 'Add every paragraph from the manuscript' },
-            correct: 'A',
-            hint: 'اطلب من زملائك قراءة البوستر بدون شرحك للتأكد من أن الهدف والنتيجة والخاتمة واضحة.'
-          },
-          {
-            id: 'sc-46', tab: 'mcq', num: 46, type: 'mcq',
-            q: 'In an academic CV, how should degrees and appointments typically be ordered unless instructed otherwise?',
-            options: { A: 'Chronologically from earliest to latest', B: 'In reverse chronological order (most recent first)', C: 'Alphabetically by institution name', D: 'By department phone number' },
-            correct: 'B',
-            hint: 'في السيرة الذاتية الأكاديمية نرتب الشهادات والخبرات زمنياً بالعكس (الأحدث أولاً).'
-          },
-          {
-            id: 'sc-47', tab: 'mcq', num: 47, type: 'mcq',
-            q: 'Which practice is inappropriate when listing publications on an academic CV?',
-            options: { A: 'Clearly distinguishing published, accepted, in press, and submitted/under-review works', B: 'Implying a manuscript is accepted when it is only submitted', C: 'Including complete bibliographic details', D: 'Maintaining consistent author name formatting' },
-            correct: 'B',
-            hint: 'الإيحاء بأن البحث مقبول بينما هو قيد التحكيم فقط يُعد تضليلاً وغير مقبول.'
-          },
-          {
-            id: 'sc-48', tab: 'mcq', num: 48, type: 'mcq',
-            q: 'What distinguishes gold open access from diamond/platinum open access?',
-            options: { A: 'Gold open access makes final articles openly available (often via APCs); diamond/platinum generally charges neither authors nor readers', B: 'Diamond open access restricts reading to paid subscribers only', C: 'Gold open access prohibits repository sharing', D: 'There is no difference in fee or access structure' },
-            correct: 'A',
-            hint: 'الذهبي (Gold) يفرض غالباً رسوم نشر على المؤلف، بينما الماسي (Diamond) مجاني للمؤلف والقارئ.'
-          },
-          {
-            id: 'sc-49', tab: 'mcq', num: 49, type: 'mcq',
-            q: 'Which of the following is a warning sign of predatory or deceptive publishing?',
-            options: { A: 'Transparent editorial governance and verified indexing in authoritative databases', B: 'Clear peer-review procedures and realistic timelines', C: 'False indexing claims, implausible acceptance promises, or hidden/unannounced fees', D: 'Published correction and ethics policies' },
-            correct: 'C',
-            hint: 'المجلات المفترسة تظهر فيها وعود قبول غير منطقية أو ادعاءات فهرسة كاذبة أو رسوم مخفية.'
-          },
-          {
-            id: 'sc-50', tab: 'mcq', num: 50, type: 'mcq',
-            q: 'When responding to reviewer comments in a revision, what is best practice?',
-            options: { A: 'Ignore difficult comments and hope the editor overlooks them', B: 'Provide a point-by-point response matrix quoting comments, stating actions/locations, and addressing disagreements respectfully with evidence', C: 'Alter data to match a reviewer\'s assumption without stating it', D: 'Insult the reviewer if a comment seems mistaken' },
-            correct: 'B',
-            hint: 'أفضل رد على المحكمين هو جدول رد نقطة بنقطة مع ذكر مكان التعديل والرد بأدب ودليل.'
-          },
-          {
-            id: 'sc-51', tab: 'mcq', num: 51, type: 'mcq',
-            q: 'What is a desk rejection (or rejection without external review)?',
-            options: { A: 'Rejection after three rounds of minor revisions', B: 'Editorial rejection prior to external peer review due to scope mismatch, incomplete submission, or clear suitability/quality issues', C: 'Retraction occurring five years after publication', D: 'Automatic acceptance pending proof correction' },
-            correct: 'B',
-            hint: 'الرفض المكتبي (Desk rejection) يصدر من المحرر قبل إرسال البحث للتحكيم الخارجي.'
-          },
-          {
-            id: 'sc-52', tab: 'mcq', num: 52, type: 'mcq',
-            q: 'What does the Journal Impact Factor (JIF) measure?',
-            options: { A: 'The scientific quality of every individual paper in a journal', B: 'A journal-level citation indicator in Journal Citation Reports relating citations in a year to eligible items from a defined preceding window', C: 'A researcher\'s personal h-index', D: 'How fast a journal\'s website loads' },
-            correct: 'B',
-            hint: 'معامل التأثير (JIF) يقيس معدل الاستشهادات على مستوى المجلة وليس جودة كل بحث بمفرده.'
-          },
-          {
-            id: 'sc-53', tab: 'mcq', num: 53, type: 'mcq',
-            q: 'Why should a journal\'s average citation metric not be used to judge an individual article\'s quality?',
-            options: { A: 'Citation distributions are typically skewed, with a few highly cited papers influencing averages', B: 'Journals never publish articles with zero citations', C: 'Journal metrics measure grammar rather than citations', D: 'All articles in a journal receive identical citation counts' },
-            correct: 'A',
-            hint: 'توزيع الاستشهادات غير متوازن (Skewed)، فعدد قليل من الأوراق يرفع المتوسط بشكل كبير.'
-          },
-          {
-            id: 'sc-54', tab: 'mcq', num: 54, type: 'mcq',
-            q: 'What does the San Francisco Declaration on Research Assessment (DORA) caution against?',
-            options: { A: 'Using peer review in academic journals', B: 'Using journal-based metrics as proxies for individual research quality or researcher assessment', C: 'Citing primary literature', D: 'Sharing datasets and open science outputs' },
-            correct: 'B',
-            hint: 'إعلان DORA يحذّر من استخدام مقاييس المجلة لتقييم جودة الباحث أو البحث الفردي.'
-          },
-          {
-            id: 'sc-55', tab: 'mcq', num: 55, type: 'mcq',
-            q: 'A researcher has papers with citation counts of 32, 18, 12, 7, 4, and 1. What is their h-index?',
-            options: { A: '7', B: '6', C: '4', D: '1' },
-            correct: 'C',
-            hint: 'لديه 4 أوراق على الأقل حصد كل منها 4 استشهادات أو أكثر (32, 18, 12, 7) إذن h-index = 4.'
-          },
-          {
-            id: 'sc-56', tab: 'mcq', num: 56, type: 'mcq',
-            q: 'What does Google Scholar\'s i10-index count?',
-            options: { A: 'Publications with at least 10 citations', B: 'Authors with at least 10 co-authors', C: 'Journals published for at least 10 years', D: 'Citations received in the last 10 days' },
-            correct: 'A',
-            hint: 'مؤشر i10 يحسب عدد الأوراق البحثية التي حصلت على 10 استشهادات على الأقل.'
-          },
-          {
-            id: 'sc-57', tab: 'mcq', num: 57, type: 'mcq',
-            q: 'Why do citation counts and h-index values often differ across Google Scholar, Scopus, and Web of Science for the same researcher?',
-            options: { A: 'Because databases index different source types and apply different matching/coverage rules', B: 'Because the mathematical definition of h-index changes daily', C: 'Because databases round numbers to the nearest multiple of 10', D: 'Because only one database counts peer-reviewed articles' },
-            correct: 'A',
-            hint: 'الاختلاف سببه أن كل قاعدة بيانات تفهرس مصادر مختلفة ولها قواعد تغطية مختلفة.'
-          },
-          {
-            id: 'sc-58', tab: 'mcq', num: 58, type: 'mcq',
-            q: 'What is a journal decision matrix used for when selecting a target journal?',
-            options: { A: 'Randomly picking a journal name from a list', B: 'Weighting and comparing candidate journals across scope, credibility/legitimacy, readership, access/fees, and fit rather than metrics alone', C: 'Submitting the same manuscript simultaneously to ten journals', D: 'Avoiding reading journal aims and scope' },
-            correct: 'B',
-            hint: 'مصفوفة القرار تساعد في مقارنة المجلات من حيث النطاق والمصداقية والرسوم وليس الأرقام فقط.'
-          },
-          {
-            id: 'sc-59', tab: 'mcq', num: 59, type: 'mcq',
-            q: 'Under the 3Rs principles in humane animal research, what do replacement, reduction, and refinement refer to?',
-            options: { A: 'Replacing citations, reducing word count, and refining grammar', B: 'Avoiding/replacing animal use where feasible, minimizing animal numbers scientifically, and refining procedures to minimize pain/distress', C: 'Replacing peer review, reducing ethical oversight, and refining journal fees', D: 'Reusing old data, reducing sample size below statistical validity, and refining conclusions' },
-            correct: 'B',
-            hint: 'مبادئ 3Rs: الاستبدال لتجنب استخدام الحيوانات، التقليل لعددها علمياً، والتحسين لتقليل الألم.'
-          },
-          {
-            id: 'sc-60', tab: 'mcq', num: 60, type: 'mcq',
-            q: 'Which rule applies to using generative AI in scientific writing and publishing?',
-            options: { A: 'Generative AI can be listed as a co-author to share legal and ethical accountability', B: 'Authors should verify generated claims/references, protect confidential/restricted data, follow policy on disclosure, and retain full human accountability', C: 'AI-generated references should be cited without checking primary sources', D: 'Uploading confidential manuscripts under review into public AI tools is standard practice' },
-            correct: 'B',
-            hint: 'الذكاء الاصطناعي لا يكون مؤلفاً؛ المؤلف البشري يتحمل كامل المسؤولية وعليه التحقق وحماية البيانات.'
-          },
-
-          // PART II: 20 True / False Questions
-          { id: 'sc-61', tab: 'tf', num: 61, type: 'tf', q: 'A technically accurate scientific message can still be ineffective if it is poorly structured for the audience or contains high noise.', correct: 'T', hint: 'حتى المعلومة الصحيحة علمياً قد تفشل في التواصل إذا كانت غير منظمة أو محاطة بضوضاء عالية.' },
-          { id: 'sc-62', tab: 'tf', num: 62, type: 'tf', q: 'In scientific writing, passive voice is always superior to active voice regardless of clarity.', correct: 'F', hint: 'خطأ؛ المبني للمجهول ليس أفضل دائماً، والمبني للمعلوم غالباً أوضح وأكثر مباشرة.' },
-          { id: 'sc-63', tab: 'tf', num: 63, type: 'tf', q: 'An abstract should introduce major numerical results that do not appear anywhere in the main manuscript.', correct: 'F', hint: 'خطأ؛ الملخص (Abstract) يجب أن يلخص ما ورد داخل البحث فقط دون معلومات جديدة.' },
-          { id: 'sc-64', tab: 'tf', num: 64, type: 'tf', q: 'Effective paraphrasing requires changing both wording and sentence structure while accurately preserving meaning and citing the source.', correct: 'T', hint: 'صحيح؛ إعادة الصياغة الجيدة تغير الألفاظ وتركيب الجملة مع الحفاظ على المعنى وتوثيق المصدر.' },
-          { id: 'sc-65', tab: 'tf', num: 65, type: 'tf', q: 'In an oral presentation, slides should function as visual support for the speaker rather than a full-text script read aloud.', correct: 'T', hint: 'صحيح؛ الشرائح وسيلة بصرية مساعدة وليست نصاً كاملاً يُقرأ حرفياً.' },
-          { id: 'sc-66', tab: 'tf', num: 66, type: 'tf', q: 'A table and a graph should always duplicate the exact same dataset in full detail in the same section.', correct: 'F', hint: 'خطأ؛ لا يجب تكرار نفس البيانات بالتفصيل في جدول ورسم بياني داخل نفس القسم.' },
-          { id: 'sc-67', tab: 'tf', num: 67, type: 'tf', q: 'Proofreading is the same as content and structural revision.', correct: 'F', hint: 'خطأ؛ المراجعة (Revision) تفحص المحتوى والمنطق، بينما التدقيق (Proofreading) يصحح الأخطاء الإملائية واللغوية فقط.' },
-          { id: 'sc-68', tab: 'tf', num: 68, type: 'tf', q: 'Gift, guest, and ghost authorship are acceptable if senior researchers need extra publications.', correct: 'F', hint: 'خطأ؛ التأليف الهدية أو الشرفي أو الخفي ممارسات غير أخلاقية تماماً.' },
-          { id: 'sc-69', tab: 'tf', num: 69, type: 'tf', q: 'A systematic review and a meta-analysis are identical terms and always include statistical pooling.', correct: 'F', hint: 'خطأ؛ ليسا متطابقين، فالمراجعة المنهجية لا تتضمن دائماً تحليلاً إحصائياً مجمعاً (Meta-analysis).' },
-          { id: 'sc-70', tab: 'tf', num: 70, type: 'tf', q: 'A research gap exists whenever an author has not personally read a paper on the topic.', correct: 'F', hint: 'خطأ؛ عدم قراءة الباحث للدراسات السابقة لا يعني وجود فجوة بحثية حقيقية.' },
-          { id: 'sc-71', tab: 'tf', num: 71, type: 'tf', q: 'Supplementary material should be used to hide essential evidence that readers need to evaluate the main argument.', correct: 'F', hint: 'خطأ؛ الأدلة الأساسية لتقييم الفكرة الرئيسية يجب أن تكون داخل متن البحث نفسه.' },
-          { id: 'sc-72', tab: 'tf', num: 72, type: 'tf', q: 'Reference management software eliminates the need to check citations for accuracy, completeness, or retractions.', correct: 'F', hint: 'خطأ؛ يجب دائماً المراجعة اليدوية للتأكد من دقة المراجع وعدم سحبها (Retractions).' },
-          { id: 'sc-73', tab: 'tf', num: 73, type: 'tf', q: 'A similarity score of 5% automatically proves a paper is free of plagiarism.', correct: 'F', hint: 'خطأ؛ النسبة المنخفضة وحدها لا تضمن خلو البحث من الانتحال بدون فحص السياق.' },
-          { id: 'sc-74', tab: 'tf', num: 74, type: 'tf', q: 'On a scientific poster, every sentence from the introduction and discussion of a research paper should be reproduced verbatim.', correct: 'F', hint: 'خطأ؛ البوستر العلمي يعتمد على الاختصار والرسوم وليس نسخ فقرات البحث حرفياً.' },
-          { id: 'sc-75', tab: 'tf', num: 75, type: 'tf', q: 'On an academic CV, researchers should never inflate metrics or list a review invitation as a completed review.', correct: 'T', hint: 'صحيح؛ الأمانة الأكاديمية تمنع تضخيم الأرقام أو اعتبار دعوة التحكيم تحكيماً مكتملاً.' },
-          { id: 'sc-76', tab: 'tf', num: 76, type: 'tf', q: 'Charging an article processing charge (APC) automatically makes a journal predatory.', correct: 'F', hint: 'خطأ؛ كثير من المجلات المرموقة ذات الوصول الحر تفرض رسوم نشر (APC).' },
-          { id: 'sc-77', tab: 'tf', num: 77, type: 'tf', q: 'A retraction always proves deliberate scientific misconduct rather than serving to correct the scholarly record.', correct: 'F', hint: 'خطأ؛ سحب البحث (Retraction) قد يكون لتصحيح أخطاء غير مقصودة وليس دائماً لسوء سلوك متعمد.' },
-          { id: 'sc-78', tab: 'tf', num: 78, type: 'tf', q: 'Comparing h-index values directly across early-career and senior researchers without career-stage context can be misleading.', correct: 'T', hint: 'صحيح؛ الباحث الأقدم زمنياً يملك سنوات نشر أطول، فالمقارنة المباشرة مضللة.' },
-          { id: 'sc-79', tab: 'tf', num: 79, type: 'tf', q: 'Quartile rankings (Q1-Q4) for a journal are permanent and independent of database, year, and subject category.', correct: 'F', hint: 'خطأ؛ تصنيف الأرباع (Q1-Q4) يتغير حسب السنة وقاعدة البيانات والتخصص.' },
-          { id: 'sc-80', tab: 'tf', num: 80, type: 'tf', q: 'Human authors remain accountable for accuracy, originality, and ethical compliance even when using AI writing or coding tools.', correct: 'T', hint: 'صحيح؛ المسؤولية القانونية والأخلاقية تبقى كاملة على عاتق المؤلفين البشر.' },
-
-          // PART III: 10 Short Essay Questions
-          {
-            id: 'sc-81', tab: 'essay', num: 81, type: 'essay',
-            q: 'Audience Adaptation & Clarity: Explain how purpose, audience, and context shape a scientific message, illustrating with how you would explain the same finding to a specialist researcher versus the general public.',
-            hint: 'اشرح دور الهدف والجمهور والسياق، ثم قارن بين أسلوب الشرح للمتخصص (مصطلحات دقيقة وأدلة كمية) وللجمهور العام (لغة بسيطة وأمثلة يومية).',
-            model: 'Purpose defines what the audience should understand or do; audience determines technical depth, terminology, and background; context shapes formality and format. Specialists expect precise terms, quantitative evidence, and methodological rigor; the general public benefits from plain language, everyday analogies, minimal jargon, and clear real-world significance while preserving factual accuracy.'
-          },
-          {
-            id: 'sc-82', tab: 'essay', num: 82, type: 'essay',
-            q: 'Evidence vs. Interpretation: Why must scientific writers distinguish direct observations from interpretations and match claim strength to evidence? Give one example of an overstated claim and a revised, cautious version.',
-            hint: 'فرّق بين الملاحظة المباشرة (القياس الفعلي) والتفسير (الاستنتاج)، وأعطِ مثالاً لجملة مبالغ فيها (prove/causes) وأخرى حذرة (consistent with/under tested conditions).',
-            model: 'Observations are what was directly measured/seen; interpretations infer meaning, mechanisms, or broader implications. Overstating claims undermines credibility and reproducibility. Example: replace "X proves Y causes Z" with "The results are consistent with X contributing to Z under the tested conditions."'
-          },
-          {
-            id: 'sc-83', tab: 'essay', num: 83, type: 'essay',
-            q: 'IMRAD Architecture: Briefly explain the distinct purpose of each component of the IMRAD structure (Introduction, Methods, Results, Discussion) and why this sequence supports scientific reasoning.',
-            hint: 'اشرح وظيفة كل قسم باختصار: المقدمة (لماذا)، الطرق (كيف)، النتائج (ماذا وجدنا)، والمناقشة (ماذا يعني ذلك).',
-            model: 'Introduction establishes context, the knowledge gap/problem, and why the study was needed; Methods details how the study was conducted so validity can be assessed and work reproduced; Results reports findings clearly with evidence/visuals; Discussion interprets findings, compares with prior literature, notes limitations, and states implications.'
-          },
-          {
-            id: 'sc-84', tab: 'essay', num: 84, type: 'essay',
-            q: 'Paraphrasing & Plagiarism Prevention: Define patchwriting/inadequate paraphrasing and outline a practical workflow for reading, summarizing/paraphrasing, and citing sources ethically.',
-            hint: 'عرّف الـ Patchwriting ثم اذكر خطوات إعادة الصياغة الصحيحة: الفهم، إبعاد المصدر، الكتابة بأسلوبك، المراجعة، ثم التوثيق.',
-            model: 'Patchwriting keeps original structure/phrasing with minor word swaps. A sound workflow involves understanding the source, setting it aside to draft in original phrasing and structure, checking back for factual fidelity, and providing accurate in-text and reference-list attribution.'
-          },
-          {
-            id: 'sc-85', tab: 'essay', num: 85, type: 'essay',
-            q: 'Visual Communication & Ethics: Explain how to choose between a table and a graph, and describe two ethical or accessibility principles required in scientific figures.',
-            hint: 'الجدول للقيم الدقيقة والرسم البياني للاتجاهات والأنماط. اذكر مبدأين أخلاقيين مثل عدم حذف البيانات المزعجة ومراعاة عمى الألوان.',
-            model: 'Use tables for exact values across multiple categories/variables and graphs for patterns, trends, or relationships. Key ethical/accessibility rules include honest data representation (never dropping inconvenient points to force a trend) and accessible design (clear labels/units, sufficient contrast, and cues beyond color alone).'
-          },
-          {
-            id: 'sc-86', tab: 'essay', num: 86, type: 'essay',
-            q: 'Revision vs. Proofreading: Contrast content/structural revision with proofreading, and explain why addressing scientific substance and organization comes first.',
-            hint: 'المراجعة (Revision) تعالج الفكرة والأدلة والبنية، أما التدقيق (Proofreading) فيعالج الإملاء والتنسيق. نبدأ بالأهم أولاً.',
-            model: 'Revision examines scientific content, evidence, logic, and structure; proofreading checks surface mechanics like spelling, punctuation, and formatting. Fixing flawed logic or missing evidence first prevents polishing an argument that fails scientifically.'
-          },
-          {
-            id: 'sc-87', tab: 'essay', num: 87, type: 'essay',
-            q: 'Peer Review Models & Limitations: Compare single-blind, double-blind, and open peer review models, noting one advantage and one limitation of peer review in general.',
-            hint: 'قارن بين النماذج الثلاثة من حيث إخفاء/إظهار الهوية، واذكر ميزة عامة للتحكيم (رفع الجودة) وحدّاً له (لا يضمن الكمال المطلق).',
-            model: 'Single-blind hides reviewers from authors (risking prestige/demographic bias); double-blind anonymizes both (harder in niche fields); open review increases transparency and accountability (may create pressure on junior reviewers). Peer review improves quality but cannot guarantee absolute truth or detect all misconduct.'
-          },
-          {
-            id: 'sc-88', tab: 'essay', num: 88, type: 'essay',
-            q: 'Avoiding Manuscript Rejection: Identify three common reasons manuscripts are rejected (such as scope mismatch, weak design/methods, or unsupported claims) and state one preventive action for each.',
-            hint: 'اذكر 3 أسباب شائعة للرفض (عدم توافق النطاق، ضعف المنهجية، مبالغة في الاستنتاجات) مع إجراء وقائي لكل منها.',
-            model: '(1) Scope mismatch → check aims/scope and recent articles before submitting; (2) Weak design/methods → define clear questions, controls, sample size, and reproducible details upfront; (3) Unsupported claims → align conclusions strictly with data and study design.'
-          },
-          {
-            id: 'sc-89', tab: 'essay', num: 89, type: 'essay',
-            q: 'Responsible Use of Metrics: Explain why journal-level metrics (like Impact Factor) and researcher-level metrics (like h-index) require context and cannot serve as sole indicators of quality.',
-            hint: 'وضّح أن المقاييس الرقمية تتأثر بتوزيع الاستشهادات والتخصص والعمر المهني، لذلك نحتاج تقييماً نوعياً مثل DORA.',
-            model: 'Metrics reflect citation patterns across windows, disciplines, and databases rather than direct article or researcher quality. Citation distributions are skewed, fields and career stages differ, and responsible evaluation (such as DORA) combines expert reading with broader scholarly contributions.'
-          },
-          {
-            id: 'sc-90', tab: 'essay', num: 90, type: 'essay',
-            q: 'Responsible Use of Generative AI: Describe three risks of using generative AI in scientific communication (such as hallucinated citations, confidentiality breaches, or over-reliance) and how researchers can mitigate them.',
-            hint: 'اذكر 3 مخاطر (مراجع مختلقة، تسريب بيانات سرية، فقدان المسؤولية) وكيفية تفاديها عبر التحقق البشري والالتزام بالسياسات.',
-            model: 'Risks include hallucinated facts or references, confidentiality/privacy breaches when uploading restricted data, and loss of accountability. Mitigate by keeping sensitive data out of unauthorized tools, verifying all claims and citations against primary sources, following disclosure policies, and maintaining human oversight.'
-          }
-        ]
+      {
+        num: 2, category: 'independent',
+        question: "Assume that A and B are two independent events. Which of the following pairs of events are independent?",
+        options: ["A and $A\\cap B$", "A and $A\\cup B$", "$A^c$ and B", "A and $A\\cup B^c$"],
+        correct: 2,
+        hint: "إذا كان الحدثان $A$ و $B$ مستقلين، فإن مكملة أحدهما تكون مستقلة عن الآخر.",
+        solution: "من خصائص الأحداث المستقلة:\nإذا كان $A$ و $B$ مستقلين، فإن:\n$$P(A^c \\cap B) = P(B) - P(A\\cap B) = P(B) - P(A)P(B) = P(B)(1-P(A)) = P(A^c)P(B)$$\nلذلك فإن **$A^c$ و $B$ مستقلان**، والإجابة هي **(c)**."
+      },
+      {
+        num: 3, category: 'independent',
+        question: "If $P(A)=0.8$, $P(B)=0.5$, and $P(A|B)=0.9$. Then the events A and B are:",
+        options: ["mutually exclusive", "dependent", "mutually independent", "exhaustive"],
+        correct: 1,
+        note: "تنبيه دقة: بما أن $P(A|B)=0.9 \\neq P(A)=0.8$ فالحدثان غير مستقلين (dependent).",
+        hint: "قارن بين $P(A|B)$ و $P(A)$؛ إذا اختلفا فالحدثان غير مستقلين (تابعان).",
+        solution: "شرط الاستقلالية هو $P(A|B)=P(A)$.\nهنا $P(A|B)=0.9$ بينما $P(A)=0.8$.\nبما أنهما غير متساويين، إذن الحدثان **غير مستقلين (dependent)**.\nالإجابة: **(b)**."
+      },
+      {
+        num: 4, category: 'independent',
+        question: "Suppose that A, B and C are mutually independent events. $P(A)=0.4$, $P(B)=0.5$ and $P(C)=0.8$. Then the probability that all three events occur is:",
+        options: ["0.16", "0.4", "0.8", "None"],
+        correct: 0,
+        hint: "احتمال وقوع أحداث مستقلة معاً يساوي حاصل ضرب احتمالاتها.",
+        solution: "$$P(A\\cap B\\cap C) = P(A)\\cdot P(B)\\cdot P(C) = 0.4 \\times 0.5 \\times 0.8 = 0.16$$\nالإجابة: **(a)**."
+      },
+      {
+        num: 5, category: 'basics',
+        question: "A bag contains 5 red and 3 blue balls. If 3 balls are drawn at random without replacement, the probability of getting exactly one red ball is:",
+        options: ["$\\frac{45}{196}$", "$\\frac{135}{392}$", "$\\frac{15}{56}$", "None of these"],
+        correct: 2,
+        hint: "استخدم التوافيق للسحب بدون إرجاع: $\\frac{\\binom{5}{1}\\binom{3}{2}}{\\binom{8}{3}}$.",
+        solution: "عدد الكرات الكلي = $5+3=8$.\n$$P(\\text{1 red, 2 blue}) = \\frac{\\binom{5}{1}\\times\\binom{3}{2}}{\\binom{8}{3}} = \\frac{5\\times 3}{56} = \\frac{15}{56}$$\nالإجابة: **(c)**."
+      },
+      {
+        num: 6, category: 'binomial',
+        question: "The probability that a person isn't a swimmer is 0.3. The probability that out of 5 persons 4 are swimmers is:",
+        options: ["${}^5C_4(0.7)^4(0.3)$", "${}^5C_1(0.3)^4(0.7)$", "${}^5C_4(0.3)^4(0.7)$", "None of these"],
+        correct: 0,
+        hint: "احتمال أن يكون الشخص سباحاً هو $p = 1-0.3 = 0.7$، ثم طبق قانون ثنائي الحدين.",
+        solution: "لدينا $n=5$، $k=4$، $p=0.7$، $q=0.3$:\n$$P(X=4) = {}^5C_4 (0.7)^4 (0.3)^1$$\nالإجابة: **(a)**."
+      },
+      {
+        num: 7, category: 'independent',
+        question: "If A and B are two independent events such that $P(A)=0.4$ and $P(A\\cup B)=0.6$. Then $P(B)=$",
+        options: ["$\\frac{1}{2}$", "$\\frac{1}{3}$", "$\\frac{2}{3}$", "$\\frac{2}{5}$"],
+        correct: 1,
+        hint: "استخدم قانون الاتحاد مع الاستقلالية: $P(A\\cup B)=P(A)+P(B)-P(A)P(B)$.",
+        solution: "$$0.6 = 0.4 + P(B) - 0.4P(B)$$\n$$0.2 = 0.6P(B) \\implies P(B) = \\frac{0.2}{0.6} = \\frac{1}{3}$$\nالإجابة: **(b)**."
+      },
+      {
+        num: 8, category: 'basics',
+        question: "If A and B are two events such that $P(A)\\neq 0$ and $P(B|A)=1$. Then:",
+        options: ["$B\\subset A$", "$A\\subset B$", "$B=\\emptyset$", "None of these"],
+        correct: 1,
+        hint: "من $P(B|A)=\\frac{P(A\\cap B)}{P(A)}=1$ نستنتج أن $P(A\\cap B)=P(A)$.",
+        solution: "$$P(B|A)=1 \\implies P(A\\cap B)=P(A)$$\nوهذا يعني أن كلما وقع الحدث $A$ لا بد أن يقع الحدث $B$، أي أن $A \\subset B$.\nالإجابة: **(b)**."
+      },
+      {
+        num: 9, category: 'basics',
+        question: "The total number of possible outcomes when a coin is tossed 6 times is:",
+        options: ["36", "64", "12", "None of these"],
+        correct: 1,
+        hint: "العملة لها نتيجتان، إذن عدد النتائج لـ $n$ رميات هو $2^n$.",
+        solution: "$$\\text{Total outcomes} = 2^6 = 64$$\nالإجابة: **(b)**."
+      },
+      {
+        num: 10, category: 'independent',
+        question: "Assume that A and B are two independent events. Which of the following pairs of events are independent?",
+        options: ["A and $A\\cup B$", "A and $A\\cap B$", "A and $A\\cup B^c$", "A and $B^c$"],
+        correct: 3,
+        hint: "مكملة أي حدث مستقل تظل مستقلة عن الحدث الآخر.",
+        solution: "إذا كان $A$ و $B$ مستقلين، فإن $A$ و $B^c$ مستقلان أيضاً.\nالإجابة: **(d)**."
+      },
+      {
+        num: 11, category: 'independent',
+        question: "If $P(A)=0.8$, $P(B)=0.5$, and $P(A\\cup B)=0.9$. Then the events A and B are:",
+        options: ["mutually exclusive", "dependent", "mutually independent", "exhaustive"],
+        correct: 2,
+        note: "تنبيه دقة: بما أن $P(A\\cap B)=0.4 = P(A)\\cdot P(B)$ فالحدثان مستقلان (mutually independent).",
+        hint: "أوجد $P(A\\cap B)$ أولاً من قانون الاتحاد، ثم قارنه بحاصل الضرب $P(A)P(B)$.",
+        solution: "$$P(A\\cap B) = P(A)+P(B)-P(A\\cup B) = 0.8+0.5-0.9 = 0.4$$\n$$P(A)\\cdot P(B) = 0.8 \\times 0.5 = 0.4$$\nبما أن $P(A\\cap B) = P(A)P(B)$ فالحدثان **مستقلان**.\nالإجابة: **(c)**."
+      },
+      {
+        num: 12, category: 'basics',
+        question: "Suppose we draw a card from a shuffled set of 52 playing cards. What is the probability of drawing a Queen, given that the card drawn is a Face card?",
+        options: ["$1/2$", "$1/4$", "$1/3$", "None of these"],
+        correct: 2,
+        hint: "عدد أوراق الصور (J, Q, K) هو 12 ورقة، وعدد الملكات (Q) هو 4 ورقات.",
+        solution: "$$P(\\text{Queen} | \\text{Face}) = \\frac{4}{12} = \\frac{1}{3}$$\nالإجابة: **(c)**."
+      },
+      {
+        num: 13, category: 'rv',
+        question: "Let X be a random variable with CDF $F(x)=P(X\\le x)=1-\\frac{1}{x^2}$. Then $f(x)=$",
+        options: ["$2/x$", "$2/x^2$", "$2/x^3$", "$1/x^2$"],
+        correct: 2,
+        hint: "دالة الكثافة هي مشتقة الدالة التراكمية: $f(x)=F'(x)$.",
+        solution: "$$f(x) = \\frac{d}{dx}(1 - x^{-2}) = -(-2)x^{-3} = \\frac{2}{x^3}$$\nالإجابة: **(c)**."
+      },
+      {
+        num: 14, category: 'rv',
+        question: "If $f(x)=\\frac{4-x}{c}$, $x=1,2,3$. Then the value of the constant $c=$",
+        options: ["1", "2", "3", "6"],
+        correct: 3,
+        hint: "مجموع الاحتمالات لكل قيم $x$ يساوي 1: $\\sum f(x)=1$.",
+        solution: "$$\\frac{4-1}{c} + \\frac{4-2}{c} + \\frac{4-3}{c} = 1 \\implies \\frac{3+2+1}{c} = 1 \\implies c = 6$$\nالإجابة: **(d)**."
+      },
+      {
+        num: 15, category: 'binomial',
+        question: "If X follows binomial distribution with parameters 20 and 0.6. Then, the mean of X is approximately:",
+        options: ["20", "0.6", "0.4", "12"],
+        correct: 3,
+        hint: "متوسط توزيع ثنائي الحدين هو $\\mu = n\\cdot p$.",
+        solution: "$$E(X) = np = 20 \\times 0.6 = 12$$\nالإجابة: **(d)**."
+      },
+      {
+        num: 16, category: 'binomial',
+        question: "In Q15, the standard deviation of X is:",
+        options: ["2.19", "3.6", "4.8", "None of these"],
+        correct: 0,
+        hint: "الانحراف المعياري هو $\\sigma = \\sqrt{npq}$.",
+        solution: "$$\\sigma = \\sqrt{20 \\times 0.6 \\times 0.4} = \\sqrt{4.8} \\approx 2.19$$\nالإجابة: **(a)**."
+      },
+      {
+        num: 17, category: 'binomial',
+        question: "A random variable X has a binomial distribution with mean 6 and variance 3.6. Then, $n=$",
+        options: ["6", "15", "25", "None of these"],
+        correct: 1,
+        hint: "اقسم التباين على المتوسط لإيجاد $q$: $q = \\frac{npq}{np}$.",
+        solution: "$$q = \\frac{3.6}{6} = 0.6 \\implies p = 1-0.6 = 0.4$$\n$$n = \\frac{\\mu}{p} = \\frac{6}{0.4} = 15$$\nالإجابة: **(b)**."
+      },
+      {
+        num: 18, category: 'binomial',
+        question: "From Q17, $P(X=3)$ equals approximately:",
+        options: ["0.06", "0.4", "0.36", "None of these"],
+        correct: 0,
+        hint: "استخدم $n=15, p=0.4, q=0.6$ في قانون ثنائي الحدين.",
+        solution: "$$P(X=3) = \\binom{15}{3}(0.4)^3(0.6)^{12} = 455 \\times 0.064 \\times 0.002177 \\approx 0.063 \\approx 0.06$$\nالإجابة: **(a)**."
+      },
+      {
+        num: 19, category: 'basics',
+        question: "Three machines M1, M2, M3 produce respectively 35%, 25%, and 40% of the total number of items of a factory. The percentages of defective output of these machines are respectively 2%, 1%, and 3%. An item is selected at random and is found defective. The probability that this item was produced by $M_3=$",
+        options: ["0.3", "0.558", "0.15", "None of these"],
+        correct: 1,
+        hint: "طبق نظرية بايز: $P(M_3|D) = \\frac{P(M_3)P(D|M_3)}{P(D)}$.",
+        solution: "$$P(D) = (0.35)(0.02)+(0.25)(0.01)+(0.40)(0.03) = 0.007+0.0025+0.012 = 0.0215$$\n$$P(M_3|D) = \\frac{0.012}{0.0215} \\approx 0.558$$\nالإجابة: **(b)**."
+      },
+      {
+        num: 20, category: 'poisson_exp',
+        question: "Let X have an exponential distribution with pdf $f(x)=\\frac{1}{5}e^{-x/5}$, $x\\ge 0$. Find $E[X]=$",
+        options: ["1", "$1/5$", "5", "25"],
+        correct: 2,
+        hint: "في التوزيع الأسي $f(x)=\\frac{1}{\\beta}e^{-x/\\beta}$، المتوسط يساوي $\\beta$.",
+        solution: "بالمقارنة مع الصيغة القياسية، نجد أن $\\beta = 5$، إذن:\n$$E[X] = \\beta = 5$$\nالإجابة: **(c)**."
+      },
+      {
+        num: 21, category: 'poisson_exp',
+        question: "Using Q20 ($f(x)=\\frac{1}{5}e^{-x/5}, x\\ge 0$), find $P(X>5)=$",
+        options: ["1", "0.367", "0.63", "None of these"],
+        correct: 1,
+        hint: "في التوزيع الأسي: $P(X>x)=e^{-x/\\beta}$.",
+        solution: "$$P(X>5) = e^{-5/5} = e^{-1} \\approx 0.3679 \\approx 0.367$$\nالإجابة: **(b)**."
+      },
+      {
+        num: 22, category: 'poisson_exp',
+        question: "Using Q20 ($f(x)=\\frac{1}{5}e^{-x/5}, x\\ge 0$), $\\sigma^2$ is:",
+        options: ["25", "5", "$1/25$", "1"],
+        correct: 0,
+        hint: "تباين التوزيع الأسي هو $\\sigma^2 = \\beta^2$.",
+        solution: "$$\\sigma^2 = \\beta^2 = 5^2 = 25$$\nالإجابة: **(a)**."
+      },
+      {
+        num: 23, category: 'poisson_exp',
+        question: "Using Q20, the CDF $P(X\\le x)$ is given by:",
+        options: ["$1-e^{-5x}$", "$1-e^{-x/5}$", "$1+e^{-x/5}$", "None of these"],
+        correct: 1,
+        hint: "الدالة التراكمية هي $F(x) = 1 - P(X>x)$.",
+        solution: "$$F(x) = \\int_0^x \\frac{1}{5}e^{-t/5}dt = 1 - e^{-x/5}$$\nالإجابة: **(b)**."
+      },
+      {
+        num: 24, category: 'normal',
+        question: "The normal distribution $N(\\mu,\\sigma^2)$ is symmetric about:",
+        options: ["0", "1", "$\\mu$", "$\\sigma^2$"],
+        correct: 2,
+        hint: "منحنى التوزيع الطبيعي على شكل جرس متماثل حول متوسطه.",
+        solution: "التوزيع الطبيعي $N(\\mu,\\sigma^2)$ متماثل حول الوسط الحسابي **$\\mu$**.\nالإجابة: **(c)**."
+      },
+      {
+        num: 25, category: 'sampling',
+        question: "Sample is regarded as a subset of ...",
+        options: ["Data", "Set", "Distribution", "Population"],
+        correct: 3,
+        hint: "العينة هي جزء يتم اختياره من الكل (المجتمع الإحصائي).",
+        solution: "العينة (Sample) هي مجموعة جزئية من **المجتمع (Population)**.\nالإجابة: **(d)**."
+      },
+      {
+        num: 26, category: 'normal',
+        question: "If $f(x)=\\frac{1}{\\sqrt{8\\pi}}e^{-\\frac{(x-1)^2}{8}}$, $-\\infty<x<\\infty$. Then $\\mu=$",
+        options: ["8", "-1", "1", "4"],
+        correct: 2,
+        hint: "قارن الأس بالصيغة القياسية $-\\frac{(x-\\mu)^2}{2\\sigma^2}$.",
+        solution: "من $(x-\\mu)^2 = (x-1)^2$ نجد أن $\\mu = 1$.\nالإجابة: **(c)**."
+      },
+      {
+        num: 27, category: 'normal',
+        question: "From Q26, $\\sigma^2=$",
+        options: ["8", "-1", "1", "4"],
+        correct: 3,
+        hint: "مقام الأس يساوي $2\\sigma^2$.",
+        solution: "$$2\\sigma^2 = 8 \\implies \\sigma^2 = 4$$\nالإجابة: **(d)**."
+      },
+      {
+        num: 28, category: 'normal',
+        question: "From Q26, $P(X>5)=$ (Note: $\\Phi(0)=0.5, \\Phi(1)=0.84234, \\Phi(2)=0.9772$)",
+        options: ["0.84234", "0.0228", "0.5", "None of these"],
+        correct: 1,
+        hint: "حوّل $X=5$ إلى القيمة المعيارية $Z=\\frac{X-\\mu}{\\sigma}$ ثم احسب $1-\\Phi(Z)$.",
+        solution: "لدينا $\\mu=1$ و $\\sigma=\\sqrt{4}=2$:\n$$Z = \\frac{5-1}{2} = 2$$\n$$P(X>5) = P(Z>2) = 1 - \\Phi(2) = 1 - 0.9772 = 0.0228$$\nالإجابة: **(b)**."
+      },
+      {
+        num: 29, category: 'normal',
+        question: "For the standard normal distribution, the value of the mean is:",
+        options: ["0", "1", "-1", "$\\infty$"],
+        correct: 0,
+        hint: "التوزيع الطبيعي المعياري يُرمز له بـ $Z \\sim N(0,1)$.",
+        solution: "في التوزيع الطبيعي المعياري، الوسط الحسابي يساوي **0** والتباين يساوي 1.\nالإجابة: **(a)**."
+      },
+      {
+        num: 30, category: 'rv',
+        question: "Suppose the CDF is given by $F(x)=0$ for $x\\le 0$ and $1-e^{-x}$ for $x>0$. Find $P(1<X<2)=$",
+        options: ["0.497", "0.63", "0.23", "None of these"],
+        correct: 2,
+        hint: "استخدم العلاقة $P(1<X<2) = F(2) - F(1)$.",
+        solution: "$$P(1<X<2) = (1-e^{-2}) - (1-e^{-1}) = e^{-1}-e^{-2} \\approx 0.3679 - 0.1353 \\approx 0.2325 \\approx 0.23$$\nالإجابة: **(c)**."
+      },
+      {
+        num: 31, category: 'poisson_exp',
+        question: "If X has a Poisson distribution with mean 9, then the standard deviation of X will be:",
+        options: ["3", "9", "27", "None of these"],
+        correct: 0,
+        hint: "في توزيع بواسون، التباين يساوي المتوسط: $\\sigma^2 = \\mu = \\lambda$.",
+        solution: "$$\\sigma = \\sqrt{\\lambda} = \\sqrt{9} = 3$$\nالإجابة: **(a)**."
+      },
+      {
+        num: 32, category: 'rv',
+        question: "The value of k for which $f(x)=ke^{-3x}$ ($x>0$, 0 elsewhere) is a valid PDF is:",
+        options: ["$1/3$", "1", "3", "0"],
+        correct: 2,
+        hint: "يجب أن يساوي التكامل $\\int_0^\\infty ke^{-3x}dx = 1$.",
+        solution: "$$\\int_0^\\infty ke^{-3x}dx = \\frac{k}{3} = 1 \\implies k = 3$$\nالإجابة: **(c)**."
+      },
+      {
+        num: 43, category: 'basics',
+        question: "Let A be an event in the sample space S. Which of the following statements is incorrect?",
+        options: ["$P(A)=1.05$", "$P(A)=1$", "$P(A)=0.5$", "$P(A)=0$"],
+        correct: 0,
+        hint: "احتمال أي حدث لا يمكن أن يتجاوز 1 أو يقل عن 0.",
+        solution: "من مسلمات الاحتمال: $0 \\le P(A) \\le 1$. لذلك $P(A)=1.05$ **غير صحيح**.\nالإجابة: **(a)**."
+      },
+      {
+        num: 45, category: 'rv',
+        question: "Let Z be the number of hours you study on a Monday with pmf $P(Z=z)=0.4$ if $z=0$, $kz$ if $z=1,2$, 0 otherwise. The value of constant $k=$",
+        options: ["0.1", "0.2", "0.4", "None of these"],
+        correct: 1,
+        hint: "مجموع الاحتمالات عند $z=0,1,2$ يساوي 1.",
+        solution: "$$0.4 + k(1) + k(2) = 1 \\implies 3k = 0.6 \\implies k = 0.2$$\nالإجابة: **(b)**."
+      },
+      {
+        num: 46, category: 'rv',
+        question: "From Q45, what is the probability that you study at least two hours?",
+        options: ["0.5", "0.1", "0.4", "None of these"],
+        correct: 2,
+        hint: "احسب $P(Z\\ge 2) = P(Z=2) = 2k$.",
+        solution: "$$P(Z\\ge 2) = P(Z=2) = 2(0.2) = 0.4$$\nالإجابة: **(c)**."
+      },
+      {
+        num: 47, category: 'basics',
+        question: "If in an experiment A and B are two events, then the occurrence of event B or event A or occurrence of both is represented by:",
+        options: ["$A-B$", "A union B", "A intersection B", "$A+B$"],
+        correct: 1,
+        hint: "الرابط (أو / or) يعبّر عن الاتحاد.",
+        solution: "وقوع $A$ أو $B$ أو كليهما هو **اتحاد الحدثين (A union B)**.\nالإجابة: **(b)**."
+      },
+      {
+        num: 48, category: 'basics',
+        question: "In probability theories, the events which can never occur together are classified as:",
+        options: ["mutually dependent events", "mutually independent events", "mutually exclusive events", "collectively exhaustive events"],
+        correct: 2,
+        hint: "الأحداث التي يستحيل وقوعها معاً تقاطعها يساوي $\\emptyset$.",
+        solution: "تُسمى **أحداث متنافية (mutually exclusive events)**.\nالإجابة: **(c)**."
+      },
+      {
+        num: 49, category: 'poisson_exp',
+        question: "If X follows a Poisson distribution, then X is considered a continuous r.v.",
+        options: ["True", "False"],
+        correct: 1,
+        hint: "توزيع بواسون يأخذ قيماً صحيحة غير سالبة $0,1,2,\\dots$.",
+        solution: "خطأ (**False**)؛ لأن توزيع بواسون متغير عشوائي **متقطع (discrete)**.\nالإجابة: **(b)**."
+      },
+      {
+        num: 50, category: 'rv',
+        question: "Let X have the pmf $f(x)=\\frac{x}{10}$, $x=1,2,3,4$. Find $E[X(5-X)]=$",
+        options: ["3", "5", "10", "None of these"],
+        correct: 1,
+        hint: "استخدم خطية التوقع: $E[X(5-X)] = 5E(X) - E(X^2)$.",
+        solution: "$$E(X) = \\frac{1+4+9+16}{10} = 3$$\n$$E(X^2) = \\frac{1+8+27+64}{10} = 10$$\n$$E[X(5-X)] = 5(3) - 10 = 5$$\nالإجابة: **(b)**."
+      },
+      {
+        num: 51, category: 'normal',
+        question: "Let $X\\sim N(5,16)$, then:",
+        options: ["$\\mu=5, \\sigma=16$", "$\\mu=16, \\sigma=5$", "$\\mu=5, \\sigma=4$", "$\\mu=4, \\sigma=5$"],
+        correct: 2,
+        hint: "العدد الأول هو $\\mu$ والثاني هو التباين $\\sigma^2$.",
+        solution: "$$\\mu = 5, \\quad \\sigma^2 = 16 \\implies \\sigma = \\sqrt{16} = 4$$\nالإجابة: **(c)**."
+      },
+      {
+        num: 52, category: 'poisson_exp',
+        question: "The mean of the exponential distribution with pdf $f(x)=\\frac{1}{\\beta}e^{-x/\\beta}$, $x>0, \\beta>0$ is:",
+        options: ["$2\\beta$", "$\\beta$", "$1/\\beta$", "$\\beta^2$"],
+        correct: 1,
+        hint: "تذكّر الصيغة القياسية للتوزيع الأسي بدلالة المعلمة $\\beta$.",
+        solution: "المتوسط الحسابي يساوي **$\\beta$**.\nالإجابة: **(b)**."
+      },
+      {
+        num: 53, category: 'basics',
+        question: "If $S=\\{1,2,3,4\\}$, $A=\\{1,2,3,4\\}$, $B=\\{2,3\\}$, $C=\\{1,3\\}$, then the event A is called:",
+        options: ["Certain event", "Simple event", "Impossible event", "Compound event"],
+        correct: 0,
+        hint: "بما أن $A=S$ فإن احتماله يساوي 1.",
+        solution: "الحدث المساوي لفضاء العينة بالكامل يُسمى **الحدث المؤكد (Certain event)**.\nالإجابة: **(a)**."
+      },
+      {
+        num: 54, category: 'basics',
+        question: "Let A and B be two events in the same sample space S. If $P(A)=0.5$, $P(B)=0.6$, and $P(A|B)=0.2$. Then:",
+        options: ["$P(A\\cap B^c)=0.55$", "$P(A^c\\cap B)=0.66$", "$P(A\\cap B^c)=0.30$", "$P(A^c\\cap B)=0.77$"],
+        correct: 2,
+        note: "تنبيه دقة من ملف PDF: كما في السؤال Q1، القيمة الدقيقة $P(A\\cap B^c)=0.38$، والخيار (c) يفترض أن $P(A\\cap B)=0.2$.",
+        hint: "نفس فكرة السؤال Q1 باستخدام قانون $P(A\\cap B^c)=P(A)-P(A\\cap B)$.",
+        solution: "رياضياً: $P(A\\cap B)=0.2\\times 0.6=0.12 \\implies P(A\\cap B^c)=0.5-0.12=0.38$.\nمع افتراض $P(A\\cap B)=0.2$ نحصل على $0.30$ أي الخيار **(c)**."
+      },
+      {
+        num: 55, category: 'independent',
+        question: "Assume that A and B are two independent events. Which of the following pairs of events are independent?",
+        options: ["A and $A\\cap B$", "A and $A\\cup B$", "$A^c$ and B", "A and $A\\cup B^c$"],
+        correct: 2,
+        hint: "استقلالية $A$ و $B$ تستلزم استقلالية $A^c$ و $B$.",
+        solution: "بنفس الإثبات في السؤال Q2، الحدثان **$A^c$ و $B$ مستقلان**.\nالإجابة: **(c)**."
+      },
+      {
+        num: 56, category: 'independent',
+        question: "If $P(A)=0.8$, $P(B)=0.5$, and $P(A|B)=0.9$. Then the events A and B are:",
+        options: ["mutually exclusive", "dependent", "mutually independent", "exhaustive"],
+        correct: 1,
+        hint: "قارن $P(A|B)$ مع $P(A)$.",
+        solution: "بما أن $P(A|B)=0.9 \\neq P(A)=0.8$ فالحدثان **dependent**.\nالإجابة: **(b)**."
+      },
+      {
+        num: 57, category: 'independent',
+        question: "Suppose that A, B and C are mutually independent events. $P(A)=0.4$, $P(B)=0.5$ and $P(C)=0.8$. Then the probability that all three events occur is:",
+        options: ["0.16", "0.4", "0.8", "None"],
+        correct: 0,
+        hint: "اضرب الاحتمالات الثلاثة معاً.",
+        solution: "$$0.4 \\times 0.5 \\times 0.8 = 0.16$$\nالإجابة: **(a)**."
+      },
+      {
+        num: 58, category: 'independent',
+        question: "Suppose that A, B and C are mutually independent events. $P(A)=0.4$, $P(B)=0.5$ and $P(C)=0.8$. Then the probability that exactly one event occurs is:",
+        options: ["0.16", "0.34", "0.5", "None"],
+        correct: 1,
+        hint: "اجمع الحالات الثلاث: (A فقط) + (B فقط) + (C فقط).",
+        solution: "$$(0.4)(0.5)(0.2) + (0.6)(0.5)(0.2) + (0.6)(0.5)(0.8) = 0.04 + 0.06 + 0.24 = 0.34$$\nالإجابة: **(b)**."
+      },
+      {
+        num: 59, category: 'binomial',
+        question: "A random variable X has a binomial distribution with mean 6 and variance 3.6. Then, $p=$",
+        options: ["0.6", "0.4", "0.5", "None"],
+        correct: 1,
+        hint: "أوجد $q = \\frac{\\sigma^2}{\\mu}$ ثم $p = 1 - q$.",
+        solution: "$$q = \\frac{3.6}{6} = 0.6 \\implies p = 1 - 0.6 = 0.4$$\nالإجابة: **(b)**."
+      },
+      {
+        num: 60, category: 'rv',
+        question: "The value of k for which the pdf $f(x)=ke^{-3x}$ ($x>0$, 0 elsewhere) is valid is:",
+        options: ["$1/3$", "1", "3", "0"],
+        correct: 2,
+        hint: "اجعل $\\int_0^\\infty ke^{-3x}dx = 1$.",
+        solution: "$$\\frac{k}{3} = 1 \\implies k = 3$$\nالإجابة: **(c)**."
+      },
+      {
+        num: 61, category: 'rv',
+        question: "A random variable X is a function that associates each element in:",
+        options: ["Sample space to real number", "Sample space to complex number", "real number to sample space", "All of the above"],
+        correct: 0,
+        hint: "تعريف المتغير العشوائي: دالة مجالها فضاء العينة ومجالها المقابل الأعداد الحقيقية.",
+        solution: "المتغير العشوائي يربط كل عنصر في **فضاء العينة (Sample space)** بـ **عدد حقيقي (real number)**.\nالإجابة: **(a)**."
+      },
+      {
+        num: 62, category: 'binomial',
+        question: "A random variable X has a binomial distribution with mean 6 and variance 3.6. Then, $n=$",
+        options: ["6", "3.6", "15", "25"],
+        correct: 2,
+        hint: "من السؤال Q59 وجدنا $p=0.4$، استخدم $n = \\mu/p$.",
+        solution: "$$n = \\frac{6}{0.4} = 15$$\nالإجابة: **(c)**."
+      },
+      {
+        num: 63, category: 'rv',
+        question: "Let $X=1,2,3,4$ with pdf function $f(x)=\\frac{x}{10}$, then $E(X)=$",
+        options: ["1", "5", "3", "None"],
+        correct: 2,
+        hint: "استخدم $E(X) = \\sum x\\cdot f(x)$.",
+        solution: "$$E(X) = 1\\left(\\frac{1}{10}\\right)+2\\left(\\frac{2}{10}\\right)+3\\left(\\frac{3}{10}\\right)+4\\left(\\frac{4}{10}\\right) = \\frac{1+4+9+16}{10} = \\frac{30}{10} = 3$$\nالإجابة: **(c)**."
+      },
+      {
+        num: 64, category: 'rv',
+        question: "Let $X=1,2,3,4$ with pdf function $f(x)=\\frac{x}{10}$, then $E(X^2)=$",
+        options: ["5", "10", "3", "None"],
+        correct: 1,
+        hint: "استخدم $E(X^2) = \\sum x^2\\cdot f(x)$.",
+        solution: "$$E(X^2) = \\frac{1^3+2^3+3^3+4^3}{10} = \\frac{1+8+27+64}{10} = \\frac{100}{10} = 10$$\nالإجابة: **(b)**."
+      },
+      {
+        num: 65, category: 'rv',
+        question: "Let $X=1,2,3,4$ with pdf function $f(x)=\\frac{x}{10}$, then $E(2X-1)=$",
+        options: ["5", "10", "3", "None"],
+        correct: 0,
+        hint: "من خواص التوقع: $E(2X-1) = 2E(X)-1$.",
+        solution: "من السؤال Q63 لدينا $E(X)=3$:\n$$E(2X-1) = 2(3)-1 = 5$$\nالإجابة: **(a)**."
+      },
+      {
+        num: 66, category: 'rv',
+        question: "If X is a continuous random variable with pdf $f(x)=2x$, $0<x<1$, then CDF function $F(x)$ is:",
+        options: ["$F(x)=x^2, 0<x<1$", "$F(x)=3x^2, 0<x<1$", "$F(x)=2x^2, 0<x<1$", "None"],
+        correct: 0,
+        hint: "كامل $f(t)=2t$ من $0$ إلى $x$.",
+        solution: "$$F(x) = \\int_0^x 2t\\,dt = \\left[t^2\\right]_0^x = x^2, \\quad 0<x<1$$\nالإجابة: **(a)**."
+      },
+      {
+        num: 67, category: 'rv',
+        question: "If X is a continuous random variable with pdf $f(x)=2x$, $0<x<1$, then $P(\\frac{1}{2}<X\\le\\frac{3}{4})=$",
+        options: ["$2/16$", "$7/16$", "$5/16$", "None"],
+        correct: 2,
+        hint: "استخدم $F(3/4)-F(1/2)$ حيث $F(x)=x^2$.",
+        solution: "$$\\left(\\frac{3}{4}\\right)^2 - \\left(\\frac{1}{2}\\right)^2 = \\frac{9}{16} - \\frac{4}{16} = \\frac{5}{16}$$\nالإجابة: **(c)**."
+      },
+      {
+        num: 68, category: 'rv',
+        question: "If X is a continuous random variable with pdf $f(x)=2x$, $0<x<1$, then $P(\\frac{1}{4}<X\\le 2)=$",
+        options: ["$2/16$", "$15/16$", "$7/16$", "None"],
+        correct: 1,
+        hint: "انتبه أن مجال $X$ ينتهي عند $x=1$، إذن كامل حتى 1 فقط.",
+        solution: "$$P(1/4 < X \\le 2) = P(1/4 < X \\le 1) = 1^2 - \\left(\\frac{1}{4}\\right)^2 = 1 - \\frac{1}{16} = \\frac{15}{16}$$\nالإجابة: **(b)**."
+      },
+      {
+        num: 69, category: 'poisson_exp',
+        question: "Let X be a Poisson random variable with parameter $\\lambda=9$. Then, the standard deviation of X is:",
+        options: ["9", "3", "1", "0"],
+        correct: 1,
+        hint: "الانحراف المعياري في توزيع بواسون هو $\\sqrt{\\lambda}$.",
+        solution: "$$\\sigma = \\sqrt{9} = 3$$\nالإجابة: **(b)**."
+      },
+      {
+        num: 70, category: 'poisson_exp',
+        question: "Suppose that X has a Poisson distribution with $P(X=3)=P(X=4)$, then $\\lambda=$",
+        options: ["0", "3", "4", "None"],
+        correct: 2,
+        hint: "اكتب قانون بواسون عند $x=3$ و $x=4$ وساوهما.",
+        solution: "$$\\frac{e^{-\\lambda}\\lambda^3}{3!} = \\frac{e^{-\\lambda}\\lambda^4}{4!} \\implies 1 = \\frac{\\lambda}{4} \\implies \\lambda = 4$$\nالإجابة: **(c)**."
+      },
+      {
+        num: 71, category: 'normal',
+        question: "Z distribution is given by:",
+        options: ["$\\frac{X-\\mu}{\\sigma}$", "$\\frac{\\mu-\\bar{X}}{\\sigma}$", "$\\frac{\\bar{X}-\\mu}{\\sigma}$", "None"],
+        correct: 0,
+        hint: "الدرجة المعيارية $Z$ تطرح المتوسط من $X$ وتقسم على الانحراف المعياري.",
+        solution: "$$Z = \\frac{X-\\mu}{\\sigma}$$\nالإجابة: **(a)**."
+      },
+      {
+        num: 72, category: 'rv',
+        question: "A function that assigns a real number to each outcome in sample space of a random experiment is:",
+        options: ["Variable", "Random variable", "constant", "Sample"],
+        correct: 1,
+        hint: "هذا هو التعريف الدقيق للمتغير العشوائي.",
+        solution: "تُسمى **المتغير العشوائي (Random variable)**.\nالإجابة: **(b)**."
+      },
+      {
+        num: 73, category: 'normal',
+        question: "If the normal pdf of X is $f(x)=\\frac{1}{\\sqrt{8\\pi}}\\exp[-\\frac{(x-6)^2}{8}]$, $-\\infty<x<\\infty$. Then population mean $\\mu=$",
+        options: ["5", "6", "-6", "None"],
+        correct: 1,
+        hint: "قارن البسط في الأس بالصيغة $(x-\\mu)^2$.",
+        solution: "من $(x-6)^2$ نجد أن $\\mu = 6$.\nالإجابة: **(b)**."
+      },
+      {
+        num: 74, category: 'normal',
+        question: "From Q73, population standard deviation $\\sigma=$",
+        options: ["2", "4", "-8", "8"],
+        correct: 0,
+        hint: "مقام الأس هو $2\\sigma^2 = 8$.",
+        solution: "$$2\\sigma^2 = 8 \\implies \\sigma^2 = 4 \\implies \\sigma = 2$$\nالإجابة: **(a)**."
+      },
+      {
+        num: 75, category: 'poisson_exp',
+        question: "If the mean of binomial probability distribution is 25 then the mean of Poisson probability distribution is:",
+        options: ["50", "25", "5", "None"],
+        correct: 1,
+        hint: "عند التقريب من ثنائي الحدين إلى بواسون، فإن $\\lambda = np$.",
+        solution: "متوسط توزيع بواسون يساوي متوسط ثنائي الحدين أي $\\lambda = np = 25$.\nالإجابة: **(b)**."
+      },
+      {
+        num: 76, category: 'independent',
+        question: "The joint probability of the independent events J and K is equal to:",
+        options: ["$P(J)\\cdot P(K)$", "$P(J)+P(K)$", "$P(J)\\cdot P(K)+P(J-K)$", "$P(J)\\cdot P(K)-P(J\\cap K)$"],
+        correct: 0,
+        hint: "لأي حدثين مستقلين: $P(J\\cap K)=P(J)\\cdot P(K)$.",
+        solution: "الاحتمال المشترك لحدثين مستقلين يساوي حاصل ضرب احتماليهما: **$P(J)\\cdot P(K)$**.\nالإجابة: **(a)**."
+      },
+      {
+        num: 77, category: 'basics',
+        question: "For two events, the probability of occurrence of both events at same time or occurrence in series is classified as:",
+        options: ["joint probability", "dependent probability", "series probability", "conditional probability"],
+        correct: 0,
+        hint: "وقوع حدثين معاً يُسمى الاحتمال المشترك.",
+        solution: "يُصنّف بأنه **الاحتمال المشترك (joint probability)**.\nالإجابة: **(a)**."
+      },
+      {
+        num: 78, category: 'rv',
+        question: "The mean of the random variable X, if its pdf is given by $f(x)=6x(1-x)$, $0\\le x\\le 1$:",
+        options: ["$2/3$", "$1/2$", "$1/4$", "$3/4$"],
+        correct: 1,
+        hint: "استخدم التكامل $E(X) = \\int_0^1 x\\cdot 6x(1-x)\\,dx$.",
+        solution: "$$E(X) = 6\\int_0^1 (x^2-x^3)\\,dx = 6\\left[\\frac{x^3}{3}-\\frac{x^4}{4}\\right]_0^1 = 6\\left(\\frac{1}{3}-\\frac{1}{4}\\right) = 6\\left(\\frac{1}{12}\\right) = \\frac{1}{2}$$\nالإجابة: **(b)**."
+      },
+      {
+        num: 79, category: 'independent',
+        question: "Two events A and B are independent, then $P(A|B)$ is equal to:",
+        options: ["$P(B)$", "$P(A)\\cdot P(B)$", "$P(A)$", "$P(A\\cap B)$"],
+        correct: 2,
+        hint: "وقوع $B$ لا يؤثر في احتمال $A$ إذا كانا مستقلين.",
+        solution: "$$P(A|B) = \\frac{P(A)P(B)}{P(B)} = P(A)$$\nالإجابة: **(c)**."
+      },
+      {
+        num: 80, category: 'independent',
+        question: "Two or more events are independent if the occurrence of one _____ the occurrence of the other.",
+        options: ["is the same as the", "depends on", "does not affect the", "differs from the"],
+        correct: 2,
+        hint: "معنى الاستقلالية هو عدم التأثير.",
+        solution: "تكون الأحداث مستقلة إذا كان وقوع أحدها **لا يؤثر (does not affect the)** في وقوع الآخر.\nالإجابة: **(c)**."
+      },
+      {
+        num: 81, category: 'sampling',
+        question: "If the standard deviation of the population is 35 and the sample size is 9 then the standard deviation of sampling distribution is:",
+        options: ["3.389", "11.67", "1.52", "35"],
+        correct: 1,
+        hint: "الخطأ المعياري للمتوسط هو $\\sigma_{\\bar{X}} = \\frac{\\sigma}{\\sqrt{n}}$.",
+        solution: "$$\\sigma_{\\bar{X}} = \\frac{35}{\\sqrt{9}} = \\frac{35}{3} \\approx 11.67$$\nالإجابة: **(b)**."
+      },
+      {
+        num: 82, category: 'rv',
+        question: "If f is a function (mapping) from S into the set R of all real numbers and $X=f(s), s\\in S$, then which among the following holds?",
+        options: ["X is an independent variable", "X is called a random variable on S", "S is called a random variable on S", "S is an independent variable"],
+        correct: 1,
+        hint: "الدالة $X=f(s)$ التي تربط فضاء العينة بالأعداد الحقيقية هي المتغير العشوائي.",
+        solution: "يُسمى $X$ **متغيراً عشوائياً على فضاء العينة S (random variable on S)**.\nالإجابة: **(b)**."
+      },
+      {
+        num: 83, category: 'rv',
+        question: "$f(X,Y)$ is a two-dimensional random variable, and if X & Y are independent then $V(X+Y)=$",
+        options: ["$V(X)+V(Y)$", "$V(X)-V(Y)$", "$V(X)\\cdot V(Y)$", "$[V(X)+V(Y)]/\\sqrt{V(X)V(Y)}$"],
+        correct: 0,
+        hint: "لأي متغيرين مستقلين، التغاير $Cov(X,Y)=0$.",
+        solution: "$$V(X+Y) = V(X) + V(Y) + 2Cov(X,Y) = V(X) + V(Y)$$\nالإجابة: **(a)**."
+      },
+      {
+        num: 84, category: 'rv',
+        question: "If X and Y are independent random variables, then $E(XY)$ is equal to:",
+        options: ["$E(X)+E(Y)$", "$E(X)\\cdot E(Y)$", "$[E(X)+E(Y)]/\\sqrt{E(X)E(Y)}$", "$[E(X)-E(Y)]/\\sqrt{E(X)E(Y)}$"],
+        correct: 1,
+        hint: "توقع حاصل ضرب متغيرين مستقلين يساوي حاصل ضرب توقعيهما.",
+        solution: "$$E(XY) = E(X)\\cdot E(Y)$$\nالإجابة: **(b)**."
+      },
+      {
+        num: 85, category: 'basics',
+        question: "Three urns: A1 (3 red, 5 white), A2 (2 red, 1 white), A3 (2 red, 3 white). An urn is selected at random and a ball is drawn. If the ball is red, the probability that it came from urn A2 is:",
+        options: ["$80/173$", "$50/173$", "$30/173$", "$10/173$"],
+        correct: 0,
+        hint: "استخدم نظرية بايز مع اختصار احتمال اختيار كل صندوق ($1/3$).",
+        solution: "$$P(A_2|R) = \\frac{2/3}{3/8 + 2/3 + 2/5} = \\frac{80/120}{(45+80+48)/120} = \\frac{80}{173}$$\nالإجابة: **(a)**."
+      },
+      {
+        num: 86, category: 'sampling',
+        question: "How many different samples of size n can be drawn from a finite population of size N if $N=10$ and $n=2$?",
+        options: ["60", "45", "100", "120"],
+        correct: 1,
+        hint: "عدد العينات بدون إرجاع وبدون ترتيب هو $\\binom{N}{n}$.",
+        solution: "$$\\binom{10}{2} = \\frac{10\\times 9}{2} = 45$$\nالإجابة: **(b)**."
+      },
+      {
+        num: 87, category: 'sampling',
+        question: "The value of the finite population correction factor for $n=100$ and $N=10000$ is:",
+        options: ["0.50", "0.70", "0.99", "0.80"],
+        correct: 2,
+        hint: "معامل التصحيح للمجتمع المحدود هو $\\sqrt{\\frac{N-n}{N-1}}$.",
+        solution: "$$\\sqrt{\\frac{10000-100}{10000-1}} = \\sqrt{\\frac{9900}{9999}} \\approx \\sqrt{0.9901} \\approx 0.995 \\approx 0.99$$\nالإجابة: **(c)**."
+      },
+      {
+        num: 88, category: 'sampling',
+        question: "If $n=2$, $N=5$ and $\\sigma=2.82$, the standard deviation of the sample mean equals:",
+        options: ["2.35", "1.73", "3.5", "4.6"],
+        correct: 1,
+        hint: "استخدم $\\sigma_{\\bar{X}} = \\frac{\\sigma}{\\sqrt{n}}\\sqrt{\\frac{N-n}{N-1}}$.",
+        solution: "$$\\sigma_{\\bar{X}} = \\frac{2.82}{\\sqrt{2}}\\sqrt{\\frac{5-2}{5-1}} = 1.994 \\times \\sqrt{0.75} \\approx 1.73$$\nالإجابة: **(b)**."
+      },
+      {
+        num: 89, category: 'sampling',
+        question: "Consider the population with the three values 20, 30, and 40, then the variance of population is:",
+        options: ["66.6", "80.5", "40.7", "20.4"],
+        correct: 0,
+        hint: "تباين المجتمع يقسم على $N=3$: $\\sigma^2 = \\frac{\\sum(x-\\mu)^2}{N}$.",
+        solution: "$$\\mu = \\frac{20+30+40}{3} = 30$$\n$$\\sigma^2 = \\frac{(20-30)^2+(30-30)^2+(40-30)^2}{3} = \\frac{100+0+100}{3} = \\frac{200}{3} \\approx 66.6$$\nالإجابة: **(a)**."
+      },
+      {
+        num: 90, category: 'basics',
+        question: "Three light bulbs are chosen at random from 15 bulbs of which 5 are defective, then the probability that at least one is defective equals:",
+        options: ["$30/91$", "$45/91$", "$50/91$", "$67/91$"],
+        correct: 3,
+        hint: "استخدم الحدث المكمل: $1 - P(\\text{none defective})$.",
+        solution: "$$P(\\text{none defective}) = \\frac{\\binom{10}{3}}{\\binom{15}{3}} = \\frac{120}{455} = \\frac{24}{91}$$\n$$P(\\text{at least one defective}) = 1 - \\frac{24}{91} = \\frac{67}{91}$$\nالإجابة: **(d)**."
+      },
+      {
+        num: 91, category: 'basics',
+        question: "Let A and B be events with $P(A)=1/2$, $P(B)=1/3$, and $P(A\\cap B)=1/4$, then $P(A^c|B^c)=$",
+        options: ["$1/8$", "$3/8$", "$5/8$", "$7/8$"],
+        correct: 2,
+        hint: "استخدم قانون دي مورغان: $P(A^c\\cap B^c) = 1 - P(A\\cup B)$.",
+        solution: "$$P(A\\cup B) = \\frac{1}{2}+\\frac{1}{3}-\\frac{1}{4} = \\frac{7}{12}$$\n$$P(A^c\\cap B^c) = 1-\\frac{7}{12} = \\frac{5}{12}, \\quad P(B^c) = \\frac{2}{3}$$\n$$P(A^c|B^c) = \\frac{5/12}{2/3} = \\frac{5}{8}$$\nالإجابة: **(c)**."
+      },
+      {
+        num: 92, category: 'basics',
+        question: "An urn contains 7 red and 3 white marbles. Three marbles are drawn at random one after the other (without replacement). The probability that the first two are red and the third is white is:",
+        options: ["$7/40$", "$12/40$", "$15/40$", "$1/40$"],
+        correct: 0,
+        hint: "اضرب احتمالات السحب المتتالي بدون إرجاع: $R_1 \\times R_2 \\times W_3$.",
+        solution: "$$\\frac{7}{10} \\times \\frac{6}{9} \\times \\frac{3}{8} = \\frac{126}{720} = \\frac{7}{40}$$\nالإجابة: **(a)**."
+      },
+      {
+        num: 93, category: 'rv',
+        question: "Let X be a random variable with $V(X)=2/3$, then $V(5X+2)=$",
+        options: ["$10/3$", "$25/3$", "$12/3$", "$50/3$"],
+        correct: 3,
+        hint: "من خواص التباين: $V(aX+b) = a^2 V(X)$.",
+        solution: "$$V(5X+2) = 5^2 V(X) = 25 \\times \\frac{2}{3} = \\frac{50}{3}$$\nالإجابة: **(d)**."
+      },
+      {
+        num: 94, category: 'rv',
+        question: "Let Y be a random variable with cumulative function $F(y)=P(Y\\le y)=1-1/y^2$, then $f(y)=$",
+        options: ["$2/y$", "$2/y^2$", "$2/y^3$", "$1/y^2$"],
+        correct: 2,
+        hint: "اشتق $F(y)$ بالنسبة إلى $y$.",
+        solution: "$$f(y) = \\frac{d}{dy}(1 - y^{-2}) = \\frac{2}{y^3}$$\nالإجابة: **(c)**."
+      },
+      {
+        num: 95, category: 'normal',
+        question: "Let $X\\sim N(50,25)$. Then:",
+        options: ["$\\mu=50, \\sigma=25$", "$\\mu=50, \\sigma=5$", "$\\mu=5, \\sigma=25$", "$\\mu=5, \\sigma=5$"],
+        correct: 1,
+        hint: "الرقم الثاني هو التباين $\\sigma^2=25$.",
+        solution: "$$\\mu=50, \\quad \\sigma=\\sqrt{25}=5$$\nالإجابة: **(b)**."
+      },
+      {
+        num: 96, category: 'sampling',
+        question: "The procedure of selecting the desired portion from population which describes the characteristics of whole population is:",
+        options: ["Sampling", "Random sample", "Estimation", "Error"],
+        correct: 0,
+        hint: "عملية سحب عينة من المجتمع تُسمى المعاينة.",
+        solution: "تُسمى عملية **المعاينة (Sampling)**.\nالإجابة: **(a)**."
+      },
+      {
+        num: 97, category: 'normal',
+        question: "$\\Phi(c)-\\Phi(-c)=$",
+        options: ["$2\\Phi(c)-1$", "$2\\Phi(c)$", "$\\Phi(c)$", "$1-2\\Phi((-c)-c)$"],
+        correct: 0,
+        hint: "من تماثل التوزيع الطبيعي المعياري: $\\Phi(-c) = 1 - \\Phi(c)$.",
+        solution: "$$\\Phi(c) - (1 - \\Phi(c)) = 2\\Phi(c) - 1$$\nالإجابة: **(a)**."
+      },
+      {
+        num: 98, category: 'rv',
+        question: "For discrete random variable X, if $P(X=x)=k$, $X=1,2,3$, then $k=$",
+        options: ["$1/6$", "$2/3$", "$1/5$", "None of these"],
+        correct: 3,
+        hint: "مجموع الاحتمالات المتساوية الثلاثة يساوي 1.",
+        solution: "$$k+k+k = 1 \\implies 3k=1 \\implies k=\\frac{1}{3}$$\nوبما أن $1/3$ غير موجودة ضمن الخيارات (a,b,c)، الإجابة هي **(d) None of these**."
+      },
+      {
+        num: 99, category: 'binomial',
+        question: "If X follows a Bernoulli distribution, then the standard deviation of X will be:",
+        options: ["$pq$", "$\\sqrt{pq}$", "$npq$", "$\\sqrt{npq}$"],
+        correct: 1,
+        note: "تنبيه دقة من ملف PDF: في النسخة المطبوعة يوجد خطأ مطبعي بتكرار رمز (b) وكتابة $\\rho$ بدل $p$، والصحيح هو $\\sqrt{pq}$.",
+        hint: "توزيع برنولي هو حالة خاصة من ثنائي الحدين عند $n=1$.",
+        solution: "في توزيع برنولي $V(X)=pq$، إذن الانحراف المعياري هو $\\sqrt{pq}$.\nالإجابة: **(b)**."
+      },
+      {
+        num: 100, category: 'rv',
+        question: "The value of k for which the pdf $f(x)=ke^{-2x}$ ($x>0$, 0 elsewhere) is valid is:",
+        options: ["$1/2$", "1", "2", "None of these"],
+        correct: 2,
+        hint: "اجعل $\\int_0^\\infty ke^{-2x}dx = 1$.",
+        solution: "$$\\int_0^\\infty ke^{-2x}dx = \\frac{k}{2} = 1 \\implies k = 2$$\nالإجابة: **(c)**."
       }
-    };
+    ];
 
-    // =========================================================
-    // 2. STATE & LOCALSTORAGE
-    // =========================================================
-    const STORAGE_KEY = 'uni_exam_prep_state_v1';
+    // State
+    let questions = [...QUESTIONS_DATA];
+    let currentCategory = 'all';
+    let mode = 'practice'; // 'practice' | 'exam'
+    let userAnswers = {};
+    let bookmarks = new Set();
+    let showBookmarksOnly = false;
+    let showWrongOnly = false;
+    let examSubmitted = false;
+    let isShuffled = false;
+    let totalMinutes = 90;
+    let secondsRemaining = totalMinutes * 60;
+    let elapsedSeconds = 0;
+    let timerInterval = null;
+    let activeQuestionNum = 1;
 
-    let state = {
-      subject: 'mgmt',
-      activeTab: { mgmt: 'part1', scicomm: 'mcq' },
-      filter: 'all',
-      search: '',
-      shuffle: false,
-      showAllHints: false,
-      answers: {},       // { [questionId]: selectedOptionOrTF }
-      essayDrafts: {},   // { [questionId]: text }
-      revealedHints: {}, // { [questionId]: true/false }
-      revealedModels: {} // { [questionId]: true/false }
-    };
+    function renderMath(el) {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(el || document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
 
-    function loadState() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          state = {
-            ...state,
-            ...parsed,
-            activeTab: { ...state.activeTab, ...(parsed.activeTab || {}) },
-            answers: parsed.answers || {},
-            essayDrafts: parsed.essayDrafts || {},
-            revealedHints: parsed.revealedHints || {},
-            revealedModels: parsed.revealedModels || {}
-          };
+    function formatSolution(str) {
+      return str
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="text-amber-300 font-bold">$1</strong>')
+        .replace(/\n/g, '<br/>');
+    }
+
+    function formatClock(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimerDisplay() {
+      document.getElementById('timer-display').textContent = formatClock(secondsRemaining);
+    }
+
+    function changeTimerDuration(mins) {
+      totalMinutes = Number(mins);
+      secondsRemaining = totalMinutes * 60;
+      elapsedSeconds = 0;
+      updateTimerDisplay();
+    }
+
+    function startTimer() {
+      stopTimer();
+      timerInterval = setInterval(() => {
+        if (secondsRemaining > 0) {
+          secondsRemaining--;
+          elapsedSeconds++;
+          updateTimerDisplay();
+        } else {
+          stopTimer();
+          finishExam();
         }
-      } catch (e) {
-        console.warn('Could not load saved state:', e);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
       }
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn('Could not save state:', e);
+    function setMode(newMode) {
+      mode = newMode;
+      const pBtn = document.getElementById('mode-practice-btn');
+      const eBtn = document.getElementById('mode-exam-btn');
+      const subBtn = document.getElementById('submit-exam-btn');
+      const timerWrap = document.getElementById('timer-wrap');
+
+      if (mode === 'practice') {
+        pBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-sky-500/20 text-sky-300 border-sky-400/50';
+        eBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-slate-800/60 text-slate-400 border-[#1e293b] hover:text-white';
+        subBtn.classList.add('hidden');
+        timerWrap.classList.add('hidden');
+        timerWrap.classList.remove('flex');
+        stopTimer();
+      } else {
+        eBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-amber-500/20 text-amber-300 border-amber-400/50';
+        pBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-slate-800/60 text-slate-400 border-[#1e293b] hover:text-white';
+        subBtn.classList.remove('hidden');
+        timerWrap.classList.remove('hidden');
+        timerWrap.classList.add('flex');
+        if (!examSubmitted) startTimer();
       }
-    }
-
-    // Deterministic shuffle per session toggle using simple copy
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    // =========================================================
-    // 3. ACTIONS
-    // =========================================================
-    function switchSubject(subjId) {
-      state.subject = subjId;
-      state.filter = 'all';
-      saveState();
-      render();
-    }
-
-    function switchTab(tabId) {
-      state.activeTab[state.subject] = tabId;
-      saveState();
-      render();
-    }
-
-    function setFilter(f) {
-      state.filter = f;
-      render();
-    }
-
-    function handleSearch(val) {
-      state.search = val.trim().toLowerCase();
-      const clearBtn = document.getElementById('clear-search');
-      if (clearBtn) clearBtn.classList.toggle('hidden', state.search.length === 0);
-      render();
-    }
-
-    function clearSearch() {
-      state.search = '';
-      const input = document.getElementById('search-input');
-      if (input) input.value = '';
-      const clearBtn = document.getElementById('clear-search');
-      if (clearBtn) clearBtn.classList.add('hidden');
-      render();
+      renderQuestions();
+      renderNavigator();
     }
 
     function toggleShuffle() {
-      state.shuffle = !state.shuffle;
-      render();
-    }
-
-    function toggleAllHints() {
-      state.showAllHints = !state.showAllHints;
-      render();
-    }
-
-    function toggleHint(qId) {
-      state.revealedHints[qId] = !state.revealedHints[qId];
-      saveState();
-      const box = document.getElementById(`hint-${qId}`);
-      if (box) box.classList.toggle('hidden');
-    }
-
-    function toggleModel(qId) {
-      state.revealedModels[qId] = !state.revealedModels[qId];
-      saveState();
-      const box = document.getElementById(`model-${qId}`);
-      if (box) box.classList.toggle('hidden');
-    }
-
-    function selectAnswer(qId, value) {
-      state.answers[qId] = value;
-      saveState();
-      render();
-    }
-
-    function updateEssayDraft(qId, text) {
-      state.essayDrafts[qId] = text;
-      saveState();
-      updateStats();
-    }
-
-    function openResetModal() {
-      document.getElementById('reset-subj-name').textContent = DATA[state.subject].name;
-      document.getElementById('reset-modal').classList.remove('hidden');
-    }
-
-    function closeResetModal() {
-      document.getElementById('reset-modal').classList.add('hidden');
-    }
-
-    function confirmResetSubject() {
-      const qs = DATA[state.subject].questions;
-      qs.forEach(q => {
-        delete state.answers[q.id];
-        delete state.essayDrafts[q.id];
-        delete state.revealedHints[q.id];
-        delete state.revealedModels[q.id];
-      });
-      saveState();
-      closeResetModal();
-      render();
-    }
-
-    // =========================================================
-    // 4. RENDERING
-    // =========================================================
-    function updateStats() {
-      const subj = DATA[state.subject];
-      const total = subj.questions.length;
-      let answered = 0, correct = 0, wrong = 0, gradableAnswered = 0;
-
-      subj.questions.forEach(q => {
-        if (q.type === 'essay') {
-          if ((state.essayDrafts[q.id] || '').trim().length > 0) answered++;
-        } else {
-          const ans = state.answers[q.id];
-          if (ans !== undefined) {
-            answered++;
-            gradableAnswered++;
-            if (ans === q.correct) correct++;
-            else wrong++;
-          }
+      isShuffled = !isShuffled;
+      const btn = document.getElementById('shuffle-btn');
+      if (isShuffled) {
+        for (let i = questions.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [questions[i], questions[j]] = [questions[j], questions[i]];
         }
-      });
-
-      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
-      const acc = gradableAnswered > 0 ? Math.round((correct / gradableAnswered) * 100) : 0;
-
-      document.getElementById('stat-answered').textContent = `${answered}/${total}`;
-      document.getElementById('stat-correct').textContent = `${correct}`;
-      document.getElementById('stat-wrong').textContent = `${wrong}`;
-      document.getElementById('stat-accuracy').textContent = `${acc}%`;
-      document.getElementById('progress-label').textContent = `${pct}% Completed`;
-      document.getElementById('progress-bar').style.width = `${pct}%`;
+        btn.classList.add('bg-sky-500/20', 'border-sky-400/50');
+      } else {
+        questions = [...QUESTIONS_DATA];
+        btn.classList.remove('bg-sky-500/20', 'border-sky-400/50');
+      }
+      renderQuestions();
+      renderNavigator();
     }
 
-    function render() {
-      const subj = DATA[state.subject];
-      const currentTab = state.activeTab[state.subject] || subj.tabs[0].id;
-
-      // Subject Switcher Styling
-      const btnMgmt = document.getElementById('btn-subj-mgmt');
-      const btnSci = document.getElementById('btn-subj-scicomm');
-      if (state.subject === 'mgmt') {
-        btnMgmt.className = 'flex-1 md:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 arabic-hint bg-electric text-obsidian shadow-md shadow-electric/20';
-        btnSci.className = 'flex-1 md:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 arabic-hint text-slate-300 hover:text-white hover:bg-white/5';
-      } else {
-        btnSci.className = 'flex-1 md:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 arabic-hint bg-electric text-obsidian shadow-md shadow-electric/20';
-        btnMgmt.className = 'flex-1 md:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 arabic-hint text-slate-300 hover:text-white hover:bg-white/5';
-      }
-
-      // Banner
-      document.getElementById('banner-badge').textContent = subj.badge;
-      document.getElementById('banner-arabic-tag').textContent = subj.arabicTag;
-      document.getElementById('banner-title').textContent = subj.name;
-      document.getElementById('banner-subtitle').textContent = subj.subtitle;
-
-      updateStats();
-
-      // Sub-tabs
-      const subtabsBar = document.getElementById('subtabs-bar');
-      subtabsBar.innerHTML = subj.tabs.map(t => {
-        const active = t.id === currentTab;
+    function renderCategoryTabs() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = currentCategory === cat.id && !showWrongOnly;
+        const count = cat.id === 'all' ? questions.length : questions.filter(q => q.category === cat.id).length;
         return `
-          <button onclick="switchTab('${t.id}')"
-            class="px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all flex items-center gap-2 ${
+          <button onclick="selectCategory('${cat.id}')"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition flex items-center gap-2 cursor-pointer ${
               active
-                ? 'bg-electric/15 border-electric text-electric shadow-sm'
-                : 'bg-slatecard border-slateborder text-slate-400 hover:text-white hover:border-slate-600'
+                ? 'bg-amber-500/20 border-amber-400/60 text-amber-300'
+                : 'bg-slate-900/70 border-[#1e293b] text-slate-300 hover:border-sky-400/40 hover:text-white'
             }">
-            <span>${t.label}</span>
-            <span class="text-xs px-2 py-0.5 rounded-full ${active ? 'bg-electric/20 text-electric' : 'bg-obsidian text-slate-400'}">${t.count}</span>
+            <span>${cat.ar}</span>
+            <span class="px-1.5 py-0.5 rounded bg-white/10 text-[10px] font-en">${count}</span>
           </button>
         `;
       }).join('');
+    }
 
-      // Filter buttons styling
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        const f = btn.getAttribute('data-filter');
-        if (f === state.filter) {
-          btn.className = 'filter-btn arabic-hint px-3 py-1.5 rounded-lg text-xs font-semibold bg-electric text-obsidian transition-all';
-        } else {
-          btn.className = 'filter-btn arabic-hint px-3 py-1.5 rounded-lg text-xs font-semibold bg-obsidian border border-slateborder text-slate-400 hover:text-white transition-all';
-        }
+    function selectCategory(catId) {
+      currentCategory = catId;
+      showWrongOnly = false;
+      document.getElementById('filter-banner').classList.add('hidden');
+      renderCategoryTabs();
+      renderQuestions();
+    }
+
+    function toggleBookmarkFilter() {
+      showBookmarksOnly = !showBookmarksOnly;
+      const btn = document.getElementById('bookmark-filter-btn');
+      btn.classList.toggle('bg-amber-500/20', showBookmarksOnly);
+      btn.classList.toggle('border-amber-400/60', showBookmarksOnly);
+      btn.classList.toggle('text-amber-300', showBookmarksOnly);
+      renderQuestions();
+    }
+
+    function toggleBookmark(num) {
+      if (bookmarks.has(num)) bookmarks.delete(num);
+      else bookmarks.add(num);
+      document.getElementById('bookmark-count').textContent = bookmarks.size;
+      renderQuestions();
+      renderNavigator();
+    }
+
+    function resetFilters() {
+      currentCategory = 'all';
+      showBookmarksOnly = false;
+      showWrongOnly = false;
+      document.getElementById('filter-banner').classList.add('hidden');
+      const btn = document.getElementById('bookmark-filter-btn');
+      btn.classList.remove('bg-amber-500/20', 'border-amber-400/60', 'text-amber-300');
+      renderCategoryTabs();
+      renderQuestions();
+    }
+
+    function selectAnswer(num, idx) {
+      if (mode === 'exam' && examSubmitted) return;
+      activeQuestionNum = num;
+      userAnswers[num] = idx;
+      updateStats();
+      renderQuestions();
+      renderNavigator();
+    }
+
+    function toggleAccordion(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.toggle('open');
+        renderMath(el);
+      }
+    }
+
+    function scrollToQuestion(num) {
+      activeQuestionNum = num;
+      resetFilters();
+      setTimeout(() => {
+        const el = document.getElementById(`q-card-${num}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        renderNavigator();
+      }, 60);
+    }
+
+    function updateStats() {
+      const total = QUESTIONS_DATA.length;
+      const keys = Object.keys(userAnswers);
+      const answered = keys.length;
+      let correct = 0;
+
+      keys.forEach(num => {
+        const q = QUESTIONS_DATA.find(item => item.num === Number(num));
+        if (q && userAnswers[num] === q.correct) correct++;
       });
 
-      // Shuffle button styling
-      const btnShuffle = document.getElementById('btn-shuffle');
-      if (btnShuffle) {
-        btnShuffle.className = state.shuffle
-          ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-electric bg-electric/15 text-electric transition-all flex items-center gap-1.5'
-          : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slateborder bg-obsidian text-slate-300 hover:border-electric/50 hover:text-white transition-all flex items-center gap-1.5';
-      }
+      const acc = answered === 0 ? 0 : Math.round((correct / answered) * 100);
+      const prog = Math.round((answered / total) * 100);
 
-      // All hints button label
-      document.getElementById('label-all-hints').textContent = state.showAllHints ? 'إخفاء كل الهنتات' : 'إظهار كل الهنتات';
+      document.getElementById('stat-score').textContent = correct;
+      document.getElementById('stat-answered').textContent = `${answered}/${total}`;
+      document.getElementById('stat-accuracy').textContent = `${acc}%`;
+      document.getElementById('progress-bar').style.width = `${prog}%`;
+    }
 
-      // Filter Questions
-      let list = subj.questions.filter(q => q.tab === currentTab);
-      if (state.filter === 'answered') {
-        list = list.filter(q => q.type === 'essay' ? (state.essayDrafts[q.id] || '').trim().length > 0 : state.answers[q.id] !== undefined);
-      } else if (state.filter === 'unanswered') {
-        list = list.filter(q => q.type === 'essay' ? (state.essayDrafts[q.id] || '').trim().length === 0 : state.answers[q.id] === undefined);
-      } else if (state.filter === 'wrong') {
-        list = list.filter(q => q.type !== 'essay' && state.answers[q.id] !== undefined && state.answers[q.id] !== q.correct);
-      }
+    function renderNavigator() {
+      const grid = document.getElementById('navigator-grid');
+      grid.innerHTML = questions.map(q => {
+        const choice = userAnswers[q.num];
+        const hasChoice = choice !== undefined;
+        const flagged = bookmarks.has(q.num);
+        const reveal = (mode === 'practice' && hasChoice) || (mode === 'exam' && examSubmitted);
 
-      // Keyword Search Filter
-      if (state.search) {
-        list = list.filter(q => {
-          const inQ = (q.q || '').toLowerCase().includes(state.search);
-          const inHint = (q.hint || '').toLowerCase().includes(state.search);
-          const inModel = (q.model || '').toLowerCase().includes(state.search);
-          const inOpts = q.options ? Object.values(q.options).some(v => v.toLowerCase().includes(state.search)) : false;
-          return inQ || inHint || inModel || inOpts;
-        });
-      }
+        let cls = 'bg-slate-800/80 border-[#1e293b] text-slate-300 hover:border-sky-400';
+        if (reveal && hasChoice) {
+          if (choice === q.correct) cls = 'bg-emerald-500/30 border-emerald-400 text-emerald-200 font-bold';
+          else cls = 'bg-rose-500/30 border-rose-400 text-rose-200 font-bold';
+        } else if (hasChoice) {
+          cls = 'bg-sky-500/30 border-sky-400 text-sky-200 font-bold';
+        }
 
-      if (state.shuffle) list = shuffleArray(list);
+        const ring = flagged ? 'ring-2 ring-amber-400' : (activeQuestionNum === q.num ? 'ring-2 ring-sky-400/70' : '');
 
+        return `
+          <button onclick="scrollToQuestion(${q.num})"
+            class="h-8 rounded-lg border text-xs font-en transition cursor-pointer ${cls} ${ring}">
+            ${q.num}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderQuestions() {
       const container = document.getElementById('questions-container');
       const emptyState = document.getElementById('empty-state');
 
-      if (list.length === 0) {
+      const filtered = questions.filter(q => {
+        if (currentCategory !== 'all' && q.category !== currentCategory) return false;
+        if (showBookmarksOnly && !bookmarks.has(q.num)) return false;
+        if (showWrongOnly) {
+          return userAnswers[q.num] !== undefined && userAnswers[q.num] !== q.correct;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
         container.innerHTML = '';
         emptyState.classList.remove('hidden');
         return;
       }
+
       emptyState.classList.add('hidden');
+      const letters = ['a', 'b', 'c', 'd'];
 
-      container.innerHTML = list.map(q => renderQuestionCard(q)).join('');
-    }
+      container.innerHTML = filtered.map(q => {
+        const catObj = CATEGORIES.find(c => c.id === q.category);
+        const choice = userAnswers[q.num];
+        const hasChoice = choice !== undefined;
+        const reveal = (mode === 'practice' && hasChoice) || (mode === 'exam' && examSubmitted);
+        const flagged = bookmarks.has(q.num);
 
-    function renderQuestionCard(q) {
-      const hintVisible = state.showAllHints || !!state.revealedHints[q.id];
-      const userAns = state.answers[q.id];
-      const isAnswered = userAns !== undefined;
-      const isCorrect = isAnswered && userAns === q.correct;
+        const optionsHtml = q.options.map((optText, idx) => {
+          let cls = 'bg-slate-900/70 border-[#1e293b] text-slate-200 hover:border-sky-400/50 hover:bg-slate-800/80';
+          let badge = 'bg-white/10 text-slate-300';
 
-      let statusBadge = '';
-      if (q.type !== 'essay' && isAnswered) {
-        statusBadge = isCorrect
-          ? `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">✓ Correct</span>`
-          : `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30">✕ Incorrect (Key: ${q.correct === 'T' ? 'True' : q.correct === 'F' ? 'False' : q.correct})</span>`;
-      }
-
-      let bodyHtml = '';
-
-      if (q.type === 'mcq') {
-        bodyHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">`;
-        for (const [key, val] of Object.entries(q.options)) {
-          let cls = 'bg-obsidian border-slateborder text-slate-200 hover:border-electric/60 hover:bg-slate-800/60';
-          if (isAnswered) {
-            if (key === q.correct) {
-              cls = 'bg-emerald-500/15 border-emerald-500 text-emerald-300';
-            } else if (key === userAns && userAns !== q.correct) {
-              cls = 'bg-rose-500/15 border-rose-500 text-rose-300';
+          if (reveal) {
+            if (idx === q.correct) {
+              cls = 'bg-emerald-500/15 border-emerald-400/70 text-emerald-200';
+              badge = 'bg-emerald-500 text-slate-950 font-bold';
+            } else if (choice === idx && idx !== q.correct) {
+              cls = 'bg-rose-500/15 border-rose-400/70 text-rose-200';
+              badge = 'bg-rose-500 text-white font-bold';
             } else {
-              cls = 'bg-obsidian/60 border-slateborder/60 text-slate-500';
+              cls = 'bg-slate-900/40 border-[#1e293b]/60 text-slate-500 opacity-75';
             }
+          } else if (choice === idx) {
+            cls = 'bg-sky-500/20 border-sky-400 text-white';
+            badge = 'bg-sky-400 text-slate-950 font-bold';
           }
-          bodyHtml += `
-            <button onclick="selectAnswer('${q.id}', '${key}')"
-              class="text-left p-3.5 rounded-xl border transition-all duration-150 flex items-start gap-3 ${cls}">
-              <span class="flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold border ${
-                isAnswered && key === q.correct
-                  ? 'bg-emerald-500 text-obsidian border-emerald-400'
-                  : isAnswered && key === userAns && userAns !== q.correct
-                  ? 'bg-rose-500 text-white border-rose-400'
-                  : 'bg-slatecard border-slateborder text-electric'
-              }">${key}</span>
-              <span class="text-sm leading-snug pt-0.5">${val}</span>
+
+          return `
+            <button onclick="selectAnswer(${q.num}, ${idx})"
+              class="ltr-block w-full p-3.5 rounded-xl border transition flex items-center gap-3 cursor-pointer ${cls}">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs uppercase shrink-0 ${badge}">${letters[idx]}</span>
+              <span class="text-sm sm:text-[15px]">${optText}</span>
             </button>
           `;
-        }
-        bodyHtml += `</div>`;
-      } else if (q.type === 'tf') {
-        const tCls = isAnswered
-          ? (q.correct === 'T' ? 'bg-emerald-500/15 border-emerald-500 text-emerald-300' : userAns === 'T' ? 'bg-rose-500/15 border-rose-500 text-rose-300' : 'bg-obsidian/60 border-slateborder/60 text-slate-500')
-          : 'bg-obsidian border-slateborder text-slate-200 hover:border-electric/60';
-        const fCls = isAnswered
-          ? (q.correct === 'F' ? 'bg-emerald-500/15 border-emerald-500 text-emerald-300' : userAns === 'F' ? 'bg-rose-500/15 border-rose-500 text-rose-300' : 'bg-obsidian/60 border-slateborder/60 text-slate-500')
-          : 'bg-obsidian border-slateborder text-slate-200 hover:border-electric/60';
+        }).join('');
 
-        bodyHtml = `
-          <div class="grid grid-cols-2 gap-3 mt-4">
-            <button onclick="selectAnswer('${q.id}', 'T')" class="p-3.5 rounded-xl border font-semibold text-sm transition-all flex items-center justify-center gap-2 ${tCls}">
-              <span>✓</span> True
+        const noteHtml = q.note ? `
+          <div class="rounded-xl p-3 bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs leading-relaxed">
+            ⚠️ ${q.note}
+          </div>
+        ` : '';
+
+        const controlsHtml = (mode === 'practice' || examSubmitted) ? `
+          <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-[#1e293b]">
+            <button onclick="toggleAccordion('hint-${q.num}')"
+              class="px-3.5 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs sm:text-sm font-semibold transition cursor-pointer">
+              💡 عرض التلميح (Hint)
             </button>
-            <button onclick="selectAnswer('${q.id}', 'F')" class="p-3.5 rounded-xl border font-semibold text-sm transition-all flex items-center justify-center gap-2 ${fCls}">
-              <span>✕</span> False
+            <button onclick="toggleAccordion('sol-${q.num}')"
+              class="px-3.5 py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-semibold transition cursor-pointer">
+              📘 عرض الحل التفصيلي
             </button>
           </div>
-        `;
-      } else if (q.type === 'essay') {
-        const draft = (state.essayDrafts[q.id] || '').replace(/"/g, '&quot;');
-        const modelVisible = !!state.revealedModels[q.id];
-        bodyHtml = `
-          <div class="mt-4">
-            <textarea rows="3" placeholder="Type your draft answer here (auto-saved locally)..."
-              oninput="updateEssayDraft('${q.id}', this.value)"
-              class="w-full rounded-xl bg-obsidian border border-slateborder p-3.5 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-electric transition resize-y">${draft}</textarea>
-            <div class="mt-2.5 flex flex-wrap gap-2">
-              <button onclick="toggleModel('${q.id}')"
-                class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-electric/40 bg-electric/10 text-electric hover:bg-electric/20 transition flex items-center gap-1.5">
-                📖 <span>عرض الإجابة النموذجية / Key Points</span>
+
+          <div id="hint-${q.num}" class="accordion-content">
+            <div class="accordion-inner">
+              <div class="mt-2 p-4 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-100 text-sm leading-relaxed">
+                <strong class="text-amber-400">تلميح:</strong> ${q.hint}
+              </div>
+            </div>
+          </div>
+
+          <div id="sol-${q.num}" class="accordion-content ${mode === 'practice' && hasChoice ? 'open' : ''}">
+            <div class="accordion-inner">
+              <div class="mt-2 p-4 rounded-xl bg-slate-900/90 border border-sky-400/30 text-slate-200 text-sm leading-loose space-y-2">
+                <div class="flex items-center justify-between border-b border-[#1e293b] pb-2">
+                  <span class="font-bold text-sky-400">📘 خطوات الحل التفصيلية:</span>
+                  <span class="ltr-block text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">Correct: (${letters[q.correct].toUpperCase()})</span>
+                </div>
+                <div class="pt-1">${formatSolution(q.solution)}</div>
+              </div>
+            </div>
+          </div>
+        ` : '';
+
+        return `
+          <article id="q-card-${q.num}" class="glass-card rounded-2xl p-5 sm:p-6 transition hover:border-slate-700 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-extrabold font-en">Q${q.num}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-sky-500/10 border border-sky-400/20 text-sky-300 text-xs font-semibold">${catObj ? catObj.ar : ''}</span>
+              </div>
+              <button onclick="toggleBookmark(${q.num})"
+                class="px-2.5 py-1 rounded-lg text-xs border transition flex items-center gap-1 cursor-pointer ${
+                  flagged
+                    ? 'bg-amber-500/20 border-amber-400/50 text-amber-300'
+                    : 'bg-slate-800/60 border-[#1e293b] text-slate-400 hover:text-amber-300'
+                }">
+                <span>${flagged ? '★' : '☆'}</span> ${flagged ? 'محفوظ' : 'حفظ للمراجعة'}
               </button>
             </div>
-            <div id="model-${q.id}" class="${modelVisible ? '' : 'hidden'} mt-3 p-4 rounded-xl bg-electric/5 border border-electric/30 text-sm text-slate-200 leading-relaxed">
-              <div class="text-xs font-bold uppercase tracking-wider text-electric mb-1.5">Official Model Answer & Key Points</div>
-              ${q.model}
+
+            <div class="ltr-block text-base sm:text-lg font-medium text-white leading-relaxed">
+              ${q.question}
+            </div>
+
+            ${noteHtml}
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              ${optionsHtml}
+            </div>
+
+            ${controlsHtml}
+          </article>
+        `;
+      }).join('');
+
+      renderMath(container);
+    }
+
+    function finishExam() {
+      stopTimer();
+      examSubmitted = true;
+      renderQuestions();
+      renderNavigator();
+
+      const total = QUESTIONS_DATA.length;
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+
+      QUESTIONS_DATA.forEach(q => {
+        if (userAnswers[q.num] === undefined) skipped++;
+        else if (userAnswers[q.num] === q.correct) correct++;
+        else wrong++;
+      });
+
+      const acc = Math.round((correct / total) * 100);
+      document.getElementById('sum-acc').textContent = `${acc}%`;
+      document.getElementById('sum-correct').textContent = correct;
+      document.getElementById('sum-wrong').textContent = wrong;
+      document.getElementById('sum-skipped').textContent = skipped;
+      document.getElementById('sum-time').textContent = formatClock(elapsedSeconds);
+
+      const breakdownHtml = CATEGORIES.filter(c => c.id !== 'all').map(cat => {
+        const catQs = QUESTIONS_DATA.filter(q => q.category === cat.id);
+        const catCorrect = catQs.filter(q => userAnswers[q.num] === q.correct).length;
+        const pct = catQs.length ? Math.round((catCorrect / catQs.length) * 100) : 0;
+        return `
+          <div class="bg-slate-900/80 border border-[#1e293b] rounded-xl p-3 space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-200">${cat.ar}</span>
+              <span class="text-sky-400 font-bold font-en">${catCorrect} / ${catQs.length} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-l from-sky-400 to-emerald-400 transition-all duration-500" style="width:${pct}%"></div>
             </div>
           </div>
         `;
-      }
+      }).join('');
 
-      const noteHtml = q.note
-        ? `<div class="arabic-hint mt-3 p-3 rounded-xl bg-gold/10 border border-gold/30 text-gold text-xs sm:text-sm leading-relaxed">${q.note}</div>`
-        : '';
-
-      return `
-        <article class="bg-slatecard border border-slateborder rounded-2xl p-5 shadow-md hover:border-slate-700 transition-colors">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <span class="text-xs font-bold text-electric bg-electric/10 border border-electric/20 px-2.5 py-0.5 rounded-full">
-              Question ${q.num}
-            </span>
-            ${statusBadge}
-          </div>
-
-          <h3 class="text-base sm:text-[17px] font-medium text-white leading-relaxed" dir="ltr">
-            ${q.q}
-          </h3>
-
-          ${noteHtml}
-          ${bodyHtml}
-
-          <!-- Hint Toggle Button & Callout -->
-          <div class="mt-4 pt-3 border-t border-slateborder/70">
-            <button onclick="toggleHint('${q.id}')"
-              class="arabic-hint px-3 py-1.5 rounded-lg text-xs font-semibold bg-gold/10 border border-gold/30 text-gold hover:bg-gold/20 transition inline-flex items-center gap-1.5">
-              💡 هنت بالعربي
-            </button>
-            <div id="hint-${q.id}" class="${hintVisible ? '' : 'hidden'} arabic-hint mt-2.5 p-3.5 rounded-xl bg-obsidian border border-gold/25 text-slate-200 text-sm leading-relaxed">
-              ${q.hint}
-            </div>
-          </div>
-        </article>
-      `;
+      document.getElementById('summary-breakdown').innerHTML = breakdownHtml;
+      document.getElementById('summary-modal').classList.remove('hidden');
+      renderMath(document.getElementById('summary-modal'));
     }
 
-    // Boot
-    window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      render();
+    function closeSummaryModal() {
+      document.getElementById('summary-modal').classList.add('hidden');
+    }
+
+    function retryWrongQuestions() {
+      closeSummaryModal();
+      showWrongOnly = true;
+      currentCategory = 'all';
+      document.getElementById('filter-banner').classList.remove('hidden');
+      renderCategoryTabs();
+      renderQuestions();
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+    function confirmResetExam() {
+      stopTimer();
+      userAnswers = {};
+      examSubmitted = false;
+      showWrongOnly = false;
+      secondsRemaining = totalMinutes * 60;
+      elapsedSeconds = 0;
+      updateTimerDisplay();
+      document.getElementById('filter-banner').classList.add('hidden');
+      if (mode === 'exam') startTimer();
+      updateStats();
+      renderCategoryTabs();
+      renderQuestions();
+      renderNavigator();
+      closeResetModal();
+    }
+
+    window.addEventListener('load', () => {
+      updateTimerDisplay();
+      updateStats();
+      renderCategoryTabs();
+      renderQuestions();
+      renderNavigator();
     });
   </script>
 </body>
