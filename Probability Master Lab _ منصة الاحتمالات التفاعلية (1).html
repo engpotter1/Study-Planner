@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Probability Master Lab | منصة الاحتمالات التفاعلية</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter (English/Math) & Cairo (Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX CDN (defer for instant initial load) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="safeRenderAllVisible()"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0a0d14',
+            cardbg: '#111622',
+            borderdark: '#1e293b',
+            gold: '#eab308',
+            neonblue: '#38bdf8',
+          },
+          fontFamily: {
+            ar: ['Cairo', 'sans-serif'],
+            en: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      background-color: #0a0f1c;
+      color: #f1f5f9;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    header, main, article, .card-surface, #questions-container, #navigator-body {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow-wrap: anywhere;
+    }
+
+    .card-surface {
+      background-color: #111827;
+      border: 1px solid #1e293b;
+    }
+
+    /* Force-hide KaTeX MathML to prevent duplicate fractions/symbols & NO GLYPH */
+    .katex-mathml {
+      position: absolute !important;
+      clip: rect(1px, 1px, 1px, 1px) !important;
+      padding: 0 !important;
+      border: 0 !important;
+      height: 1px !important;
+      width: 1px !important;
+      overflow: hidden !important;
+      display: none !important;
+    }
+
+    /* Strict BiDi Isolation */
+    .en-stem {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      unicode-bidi: isolate;
+      overflow-wrap: anywhere;
+    }
+
+    .ar-text {
+      direction: rtl;
+      text-align: right;
+      font-family: 'Cairo', sans-serif;
+      line-height: 1.85;
+      overflow-wrap: anywhere;
+    }
+
+    .math-inline {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      padding: 0 2px;
+      max-width: 100%;
+      overflow-x: auto;
+      vertical-align: middle;
+    }
+
+    .katex {
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+      font-size: 1.03em;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .katex-display {
+      direction: ltr !important;
+      text-align: center !important;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.25rem;
+      margin: 0.25rem 0 !important;
+    }
+
+    .panel-hidden {
+      display: none !important;
+    }
+
+    /* Zero-lag instant UI */
+    button {
+      transition: none !important;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0f1c; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-20">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 card-surface border-b border-[#1e293b]">
+    <div class="max-w-7xl mx-auto px-4 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-[#eab308] flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold text-white flex flex-wrap items-center gap-2">
+              <span>منصة الاحتمالات التفاعلية</span>
+              <span class="text-slate-600 font-light">|</span>
+              <span class="font-en text-[#38bdf8] text-sm sm:text-base" dir="ltr">Probability Master Lab</span>
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-400">
+              جميع أسئلة <span class="font-en text-slate-300" dir="ltr">mcq on probability.pdf</span> — 90 سؤالاً بالحرف (1–32 و 43–100)
+            </p>
+          </div>
+        </div>
+
+        <!-- Stats & Actions -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="timer-wrap" class="hidden items-center gap-2 bg-[#eab308]/15 border border-[#eab308]/40 rounded-xl px-3 py-1.5 text-[#eab308] font-en text-sm font-bold" dir="ltr">
+            <span>⏱</span>
+            <span id="timer-display">90:00</span>
+            <select id="timer-select" onchange="changeTimerDuration(this.value)" class="bg-slate-950 text-xs text-amber-200 rounded-lg px-1.5 py-0.5 border border-[#eab308]/30 focus:outline-none cursor-pointer">
+              <option value="90" selected>90m</option>
+              <option value="60">60m</option>
+              <option value="45">45m</option>
+              <option value="30">30m</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-3 bg-slate-950 border border-[#1e293b] rounded-xl px-3 py-1.5 text-xs">
+            <div class="text-center">
+              <div class="text-slate-400 text-[10px]">الدرجة</div>
+              <div id="stat-score" class="text-[#10b981] font-bold font-en">0</div>
+            </div>
+            <div class="w-px h-6 bg-[#1e293b]"></div>
+            <div class="text-center">
+              <div class="text-slate-400 text-[10px]">المُجاب</div>
+              <div id="stat-answered" class="text-[#38bdf8] font-bold font-en">0/90</div>
+            </div>
+            <div class="w-px h-6 bg-[#1e293b]"></div>
+            <div class="text-center">
+              <div class="text-slate-400 text-[10px]">الدقة</div>
+              <div id="stat-accuracy" class="text-[#eab308] font-bold font-en">0%</div>
+            </div>
+          </div>
+
+          <button onclick="toggleShuffle()" id="shuffle-btn" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-[#1e293b] text-xs font-semibold text-[#38bdf8] cursor-pointer">
+            🔀 خلط
+          </button>
+          <button onclick="openResetModal()" class="px-3 py-2 rounded-xl bg-[#eab308]/15 hover:bg-[#eab308]/25 border border-[#eab308]/30 text-xs font-semibold text-[#eab308] cursor-pointer">
+            ↻ إعادة
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-2.5 w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-gradient-to-l from-[#38bdf8] via-[#eab308] to-[#10b981]" style="width: 0%;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 pt-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+    <!-- Questions Column -->
+    <div class="lg:col-span-9 space-y-4">
+
+      <!-- Mode Switcher & Quick Controls -->
+      <div class="card-surface rounded-2xl p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="mode-practice-btn" onclick="setMode('practice')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border cursor-pointer bg-[#38bdf8]/20 text-[#38bdf8] border-[#38bdf8]/50">
+            ⚡ وضع التدريب (Practice Mode)
+          </button>
+          <button id="mode-exam-btn" onclick="setMode('exam')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border cursor-pointer bg-slate-900 text-slate-400 border-[#1e293b] hover:text-white">
+            📝 وضع الامتحان (Exam Mode)
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="toggle-all-ar-btn" onclick="toggleAllTranslations()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[#38bdf8]/40 bg-[#38bdf8]/15 text-[#38bdf8] hover:bg-[#38bdf8]/25 cursor-pointer">
+            🌐 الترجمة: ظاهرة
+          </button>
+          <button id="bookmark-filter-btn" onclick="toggleBookmarkFilter()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[#1e293b] bg-slate-900 text-slate-300 hover:border-[#eab308]/50 cursor-pointer">
+            ⭐ المحفوظة (<span id="bookmark-count">0</span>)
+          </button>
+          <button id="submit-exam-btn" onclick="finishExam()" class="hidden px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#eab308] text-slate-950 hover:bg-amber-400 cursor-pointer">
+            ✅ إنهاء وتصحيح الامتحان
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="category-tabs" class="flex flex-wrap gap-2"></div>
+
+      <!-- Keyboard Shortcuts Bar -->
+      <div class="text-[11px] text-slate-400 flex flex-wrap items-center gap-x-4 gap-y-1 px-1">
+        <span>اختصارات الكيبورد:</span>
+        <span><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200 font-en">← / →</kbd> تنقّل بين الأسئلة</span>
+        <span><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200 font-en">1–4</kbd> اختيار الإجابة</span>
+        <span><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200 font-en">H</kbd> التلميح</span>
+        <span><kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200 font-en">S</kbd> الحل التفصيلي</span>
+      </div>
+
+      <!-- Wrong-Only Filter Banner -->
+      <div id="filter-banner" class="hidden card-surface rounded-xl px-4 py-2.5 border border-[#ef4444]/40 bg-[#ef4444]/10 flex items-center justify-between gap-2 text-xs sm:text-sm">
+        <span class="text-red-200 font-semibold">🔍 يتم الآن عرض الأسئلة الخطأ فقط للمراجعة.</span>
+        <button onclick="resetFilters()" class="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">عرض الكل</button>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="questions-container" class="space-y-4"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden card-surface rounded-2xl p-10 text-center space-y-3">
+        <div class="text-3xl">✨</div>
+        <h3 class="text-base font-bold text-white">لا توجد أسئلة مطابقة لهذا الفلتر</h3>
+        <button onclick="resetFilters()" class="px-5 py-2 rounded-xl bg-[#38bdf8]/20 text-[#38bdf8] border border-[#38bdf8]/40 text-sm font-semibold cursor-pointer">عرض جميع الأسئلة</button>
+      </div>
+    </div>
+
+    <!-- Sidebar: Question Navigator Grid -->
+    <aside class="lg:col-span-3">
+      <div class="card-surface rounded-2xl p-4 lg:sticky lg:top-24 space-y-3">
+        <div class="flex items-center justify-between border-b border-[#1e293b] pb-2">
+          <h2 class="text-sm font-bold text-white">🧭 خريطة الأسئلة (<span id="nav-count">90</span>)</h2>
+          <button onclick="toggleNavigatorPanel()" class="lg:hidden text-xs text-[#38bdf8] px-2 py-0.5 rounded bg-[#38bdf8]/10 border border-[#38bdf8]/30 cursor-pointer">إظهار / إخفاء</button>
+        </div>
+
+        <div id="navigator-body" class="space-y-3">
+          <div id="navigator-grid" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-[380px] lg:max-h-[480px] overflow-y-auto pl-0.5"></div>
+
+          <div class="grid grid-cols-2 gap-1.5 pt-2 border-t border-[#1e293b] text-[11px] text-slate-300">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-900 border border-slate-700 inline-block"></span> لم يُجب</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#38bdf8]/40 border border-[#38bdf8] inline-block"></span> مُجاب</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#10b981]/40 border border-[#10b981] inline-block"></span> صحيح</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#ef4444]/40 border border-[#ef4444] inline-block"></span> خطأ</div>
+            <div class="flex items-center gap-1.5 col-span-2"><span class="w-3 h-3 rounded ring-2 ring-[#eab308] bg-slate-900 inline-block"></span> محفوظ للمراجعة (Starred)</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="card-surface rounded-2xl max-w-md w-full p-6 border border-[#eab308]/40 space-y-4 text-center">
+      <div class="text-3xl text-[#eab308]">↻</div>
+      <h3 class="text-lg font-bold text-white">إعادة تعيين الامتحان</h3>
+      <p class="text-sm text-slate-300">هل أنت متأكد من مسح جميع إجاباتك الحالية والبدء من جديد؟</p>
+      <div class="flex items-center gap-3 pt-2">
+        <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold cursor-pointer">إلغاء</button>
+        <button onclick="confirmResetExam()" class="flex-1 py-2.5 rounded-xl bg-[#eab308] hover:bg-amber-400 text-slate-950 text-sm font-bold cursor-pointer">نعم، ابدأ من جديد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Summary Modal -->
+  <div id="summary-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="card-surface rounded-2xl max-w-2xl w-full p-6 border border-[#38bdf8]/40 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="text-center space-y-1">
+        <div class="text-4xl">🏆</div>
+        <h2 class="text-2xl font-extrabold text-white">ملخص نتيجة الامتحان</h2>
+        <p class="text-sm text-slate-400">تحليل أدائك في كل قسم والوقت المستغرق</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+        <div class="bg-slate-950 rounded-xl p-3 border border-[#1e293b]">
+          <div class="text-[11px] text-slate-400">النسبة المئوية</div>
+          <div id="sum-acc" class="text-2xl font-extrabold text-[#eab308] mt-1 font-en">0%</div>
+        </div>
+        <div class="bg-slate-950 rounded-xl p-3 border border-[#1e293b]">
+          <div class="text-[11px] text-slate-400">صحيح</div>
+          <div id="sum-correct" class="text-2xl font-extrabold text-[#10b981] mt-1 font-en">0</div>
+        </div>
+        <div class="bg-slate-950 rounded-xl p-3 border border-[#1e293b]">
+          <div class="text-[11px] text-slate-400">خطأ</div>
+          <div id="sum-wrong" class="text-2xl font-extrabold text-[#ef4444] mt-1 font-en">0</div>
+        </div>
+        <div class="bg-slate-950 rounded-xl p-3 border border-[#1e293b]">
+          <div class="text-[11px] text-slate-400">متروك</div>
+          <div id="sum-skipped" class="text-2xl font-extrabold text-slate-300 mt-1 font-en">0</div>
+        </div>
+      </div>
+
+      <div class="text-center text-xs text-[#38bdf8] bg-[#38bdf8]/10 border border-[#38bdf8]/20 rounded-xl py-2 px-3">
+        ⏱ الوقت المستغرق: <span id="sum-time" class="font-bold font-en">00:00</span>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="text-sm font-bold text-slate-200">📊 دقة الإجابات حسب القسم:</h4>
+        <div id="summary-breakdown" class="space-y-2"></div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 pt-2">
+        <button onclick="retryWrongQuestions()" class="flex-1 py-2.5 rounded-xl bg-[#ef4444]/20 hover:bg-[#ef4444]/30 border border-[#ef4444]/40 text-red-300 text-sm font-bold cursor-pointer">
+          🔄 إعادة الأسئلة الخطأ فقط
+        </button>
+        <button onclick="closeSummaryModal(); openResetModal();" class="flex-1 py-2.5 rounded-xl bg-[#eab308]/20 hover:bg-[#eab308]/30 border border-[#eab308]/40 text-[#eab308] text-sm font-bold cursor-pointer">
+          ↻ البدء من جديد
+        </button>
+        <button onclick="closeSummaryModal()" class="flex-1 py-2.5 rounded-xl bg-[#38bdf8] hover:bg-sky-400 text-slate-950 text-sm font-bold cursor-pointer">
+          مراجعة الأسئلة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      { id: 'all', ar: 'الكل' },
+      { id: 'basic', ar: 'الاحتمالات الأساسية والاستقلال' },
+      { id: 'conditional', ar: 'الاحتمال الشرطي وبيز' },
+      { id: 'rv', ar: 'المتغيرات العشوائية وPDF/CDF' },
+      { id: 'distributions', ar: 'التوزيعات الاحتمالية' },
+      { id: 'normal', ar: 'التوزيع الطبيعي والمعاينة' }
+    ];
+
+    // ALL 90 VERBATIM QUESTIONS HARDCODED
+    const QUESTIONS = [
+      {
+        id: 1, num: "1", cat: "conditional",
+        q: "Let A and B be two events in the same sample space S. If $P(A)=0.5$, $P(B)=0.6$, and $P(A|B)=0.2$. Then:",
+        ar: "ليكن $A$ و $B$ حدثين في نفس فضاء العينة $S$. إذا كان $P(A)=0.5$ و $P(B)=0.6$ و $P(A|B)=0.2$، فإن:",
+        opts: ["$P(A \\cap B^c) = 0.55$", "$P(A^c \\cap B) = 0.66$", "$P(A \\cap B^c) = 0.30$", "$P(A^c \\cap B) = 0.77$"],
+        ans: 2,
+        note: "ملاحظة: بناءً على الأرقام المطبوعة $P(A\\cap B)=0.12$ وبالتالي $P(A\\cap B^c)=0.38$، الاختيار (c) يفترض أن $P(A\\cap B)=0.2$.",
+        hint: "احسب التقاطع أولاً من قانون الاحتمال الشرطي ثم اطرحه من $P(A)$.",
+        formula: "P(A \\cap B^c) = P(A) - P(A \\cap B), \\quad P(A \\cap B) = P(A|B)\\cdot P(B)",
+        steps: [
+          "نحسب التقاطع الدقيق: <span dir=\"ltr\" class=\"math-inline\">$P(A \\cap B) = 0.2 \\times 0.6 = 0.12$</span>.",
+          "نحسب احتمال وقوع $A$ فقط: <span dir=\"ltr\" class=\"math-inline\">$P(A \\cap B^c) = 0.5 - 0.12 = 0.38$</span>.",
+          "الاختيار (c) <span dir=\"ltr\" class=\"math-inline\">$0.30$</span> مبني على افتراض أن <span dir=\"ltr\" class=\"math-inline\">$P(A \\cap B) = 0.2$</span> بدلاً من <span dir=\"ltr\" class=\"math-inline\">$P(A|B) = 0.2$</span>."
+        ],
+        finalAnswer: "(c) P(A ∩ Bᶜ) = 0.30 (مطبوعاً) | 0.38 (دقيقاً)"
+      },
+      {
+        id: 2, num: "2", cat: "basic",
+        q: "Assume that A and B are two independent events. Which of the following pairs of events are independent?",
+        ar: "بافتراض أن $A$ و $B$ حدثان مستقلان، أي من الأزواج التالية يُعد مستقلاً أيضاً؟",
+        opts: ["$A$ and $A \\cap B$", "$A$ and $A \\cup B$", "$A^c$ and $B$", "$A$ and $A \\cup B^c$"],
+        ans: 2,
+        hint: "إذا كان حدثان مستقلين، فإن مكمل أحدهما يظل مستقلاً عن الآخر.",
+        formula: "P(A^c \\cap B) = P(B) - P(A \\cap B) = P(B)(1 - P(A)) = P(A^c)P(B)",
+        steps: [
+          "بما أن $A$ و $B$ مستقلان فإن <span dir=\"ltr\" class=\"math-inline\">$P(A \\cap B) = P(A)P(B)$</span>.",
+          "نطبق قانون الفرق: <span dir=\"ltr\" class=\"math-inline\">$P(A^c \\cap B) = P(B) - P(A)P(B) = P(B)[1 - P(A)] = P(A^c)P(B)$</span>.",
+          "إذن الحدثان <span dir=\"ltr\" class=\"math-inline\">$A^c$</span> و <span dir=\"ltr\" class=\"math-inline\">$B$</span> مستقلان."
+        ],
+        finalAnswer: "(c) Aᶜ and B"
+      },
+      {
+        id: 3, num: "3", cat: "basic",
+        q: "If $P(A)=0.8$, $P(B)=0.5$, and $P(A|B)=0.9$. Then the events A and B are:",
+        ar: "إذا كان $P(A)=0.8$ و $P(B)=0.5$ و $P(A|B)=0.9$، فإن الحدثين $A$ و $B$ هما:",
+        opts: ["mutually exclusive", "dependent", "mutually independent", "exhaustive"],
+        ans: 1,
+        hint: "قارن بين $P(A|B)$ و $P(A)$ لتعرف هل هناك تأثير لوقوع $B$ على $A$.",
+        formula: "P(A|B) = P(A) \\iff \\text{Independent}",
+        steps: [
+          "معطى أن <span dir=\"ltr\" class=\"math-inline\">$P(A) = 0.8$</span> بينما <span dir=\"ltr\" class=\"math-inline\">$P(A|B) = 0.9$</span>.",
+          "بما أن <span dir=\"ltr\" class=\"math-inline\">$P(A|B) \\ne P(A)$</span> فإن وقوع $B$ يؤثر على احتمال $A$.",
+          "إذن الحدثان غير مستقلين (مرتبطان / dependent)."
+        ],
+        finalAnswer: "(b) dependent"
+      },
+      {
+        id: 4, num: "4", cat: "basic",
+        q: "Suppose that A, B and C are mutually independent events. $P(A)=0.4$, $P(B)=0.5$ and $P(C)=0.8$. Then the probability that all three events occur is:",
+        ar: "إذا كانت $A, B, C$ أحداثاً مستقلة تبادلياً بحيث $P(A)=0.4$ و $P(B)=0.5$ و $P(C)=0.8$، فما احتمال وقوع الأحداث الثلاثة معاً؟",
+        opts: ["0.16", "0.4", "0.8", "None"],
+        ans: 0,
+        hint: "للأحداث المستقلة، احتمال التقاطع يساوي حاصل ضرب احتمالاتها.",
+        formula: "P(A \\cap B \\cap C) = P(A) \\cdot P(B) \\cdot P(C)",
+        steps: [
+          "بما أن الأحداث الثلاثة مستقلة، نضرب احتمالاتها معاً مباشرة.",
+          "<span dir=\"ltr\" class=\"math-inline\">$0.4 \\times 0.5 \\times 0.8 = 0.2 \\times 0.8 = 0.16$</span>."
+        ],
+        finalAnswer: "(a) 0.16"
+      },
+      {
+        id: 5, num: "5", cat: "basic",
+        q: "A bag contains 5 red and 3 blue balls. If 3 balls are drawn at random without replacement, the probability of getting exactly one red ball is:",
+        ar: "حقيبة بها 5 كرات حمراء و3 زرقاء. إذا سُحبت 3 كرات عشوائياً بدون إرجاع، فما احتمال الحصول على كرة حمراء واحدة بالضبط؟",
+        opts: ["$\\frac{45}{196}$", "$\\frac{135}{392}$", "$\\frac{15}{56}$", "None of these"],
+        ans: 2,
+        hint: "استخدم التوافيق: اختر كرة واحدة من 5 حمراء وكرتين من 3 زرقاء.",
+        formula: "P = \\frac{\\binom{5}{1} \\cdot \\binom{3}{2}}{\\binom{8}{3}}",
+        steps: [
+          "عدد طرق السحب الكلي: <span dir=\"ltr\" class=\"math-inline\">$\\binom{8}{3} = 56$</span>.",
+          "عدد طرق سحب كرة حمراء واحدة وزرقاوين: <span dir=\"ltr\" class=\"math-inline\">$\\binom{5}{1} \\times \\binom{3}{2} = 5 \\times 3 = 15$</span>.",
+          "الاحتمال المطلوب: <span dir=\"ltr\" class=\"math-inline\">$\\frac{15}{56}$</span>."
+        ],
+        finalAnswer: "(c) 15/56"
+      },
+      {
+        id: 6, num: "6", cat: "distributions",
+        q: "The probability that a person isn't a swimmer is 0.3. The probability that out of 5 persons 4 are swimmers is:",
+        ar: "احتمال ألا يكون الشخص سبّاحاً هو $0.3$. ما احتمال أن يكون 4 من أصل 5 أشخاص سبّاحين؟",
+        opts: ["${}^{5}C_{4}(0.7)^{4}(0.3)$", "${}^{5}C_{1}(0.3)^{4}(0.7)$", "${}^{5}C_{4}(0.3)^{4}(0.7)$", "None of these"],
+        ans: 0,
+        hint: "احتمال أن يكون الشخص سبّاحاً هو المكمل $1 - 0.3 = 0.7$. طبّق قانون ذي الحدين.",
+        formula: "P(X=x) = {}^{n}C_{x} \\, p^{x} \\, q^{n-x}",
+        steps: [
+          "احتمال النجاح (سبّاح): <span dir=\"ltr\" class=\"math-inline\">$p = 1 - 0.3 = 0.7$</span> واحتمال الفشل: <span dir=\"ltr\" class=\"math-inline\">$q = 0.3$</span>.",
+          "لدينا <span dir=\"ltr\" class=\"math-inline\">$n = 5$</span> و <span dir=\"ltr\" class=\"math-inline\">$x = 4$</span>.",
+          "بالتعويض: <span dir=\"ltr\" class=\"math-inline\">${}^{5}C_{4}(0.7)^{4}(0.3)^{1}$</span>."
+        ],
+        finalAnswer: "(a) ⁵C₄(0.7)⁴(0.3)"
+      },
+      {
+        id: 7, num: "7", cat: "basic",
+        q: "If A and B are two independent events such that $P(A)=0.4$ and $P(A \\cup B)=0.6$. Then $P(B)=$",
+        ar: "إذا كان $A$ و $B$ حدثين مستقلين بحيث $P(A)=0.4$ و $P(A \\cup B)=0.6$، فإن $P(B)=$",
+        opts: ["$\\frac{1}{2}$", "$\\frac{1}{3}$", "$\\frac{2}{3}$", "$\\frac{2}{5}$"],
+        ans: 1,
+        hint: "استبدل $P(A \\cap B)$ بـ $P(A)P(B)$ داخل قانون الاتحاد.",
+        formula: "P(A \\cup B) = P(A) + P(B) - P(A)P(B)",
+        steps: [
+          "نعوّض بالمعطيات: <span dir=\"ltr\" class=\"math-inline\">$0.6 = 0.4 + P(B) - 0.4P(B)$</span>.",
+          "نبسّط المعادلة: <span dir=\"ltr\" class=\"math-inline\">$0.2 = 0.6 P(B)$</span>.",
+          "إذن <span dir=\"ltr\" class=\"math-inline\">$P(B) = \\frac{0.2}{0.6} = \\frac{1}{3}$</span>."
+        ],
+        finalAnswer: "(b) 1/3"
+      },
+      {
+        id: 8, num: "8", cat: "conditional",
+        q: "If A and B are two events such that $P(A) \\ne 0$ and $P(B|A)=1$. Then:",
+        ar: "إذا كان $A$ و $B$ حدثين بحيث $P(A) \\ne 0$ و $P(B|A)=1$، فإن:",
+        opts: ["$B \\subset A$", "$A \\subset B$", "$B = \\emptyset$", "None of these"],
+        ans: 1,
+        hint: "إذا كان $P(A \\cap B) = P(A)$ فهذا يعني أن كل عناصر $A$ تقع داخل $B$.",
+        formula: "P(B|A) = \\frac{P(A \\cap B)}{P(A)} = 1 \\implies P(A \\cap B) = P(A)",
+        steps: [
+          "بما أن الاحتمال الشرطي يساوي 1 فإن وقوع $A$ يحتم وقوع $B$.",
+          "هذا يتحقق عندما يكون $A$ مجموعة جزئية من $B$ أي <span dir=\"ltr\" class=\"math-inline\">$A \\subset B$</span>."
+        ],
+        finalAnswer: "(b) A ⊂ B"
+      },
+      {
+        id: 9, num: "9", cat: "basic",
+        q: "The total number of possible outcomes when a coin is tossed 6 times is:",
+        ar: "العدد الكلي للنواتج الممكنة عند إلقاء عملة معدنية 6 مرات هو:",
+        opts: ["36", "64", "12", "None of these"],
+        ans: 1,
+        hint: "العملة لها وجهان، وعند رميها $n$ مرة يكون العدد الكلي $2^n$.",
+        formula: "N = 2^n",
+        steps: [
+          "لكل رمية ناتجان محتملان (صورة أو كتابة).",
+          "لـ 6 رميات: <span dir=\"ltr\" class=\"math-inline\">$2^6 = 64$</span>."
+        ],
+        finalAnswer: "(b) 64"
+      },
+      {
+        id: 10, num: "10", cat: "basic",
+        q: "Assume that A and B are two independent events. Which of the following pairs of events are independent?",
+        ar: "بافتراض أن $A$ و $B$ حدثان مستقلان، أي من الأزواج التالية يُعد مستقلاً أيضاً؟",
+        opts: ["$A$ and $A \\cup B$", "$A$ and $A \\cap B$", "$A$ and $A \\cup B^c$", "$A$ and $B^c$"],
+        ans: 3,
+        hint: "استقلال $A$ و $B$ يؤدي تلقائياً إلى استقلال $A$ ومكمل $B$.",
+        formula: "P(A \\cap B^c) = P(A) - P(A)P(B) = P(A)P(B^c)",
+        steps: [
+          "بالتحقق من تعريف الاستقلال: <span dir=\"ltr\" class=\"math-inline\">$P(A \\cap B^c) = P(A)(1 - P(B)) = P(A)P(B^c)$</span>.",
+          "إذن الحدثان <span dir=\"ltr\" class=\"math-inline\">$A$</span> و <span dir=\"ltr\" class=\"math-inline\">$B^c$</span> مستقلان."
+        ],
+        finalAnswer: "(d) A and Bᶜ"
+      },
+      {
+        id: 11, num: "11", cat: "basic",
+        q: "If $P(A)=0.8$, $P(B)=0.5$, and $P(A \\cup B)=0.9$. Then the events A and B are:",
+        ar: "إذا كان $P(A)=0.8$ و $P(B)=0.5$ و $P(A \\cup B)=0.9$، فإن الحدثين $A$ و $B$ هما:",
+        opts: ["mutually exclusive", "dependent", "mutually independent", "exhaustive"],
+        ans: 2,
+        note: "بما أن $P(A\\cap B)=0.8+0.5-0.9=0.4$ و $P(A)P(B)=0.8\\times 0.5=0.4$ إذن الحدثان مستقلان.",
+        hint: "احسب $P(A \\cap B)$ من قانون الاتحاد ثم قارنه بـ $P(A) \\cdot P(B)$.",
+        formula: "P(A \\cap B) = P(A) + P(B) - P(A \\cup B)",
+        steps: [
+          "نحسب التقاطع: <span dir=\"ltr\" class=\"math-inline\">$P(A \\cap B) = 0.8 + 0.5 - 0.9 = 0.4$</span>.",
+          "نحسب حاصل الضرب: <span dir=\"ltr\" class=\"math-inline\">$P(A)P(B) = 0.8 \\times 0.5 = 0.4$</span>.",
+          "بما أنهما متساويان إذن الحدثان مستقلان (mutually independent)."
+        ],
+        finalAnswer: "(c) mutually independent"
+      },
+      {
+        id: 12, num: "12", cat: "conditional",
+        q: "Suppose we draw a card from a shuffled set of 52 playing cards. What is the probability of drawing a Queen, given that the card drawn is a Face card?",
+        ar: "إذا سُحبت ورقة من مجموعة أوراق لعب عددها 52، فما احتمال أن تكون «ملكة» (Queen) علماً بأنها «ورقة وجه» (Face card)؟",
+        opts: ["$1/2$", "$1/4$", "$1/3$", "None of these"],
+        ans: 2,
+        hint: "أوراق الوجه عددها 12 (4 ولد، 4 بنت/ملكة، 4 شايب/ملك).",
+        formula: "P(\\text{Queen} \\mid \\text{Face}) = \\frac{n(\\text{Queen})}{n(\\text{Face})}",
+        steps: [
+          "عدد أوراق الوجه الكلي = <span dir=\"ltr\" class=\"math-inline\">$12$</span>.",
+          "عدد الملكات (Queens) = <span dir=\"ltr\" class=\"math-inline\">$4$</span>.",
+          "الاحتمال الشرطي = <span dir=\"ltr\" class=\"math-inline\">$\\frac{4}{12} = \\frac{1}{3}$</span>."
+        ],
+        finalAnswer: "(c) 1/3"
+      },
+      {
+        id: 13, num: "13", cat: "rv",
+        q: "Let X be random variable with CDF $F(x)=P(X \\le x)=1-\\frac{1}{x^2}$. Then $f(x)=$",
+        ar: "ليكن $X$ متغيراً عشوائياً دالته التراكمية $F(x)=1-\\frac{1}{x^2}$. فإن دالة الكثافة $f(x)=$",
+        opts: ["$2/x$", "$2/x^2$", "$2/x^3$", "$1/x^2$"],
+        ans: 2,
+        hint: "دالة الكثافة $f(x)$ هي المشتقة الأولى للدالة التراكمية $F(x)$.",
+        formula: "f(x) = \\frac{d}{dx} F(x)",
+        steps: [
+          "نكتب الدالة على الصورة <span dir=\"ltr\" class=\"math-inline\">$F(x) = 1 - x^{-2}$</span>.",
+          "نشتق بالنسبة لـ $x$: <span dir=\"ltr\" class=\"math-inline\">$f(x) = 0 - (-2)x^{-3} = \\frac{2}{x^3}$</span>."
+        ],
+        finalAnswer: "(c) 2/x³"
+      },
+      {
+        id: 14, num: "14", cat: "rv",
+        q: "If $f(x)=\\frac{4-x}{c}$, $x=1,2,3$. Then the value of the constant $c=$",
+        ar: "إذا كانت $f(x)=\\frac{4-x}{c}$ للقيم $x=1,2,3$، فإن قيمة الثابت $c=$",
+        opts: ["1", "2", "3", "6"],
+        ans: 3,
+        hint: "مجموع جميع قيم دالة الكتلة الاحتمالية يجب أن يساوي 1.",
+        formula: "\\sum_{x=1}^{3} f(x) = 1",
+        steps: [
+          "نعوّض عن $x = 1, 2, 3$: <span dir=\"ltr\" class=\"math-inline\">$\\frac{3}{c} + \\frac{2}{c} + \\frac{1}{c} = 1$</span>.",
+          "نجمع البسوط: <span dir=\"ltr\" class=\"math-inline\">$\\frac{6}{c} = 1 \\implies c = 6$</span>."
+        ],
+        finalAnswer: "(d) 6"
+      },
+      {
+        id: 15, num: "15", cat: "distributions",
+        q: "If X follows binomial distribution with parameters 20 and 0.6. Then, the mean of X is approximately:",
+        ar: "إذا كان $X$ يتبع توزيع ذي الحدين بالمعاملين $n=20$ و $p=0.6$، فإن المتوسط يساوي:",
+        opts: ["20", "0.6", "0.4", "12"],
+        ans: 3,
+        hint: "المتوسط في توزيع ذي الحدين هو حاصل ضرب $n$ في $p$.",
+        formula: "\\mu = E(X) = n \\cdot p",
+        steps: [
+          "نعوّض <span dir=\"ltr\" class=\"math-inline\">$n = 20$</span> و <span dir=\"ltr\" class=\"math-inline\">$p = 0.6$</span>.",
+          "<span dir=\"ltr\" class=\"math-inline\">$\\mu = 20 \\times 0.6 = 12$</span>."
+        ],
+        finalAnswer: "(d) 12"
+      },
+      {
+        id: 16, num: "16", cat: "distributions",
+        q: "In Q 15, the standard deviation of X is:",
+        ar: "في السؤال 15، الانحراف المعياري للمتغير $X$ يساوي:",
+        opts: ["2.19", "3.6", "4.8", "None of these"],
+        ans: 0,
+        hint: "احسب التباين $npq$ أولاً ثم خذ الجذر التربيعي.",
+        formula: "\\sigma = \\sqrt{n \\cdot p \\cdot q}",
+        steps: [
+          "لدينا <span dir=\"ltr\" class=\"math-inline\">$q = 1 - 0.6 = 0.4$</span>.",
+          "التباين: <span dir=\"ltr\" class=\"math-inline\">$\\sigma^2 = 20 \\times 0.6 \\times 0.4 = 4.8$</span>.",
+          "الانحراف المعياري: <span dir=\"ltr\" class=\"math-inline\">$\\sigma = \\sqrt{4.8} \\approx 2.19$</span>."
+        ],
+        finalAnswer: "(a) 2.19"
+      },
+      {
+        id: 17, num: "17", cat: "distributions",
+        q: "A random variable X has a binomial distribution with mean 6 and variance 3.6. Then, $n=$",
+        ar: "متغير عشوائي $X$ يتبع توزيع ذي الحدين بمتوسط $6$ وتباين $3.6$. فإن قيمة $n=$",
+        opts: ["6", "15", "25", "None of these"],
+        ans: 1,
+        hint: "اقسم التباين على المتوسط لإيجاد $q$، ثم احسب $p$ و $n$.",
+        formula: "q = \\frac{npq}{np}, \\quad n = \\frac{np}{p}",
+        steps: [
+          "نحسب <span dir=\"ltr\" class=\"math-inline\">$q = \\frac{3.6}{6} = 0.6$</span>.",
+          "إذن <span dir=\"ltr\" class=\"math-inline\">$p = 1 - 0.6 = 0.4$</span>.",
+          "إذن <span dir=\"ltr\" class=\"math-inline\">$n = \\frac{6}{0.4} = 15$</span>."
+        ],
+        finalAnswer: "(b) 15"
+      },
+      {
+        id: 18, num: "18", cat: "distributions",
+        q: "From Q 17, $P(X=3)$ equals approximately:",
+        ar: "من السؤال 17، فإن $P(X=3)$ يساوي تقريباً:",
+        opts: ["0.06", "0.4", "0.36", "None of these"],
+        ans: 0,
+        hint: "استخدم قانون ذي الحدين بالقيم $n=15, p=0.4, q=0.6, x=3$.",
+        formula: "P(X=3) = \\binom{15}{3} (0.4)^3 (0.6)^{12}",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$\\binom{15}{3} = 455$</span>.",
+          "<span dir=\"ltr\" class=\"math-inline\">$(0.4)^3 = 0.064$</span> و <span dir=\"ltr\" class=\"math-inline\">$(0.6)^{12} \\approx 0.002177$</span>.",
+          "حاصل الضرب: <span dir=\"ltr\" class=\"math-inline\">$455 \\times 0.064 \\times 0.002177 \\approx 0.063 \\approx 0.06$</span>."
+        ],
+        finalAnswer: "(a) 0.06"
+      },
+      {
+        id: 19, num: "19", cat: "conditional",
+        q: "Three machines M1, M2, M3 produce respectively 35%, 25%, and 40% of the total number of items of a factory. The percentages of defective output of these machines are respectively 2%, 1%, and 3%. An item is selected at random and is found defective. The probability that this item was produced by M3 =",
+        ar: "تنتج ثلاث آلات M1 وM2 وM3 نسب 35% و25% و40% من الإنتاج، بنسب معيب 2% و1% و3% على الترتيب. إذا اختيرت وحدة فوجدت معيبة، فما احتمال أنها من M3؟",
+        opts: ["0.3", "0.558", "0.15", "None of these"],
+        ans: 1,
+        hint: "طبق نظرية بيز: اقسم مساهمة M3 في المعيب على إجمالي المعيب.",
+        formula: "P(M_3|D) = \\frac{P(M_3)P(D|M_3)}{\\sum_{i=1}^3 P(M_i)P(D|M_i)}",
+        steps: [
+          "البسط (معيب M3): <span dir=\"ltr\" class=\"math-inline\">$0.40 \\times 0.03 = 0.012$</span>.",
+          "المقام (المعيب الكلي): <span dir=\"ltr\" class=\"math-inline\">$(0.35)(0.02)+(0.25)(0.01)+(0.40)(0.03) = 0.007+0.0025+0.012 = 0.0215$</span>.",
+          "القسمة: <span dir=\"ltr\" class=\"math-inline\">$\\frac{0.012}{0.0215} \\approx 0.558$</span>."
+        ],
+        finalAnswer: "(b) 0.558"
+      },
+      {
+        id: 20, num: "20", cat: "distributions",
+        q: "Let X have an exponential distribution with pdf $f(x)=\\frac{1}{5}e^{-x/5}$, $x \\ge 0$. Find $E[X]=$",
+        ar: "ليكن $X$ متغيراً يتبع التوزيع الأسي بكثافة $f(x)=\\frac{1}{5}e^{-x/5}$ حيث $x \\ge 0$. أوجد $E[X]$:",
+        opts: ["1", "$1/5$", "5", "25"],
+        ans: 2,
+        hint: "بمقارنة الدالة مع الصيغة القياسية $\\frac{1}{\\beta}e^{-x/\\beta}$ نجد المتوسط $\\beta$.",
+        formula: "E[X] = \\beta = \\frac{1}{\\lambda}",
+        steps: [
+          "بالمقارنة مع <span dir=\"ltr\" class=\"math-inline\">$f(x) = \\frac{1}{\\beta}e^{-x/\\beta}$</span> نجد أن <span dir=\"ltr\" class=\"math-inline\">$\\beta = 5$</span>.",
+          "إذن التوقع الرياضي <span dir=\"ltr\" class=\"math-inline\">$E[X] = 5$</span>."
+        ],
+        finalAnswer: "(c) 5"
+      },
+      {
+        id: 21, num: "21", cat: "distributions",
+        q: "From Q 20 ($f(x)=\\frac{1}{5}e^{-x/5}, x \\ge 0$), $P(X > 5)=$",
+        ar: "من السؤال 20، أوجد $P(X > 5)$:",
+        opts: ["1", "0.367", "0.63", "None of these"],
+        ans: 1,
+        hint: "في التوزيع الأسي يكون $P(X > x) = e^{-x/\\beta}$.",
+        formula: "P(X > x) = e^{-x/\\beta}",
+        steps: [
+          "نعوّض <span dir=\"ltr\" class=\"math-inline\">$x = 5$</span> و <span dir=\"ltr\" class=\"math-inline\">$\\beta = 5$</span>.",
+          "<span dir=\"ltr\" class=\"math-inline\">$P(X > 5) = e^{-5/5} = e^{-1} \\approx 0.3678 \\approx 0.367$</span>."
+        ],
+        finalAnswer: "(b) 0.367"
+      },
+      {
+        id: 22, num: "22", cat: "distributions",
+        q: "From Q 20 ($f(x)=\\frac{1}{5}e^{-x/5}, x \\ge 0$), $\\sigma^2$ is:",
+        ar: "من السؤال 20، قيمة التباين $\\sigma^2$ هي:",
+        opts: ["25", "5", "$1/25$", "1"],
+        ans: 0,
+        hint: "التباين في التوزيع الأسي هو مربع المتوسط $\\beta^2$.",
+        formula: "\\sigma^2 = \\beta^2",
+        steps: [
+          "من السؤال السابق لدينا <span dir=\"ltr\" class=\"math-inline\">$\\beta = 5$</span>.",
+          "التباين <span dir=\"ltr\" class=\"math-inline\">$\\sigma^2 = 5^2 = 25$</span>."
+        ],
+        finalAnswer: "(a) 25"
+      },
+      {
+        id: 23, num: "23", cat: "distributions",
+        q: "From Q 20 ($f(x)=\\frac{1}{5}e^{-x/5}, x \\ge 0$), the CDF $P(X \\le x)$ is given by:",
+        ar: "من السؤال 20، الدالة التراكمية $P(X \\le x)$ هي:",
+        opts: ["$1-e^{-5x}$", "$1-e^{-x/5}$", "$1+e^{-x/5}$", "None of these"],
+        ans: 1,
+        hint: "الدالة التراكمية للتوزيع الأسي هي $1 - e^{-x/\\beta}$.",
+        formula: "F(x) = P(X \\le x) = 1 - e^{-x/\\beta}",
+        steps: [
+          "بما أن <span dir=\"ltr\" class=\"math-inline\">$\\beta = 5$</span>، نكامل الدالة من $0$ إلى $x$.",
+          "ينتج <span dir=\"ltr\" class=\"math-inline\">$F(x) = 1 - e^{-x/5}$</span>."
+        ],
+        finalAnswer: "(b) 1 - e⁻ˣ/⁵"
+      },
+      {
+        id: 24, num: "24", cat: "normal",
+        q: "The normal distribution $N(\\mu,\\sigma^2)$ is symmetric about:",
+        ar: "التوزيع الطبيعي $N(\\mu,\\sigma^2)$ متماثل حول:",
+        opts: ["0", "1", "$\\mu$", "$\\sigma^2$"],
+        ans: 2,
+        hint: "منحنى الجرس يكون متماثلاً حول المتوسط الحسابي.",
+        formula: "\\text{Center of symmetry} = \\mu",
+        steps: [
+          "في التوزيع الطبيعي يتساوى المتوسط والوسيط والمنوال.",
+          "لذلك يتماثل المنحنى حول القيمة <span dir=\"ltr\" class=\"math-inline\">$\\mu$</span>."
+        ],
+        finalAnswer: "(c) μ"
+      },
+      {
+        id: 25, num: "25", cat: "normal",
+        q: "Sample is regarded as a subset of:",
+        ar: "تُعتبر العينة (Sample) مجموعة جزئية من:",
+        opts: ["Data", "Set", "Distribution", "Population"],
+        ans: 3,
+        hint: "العينة تُسحب من المجتمع الإحصائي الكلي.",
+        formula: "\\text{Sample} \\subseteq \\text{Population}",
+        steps: [
+          "المجتمع (Population) يضم جميع المفردات محل الدراسة.",
+          "العينة (Sample) هي جزء مأخوذ منه لتمثيله."
+        ],
+        finalAnswer: "(d) Population"
+      },
+      {
+        id: 26, num: "26", cat: "normal",
+        q: "If $f(x)=\\frac{1}{\\sqrt{8\\pi}}e^{-\\frac{(x-1)^2}{8}}$, $-\\infty < x < \\infty$, then $\\mu=$",
+        ar: "إذا كانت دالة التوزيع الطبيعي $f(x)=\\frac{1}{\\sqrt{8\\pi}}e^{-\\frac{(x-1)^2}{8}}$، فإن المتوسط $\\mu=$",
+        opts: ["8", "-1", "1", "4"],
+        ans: 2,
+        hint: "قارن القوس $(x-1)^2$ بالصيغة القياسية $(x-\\mu)^2$.",
+        formula: "f(x) = \\frac{1}{\\sqrt{2\\pi\\sigma^2}} e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}",
+        steps: [
+          "بالمقارنة المباشرة في الأس نجد <span dir=\"ltr\" class=\"math-inline\">$(x - \\mu)^2 = (x - 1)^2$</span>.",
+          "إذن <span dir=\"ltr\" class=\"math-inline\">$\\mu = 1$</span>."
+        ],
+        finalAnswer: "(c) 1"
+      },
+      {
+        id: 27, num: "27", cat: "normal",
+        q: "From Q 26, $\\sigma^2=$",
+        ar: "من السؤال 26، قيمة التباين $\\sigma^2=$",
+        opts: ["8", "-1", "1", "4"],
+        ans: 3,
+        hint: "المقام في الأس هو $2\\sigma^2$ ويساوي $8$.",
+        formula: "2\\sigma^2 = 8",
+        steps: [
+          "من مقام الأس في الدالة: <span dir=\"ltr\" class=\"math-inline\">$2\\sigma^2 = 8$</span>.",
+          "بقسمة الطرفين على 2: <span dir=\"ltr\" class=\"math-inline\">$\\sigma^2 = 4$</span>."
+        ],
+        finalAnswer: "(d) 4"
+      },
+      {
+        id: 28, num: "28", cat: "normal",
+        q: "From Q 26, $P(X > 5)=$ (Note: $\\Phi(0)=0.5, \\Phi(1)=0.84234, \\Phi(2)=0.9772$)",
+        ar: "من السؤال 26، أوجد $P(X > 5)$ علماً أن $\\Phi(2)=0.9772$:",
+        opts: ["0.84234", "0.0228", "0.5", "None of these"],
+        ans: 1,
+        hint: "حوّل $X=5$ إلى قيمة معيارية $Z$ باستخدام $\\mu=1$ و $\\sigma=2$.",
+        formula: "Z = \\frac{X - \\mu}{\\sigma}, \\quad P(Z > z) = 1 - \\Phi(z)",
+        steps: [
+          "نحسب القيمة المعيارية: <span dir=\"ltr\" class=\"math-inline\">$Z = \\frac{5 - 1}{2} = 2$</span>.",
+          "<span dir=\"ltr\" class=\"math-inline\">$P(X > 5) = P(Z > 2) = 1 - \\Phi(2) = 1 - 0.9772 = 0.0228$</span>."
+        ],
+        finalAnswer: "(b) 0.0228"
+      },
+      {
+        id: 29, num: "29", cat: "normal",
+        q: "For the standard normal distribution, the value of the mean is:",
+        ar: "بالنسبة للتوزيع الطبيعي المعياري، فإن قيمة المتوسط هي:",
+        opts: ["0", "1", "-1", "$\\infty$"],
+        ans: 0,
+        hint: "التوزيع الطبيعي المعياري يُرمز له بـ $N(0, 1)$.",
+        formula: "Z \\sim N(0, 1)",
+        steps: [
+          "في التوزيع الطبيعي المعياري يكون المتوسط <span dir=\"ltr\" class=\"math-inline\">$\\mu = 0$</span> والانحراف <span dir=\"ltr\" class=\"math-inline\">$\\sigma = 1$</span>."
+        ],
+        finalAnswer: "(a) 0"
+      },
+      {
+        id: 30, num: "30", cat: "rv",
+        q: "Suppose the CDF is $F(x)=0$ for $x \\le 0$ and $1-e^{-x}$ for $x > 0$. Then $P(1 < X < 2)=$",
+        ar: "إذا كانت الدالة التراكمية $F(x)=1-e^{-x}$ لـ $x>0$، فأوجد $P(1 < X < 2)$:",
+        opts: ["0.497", "0.63", "0.23", "None of these"],
+        ans: 2,
+        hint: "احسب $F(2) - F(1)$.",
+        formula: "P(1 < X < 2) = F(2) - F(1)",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$F(2) - F(1) = (1 - e^{-2}) - (1 - e^{-1}) = e^{-1} - e^{-2}$</span>.",
+          "<span dir=\"ltr\" class=\"math-inline\">$0.3679 - 0.1353 = 0.2326 \\approx 0.23$</span>."
+        ],
+        finalAnswer: "(c) 0.23"
+      },
+      {
+        id: 31, num: "31", cat: "distributions",
+        q: "If X has a Poisson distribution with mean 9, then the standard deviation of X will be:",
+        ar: "إذا كان $X$ يتبع توزيع بواسون بمتوسط $9$، فإن الانحراف المعياري يساوي:",
+        opts: ["3", "9", "27", "None of these"],
+        ans: 0,
+        hint: "في توزيع بواسون المتوسط = التباين = $\\lambda$.",
+        formula: "\\sigma = \\sqrt{\\lambda}",
+        steps: [
+          "بما أن المتوسط <span dir=\"ltr\" class=\"math-inline\">$\\lambda = 9$</span> فإن التباين أيضاً <span dir=\"ltr\" class=\"math-inline\">$\\sigma^2 = 9$</span>.",
+          "الانحراف المعياري <span dir=\"ltr\" class=\"math-inline\">$\\sigma = \\sqrt{9} = 3$</span>."
+        ],
+        finalAnswer: "(a) 3"
+      },
+      {
+        id: 32, num: "32", cat: "rv",
+        q: "The value of $k$ for which $f(x)=k e^{-3x}$ for $x>0$ (0 elsewhere) is a pdf is:",
+        ar: "قيمة الثابت $k$ التي تجعل $f(x)=k e^{-3x}$ (لـ $x>0$) دالة كثافة احتمالية هي:",
+        opts: ["$\\frac{1}{3}$", "1", "3", "0"],
+        ans: 2,
+        hint: "يجب أن يساوي التكامل من $0$ إلى $\\infty$ واحداً.",
+        formula: "\\int_{0}^{\\infty} k e^{-3x} \\, dx = 1",
+        steps: [
+          "بقيمة التكامل نجد <span dir=\"ltr\" class=\"math-inline\">$\\frac{k}{3} = 1$</span>.",
+          "إذن <span dir=\"ltr\" class=\"math-inline\">$k = 3$</span>."
+        ],
+        finalAnswer: "(c) 3"
+      },
+      {
+        id: 33, num: "43", cat: "basic",
+        q: "Let A be an event in the sample space S. Which of the following statements is incorrect?",
+        ar: "ليكن $A$ حدثاً في فضاء العينة $S$. أي من العبارات التالية غير صحيحة؟",
+        opts: ["$P(A)=1.05$", "$P(A)=1$", "$P(A)=0.5$", "$P(A)=0$"],
+        ans: 0,
+        hint: "احتمال أي حدث لا يمكن أن يتجاوز $1$ أبداً.",
+        formula: "0 \\le P(A) \\le 1",
+        steps: [
+          "قيمة الاحتمال محصورة دائماً بين $0$ و $1$.",
+          "القيمة <span dir=\"ltr\" class=\"math-inline\">$1.05 > 1$</span> غير ممكنة إطلاقاً."
+        ],
+        finalAnswer: "(a) P(A) = 1.05"
+      },
+      {
+        id: 34, num: "45", cat: "rv",
+        q: "Let Z be the number of hours you study on a Monday with pmf $P(Z=z)=0.4$ if $z=0$, $kz$ if $z=1,2$, $0$ otherwise. The value of the constant $k=$",
+        ar: "ليكن $Z$ عدد ساعات المذاكرة بدالة احتمال $0.4$ عند $z=0$ و $kz$ عند $z=1,2$. ما قيمة $k$؟",
+        opts: ["0.1", "0.2", "0.4", "None of these"],
+        ans: 1,
+        hint: "اجمع الاحتمالات عند $z=0, 1, 2$ وساوها بـ $1$.",
+        formula: "P(0) + P(1) + P(2) = 1",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$0.4 + k(1) + k(2) = 1$</span>.",
+          "<span dir=\"ltr\" class=\"math-inline\">$3k = 0.6 \\implies k = 0.2$</span>."
+        ],
+        finalAnswer: "(b) 0.2"
+      },
+      {
+        id: 35, num: "46", cat: "rv",
+        q: "From Q 45, what is the probability that you study at least two hours?",
+        ar: "من السؤال 45، ما احتمال أن تذاكر ساعتين على الأقل؟",
+        opts: ["0.5", "0.1", "0.4", "None of these"],
+        ans: 2,
+        hint: "احسب $P(Z \\ge 2) = P(Z = 2)$ باستخدام $k = 0.2$.",
+        formula: "P(Z \\ge 2) = P(Z = 2) = 2k",
+        steps: [
+          "القيمة الوحيدة التي تحقق $Z \\ge 2$ هي $Z = 2$.",
+          "<span dir=\"ltr\" class=\"math-inline\">$P(Z = 2) = 2 \\times 0.2 = 0.4$</span>."
+        ],
+        finalAnswer: "(c) 0.4"
+      },
+      {
+        id: 36, num: "47", cat: "basic",
+        q: "If in an experiment A and B are two events, then the occurrence of event B or event A or occurrence of both is represented by:",
+        ar: "في أي تجربة، وقوع الحدث $B$ أو الحدث $A$ أو كليهما معاً يُعبّر عنه بـ:",
+        opts: ["$A-B$", "A union B", "A intersection B", "$A+B$"],
+        ans: 1,
+        hint: "كلمة «أو» (OR) في الاحتمالات تعني الاتحاد (Union).",
+        formula: "A \\text{ or } B = A \\cup B",
+        steps: [
+          "الاتحاد يعني وقوع $A$ أو $B$ أو كليهما معاً."
+        ],
+        finalAnswer: "(b) A union B"
+      },
+      {
+        id: 37, num: "48", cat: "basic",
+        q: "In probability theory, the events which can never occur together are classified as:",
+        ar: "في نظرية الاحتمالات، الأحداث التي لا يمكن أن تقع معاً أبداً تُصنف كـ:",
+        opts: ["mutually dependent events", "mutually independent events", "mutually exclusive events", "collectively exhaustive events"],
+        ans: 2,
+        hint: "الأحداث التي تقاطعها يساوي المجموعة الخالية تُسمى أحداثاً متنافية.",
+        formula: "A \\cap B = \\emptyset",
+        steps: [
+          "إذا استحال وقوع حدثين معاً فإنهما حدثان متنافيان (mutually exclusive)."
+        ],
+        finalAnswer: "(c) mutually exclusive events"
+      },
+      {
+        id: 38, num: "49", cat: "distributions",
+        q: "If X follows a Poisson distribution, then X is considered a continuous random variable.",
+        ar: "إذا كان $X$ يتبع توزيع بواسون، فإنه يُعتبر متغيراً عشوائياً متصلاً.",
+        opts: ["True", "False", "Cannot be determined", "None"],
+        ans: 1,
+        hint: "بواسون يعدّ أحداثاً ($0, 1, 2, \\dots$).",
+        formula: "X \\in \\{0, 1, 2, \\dots\\} \\implies \\text{Discrete}",
+        steps: [
+          "توزيع بواسون توزيع متقطع (Discrete) وليس متصلاً، إذن العبارة خاطئة (False)."
+        ],
+        finalAnswer: "(b) False"
+      },
+      {
+        id: 39, num: "50", cat: "rv",
+        q: "Let X have the pdf $f(x)=\\frac{x}{10}$ for $x=1,2,3,4$. Then $E[X(5-X)]=$",
+        ar: "إذا كانت $f(x)=\\frac{x}{10}$ للقيم $x=1,2,3,4$، فأوجد $E[X(5-X)]$:",
+        opts: ["3", "5", "10", "None of these"],
+        ans: 1,
+        hint: "فك القوس إلى $5E(X) - E(X^2)$.",
+        formula: "E[X(5-X)] = 5E(X) - E(X^2)",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$E(X) = \\frac{1^2+2^2+3^2+4^2}{10} = \\frac{30}{10} = 3$</span>.",
+          "<span dir=\"ltr\" class=\"math-inline\">$E(X^2) = \\frac{1^3+2^3+3^3+4^3}{10} = \\frac{100}{10} = 10$</span>.",
+          "بالتعويض: <span dir=\"ltr\" class=\"math-inline\">$5(3) - 10 = 5$</span>."
+        ],
+        finalAnswer: "(b) 5"
+      },
+      {
+        id: 40, num: "51", cat: "normal",
+        q: "Let $X \\sim N(5,16)$, then:",
+        ar: "إذا كان $X \\sim N(5,16)$، فإن:",
+        opts: ["$\\mu=5, \\sigma=16$", "$\\mu=16, \\sigma=5$", "$\\mu=5, \\sigma=4$", "$\\mu=4, \\sigma=5$"],
+        ans: 2,
+        hint: "الرقم الثاني في $N(\\mu, \\sigma^2)$ هو التباين وليس الانحراف المعياري.",
+        formula: "X \\sim N(\\mu, \\sigma^2)",
+        steps: [
+          "المتوسط <span dir=\"ltr\" class=\"math-inline\">$\\mu = 5$</span>.",
+          "التباين <span dir=\"ltr\" class=\"math-inline\">$\\sigma^2 = 16 \\implies \\sigma = \\sqrt{16} = 4$</span>."
+        ],
+        finalAnswer: "(c) μ = 5, σ = 4"
+      },
+      {
+        id: 41, num: "52", cat: "distributions",
+        q: "The mean of the exponential distribution with pdf $f(x)=\\frac{1}{\\beta}e^{-x/\\beta}$, $x>0, \\beta>0$ is:",
+        ar: "متوسط التوزيع الأسي الذي كثافته $f(x)=\\frac{1}{\\beta}e^{-x/\\beta}$ هو:",
+        opts: ["$2\\beta$", "$\\beta$", "$\\frac{1}{\\beta}$", "$\\beta^2$"],
+        ans: 1,
+        hint: "في هذه الصيغة القياسية يكون المعامل $\\beta$ هو المتوسط مباشرة.",
+        formula: "E[X] = \\beta",
+        steps: [
+          "المتوسط للتوزيع الأسي بهذه الصورة يساوي <span dir=\"ltr\" class=\"math-inline\">$\\beta$</span>، والتباين يساوي <span dir=\"ltr\" class=\"math-inline\">$\\beta^2$</span>."
+        ],
+        finalAnswer: "(b) β"
+      },
+      {
+        id: 42, num: "53", cat: "basic",
+        q: "If $S=\\{1,2,3,4\\}$, $A=\\{1,2,3,4\\}$, $B=\\{2,3\\}$, $C=\\{1,3\\}$, then the event A is called:",
+        ar: "إذا كان فضاء العينة $S=\\{1,2,3,4\\}$ والحدث $A=\\{1,2,3,4\\}$، فإن $A$ يُسمى:",
+        opts: ["Certain event", "Simple event", "Impossible event", "Compound event"],
+        ans: 0,
+        hint: "الحدث الذي يساوي فضاء العينة بالكامل هو حدث مؤكد.",
+        formula: "A = S \\implies P(A) = 1",
+        steps: [
+          "بما أن $A$ يضم جميع نواتج فضاء العينة $S$ فهو حدث مؤكد (Certain event)."
+        ],
+        finalAnswer: "(a) Certain event"
+      },
+      {
+        id: 43, num: "54", cat: "conditional",
+        q: "Let A and B be two events in the same sample space S. If $P(A)=0.5$, $P(B)=0.6$, and $P(A|B)=0.2$. Then:",
+        ar: "ليكن $A$ و $B$ حدثين في فضاء العينة $S$. إذا كان $P(A)=0.5$ و $P(B)=0.6$ و $P(A|B)=0.2$، فإن:",
+        opts: ["$P(A \\cap B^c)=0.55$", "$P(A^c \\cap B)=0.66$", "$P(A \\cap B^c)=0.30$", "$P(A^c \\cap B)=0.77$"],
+        ans: 2,
+        note: "مكرر من سؤال 1: الناتج الفعلي 0.38 والاختيار (c) يفترض $P(A\\cap B)=0.2$.",
+        hint: "نفس فكرة السؤال 1: اطرح التقاطع من $P(A)$.",
+        formula: "P(A \\cap B^c) = P(A) - P(A \\cap B)",
+        steps: [
+          "بالحساب الدقيق: <span dir=\"ltr\" class=\"math-inline\">$P(A\\cap B) = 0.2 \\times 0.6 = 0.12 \\implies P(A\\cap B^c) = 0.38$</span>.",
+          "الاختيار (c) <span dir=\"ltr\" class=\"math-inline\">$0.30$</span> مبني على افتراض <span dir=\"ltr\" class=\"math-inline\">$P(A\\cap B)=0.2$</span>."
+        ],
+        finalAnswer: "(c) P(A ∩ Bᶜ) = 0.30 (مطبوعاً) | 0.38 (دقيقاً)"
+      },
+      {
+        id: 44, num: "55", cat: "basic",
+        q: "Assume that A and B are two independent events. Which of the following pairs of events are independent?",
+        ar: "إذا كان $A$ و $B$ حدثين مستقلين، أي من الأزواج التالية مستقل؟",
+        opts: ["$A$ and $A \\cap B$", "$A$ and $A \\cup B$", "$A^c$ and $B$", "$A$ and $A \\cup B^c$"],
+        ans: 2,
+        hint: "مكرر من السؤال 2: استقلال حدثين يعني استقلال مكمل أحدهما مع الآخر.",
+        formula: "P(A^c \\cap B) = P(A^c)P(B)",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$P(A^c \\cap B) = P(B) - P(A)P(B) = P(B)(1 - P(A)) = P(A^c)P(B)$</span>."
+        ],
+        finalAnswer: "(c) Aᶜ and B"
+      },
+      {
+        id: 45, num: "56", cat: "basic",
+        q: "If $P(A)=0.8$, $P(B)=0.5$, and $P(A|B)=0.9$. Then the events A and B are:",
+        ar: "إذا كان $P(A)=0.8$ و $P(B)=0.5$ و $P(A|B)=0.9$، فإن الحدثين:",
+        opts: ["mutually exclusive", "dependent", "mutually independent", "exhaustive"],
+        ans: 1,
+        hint: "قارن $P(A|B)$ مع $P(A)$.",
+        formula: "P(A|B) \\ne P(A) \\implies \\text{Dependent}",
+        steps: [
+          "بما أن <span dir=\"ltr\" class=\"math-inline\">$0.9 \\ne 0.8$</span> فالحدثان غير مستقلين (dependent)."
+        ],
+        finalAnswer: "(b) dependent"
+      },
+      {
+        id: 46, num: "57", cat: "basic",
+        q: "Suppose that A, B and C are mutually independent events. $P(A)=0.4$, $P(B)=0.5$ and $P(C)=0.8$. Then the probability that all three events occur is:",
+        ar: "أحداث مستقلة $A, B, C$ احتمالاتها $0.4, 0.5, 0.8$. ما احتمال وقوعها جميعاً؟",
+        opts: ["0.16", "0.4", "0.8", "None"],
+        ans: 0,
+        hint: "اضرب الاحتمالات الثلاثة في بعضها.",
+        formula: "P(A \\cap B \\cap C) = P(A)P(B)P(C)",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$0.4 \\times 0.5 \\times 0.8 = 0.16$</span>."
+        ],
+        finalAnswer: "(a) 0.16"
+      },
+      {
+        id: 47, num: "58", cat: "basic",
+        q: "Suppose that A, B and C are mutually independent events. $P(A)=0.4$, $P(B)=0.5$ and $P(C)=0.8$. Then the probability that exactly one event occurs is:",
+        ar: "أحداث مستقلة $A, B, C$ احتمالاتها $0.4, 0.5, 0.8$. ما احتمال وقوع حدث واحد بالضبط؟",
+        opts: ["0.16", "0.34", "0.5", "None"],
+        ans: 1,
+        hint: "اجمع الحالات الثلاث: (A فقط) + (B فقط) + (C فقط).",
+        formula: "P(AB^cC^c) + P(A^cBC^c) + P(A^cB^cC)",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$(0.4)(0.5)(0.2) + (0.6)(0.5)(0.2) + (0.6)(0.5)(0.8)$</span>.",
+          "<span dir=\"ltr\" class=\"math-inline\">$0.04 + 0.06 + 0.24 = 0.34$</span>."
+        ],
+        finalAnswer: "(b) 0.34"
+      },
+      {
+        id: 48, num: "59", cat: "distributions",
+        q: "A random variable X has a binomial distribution with mean 6 and variance 3.6. Then, $p=$",
+        ar: "متغير يتبع ذي الحدين بمتوسط $6$ وتباين $3.6$. فإن قيمة $p=$",
+        opts: ["0.6", "0.4", "0.5", "None"],
+        ans: 1,
+        hint: "أوجد $q = \\sigma^2 / \\mu$ ثم احسب $p = 1 - q$.",
+        formula: "q = \\frac{\\sigma^2}{\\mu}, \\quad p = 1 - q",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$q = \\frac{3.6}{6} = 0.6$</span>.",
+          "<span dir=\"ltr\" class=\"math-inline\">$p = 1 - 0.6 = 0.4$</span>."
+        ],
+        finalAnswer: "(b) 0.4"
+      },
+      {
+        id: 49, num: "60", cat: "rv",
+        q: "The value of $k$ for which $f(x)=k e^{-3x}$ for $x>0$ (0 elsewhere) is a pdf is:",
+        ar: "قيمة $k$ التي تجعل $f(x)=k e^{-3x}$ (لـ $x>0$) دالة كثافة احتمالية هي:",
+        opts: ["$\\frac{1}{3}$", "1", "3", "0"],
+        ans: 2,
+        hint: "بالمقارنة مع التوزيع الأسي $\\lambda e^{-\\lambda x}$ نجد $k = \\lambda$.",
+        formula: "\\int_{0}^{\\infty} k e^{-3x} \\, dx = 1",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$\\frac{k}{3} = 1 \\implies k = 3$</span>."
+        ],
+        finalAnswer: "(c) 3"
+      },
+      {
+        id: 50, num: "61", cat: "rv",
+        q: "A random variable X is a function that associates each element in:",
+        ar: "المتغير العشوائي $X$ هو دالة تربط كل عنصر في:",
+        opts: ["Sample space to real number", "Sample space to complex number", "Real number to sample space", "All of the above"],
+        ans: 0,
+        hint: "الدالة تحول النواتج إلى أعداد حقيقية.",
+        formula: "X : S \\to \\mathbb{R}",
+        steps: [
+          "يربط المتغير العشوائي كل عنصر في فضاء العينة $S$ بعدد حقيقي في $\\mathbb{R}$."
+        ],
+        finalAnswer: "(a) Sample space to real number"
+      },
+      {
+        id: 51, num: "62", cat: "distributions",
+        q: "A random variable X has a binomial distribution with mean 6 and variance 3.6. Then, $n=$",
+        ar: "متغير يتبع ذي الحدين بمتوسط $6$ وتباين $3.6$. فإن قيمة $n=$",
+        opts: ["6", "3.6", "15", "25"],
+        ans: 2,
+        hint: "بما أن $p = 0.4$ و $np = 6$ اقسم لإيجاد $n$.",
+        formula: "n = \\frac{\\mu}{p}",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$n = \\frac{6}{0.4} = 15$</span>."
+        ],
+        finalAnswer: "(c) 15"
+      },
+      {
+        id: 52, num: "63", cat: "rv",
+        q: "Let $X=1,2,3,4$ with pdf $f(x)=\\frac{x}{10}$, then $E(X)=$",
+        ar: "ليكن $X=1,2,3,4$ بدالة احتمال $f(x)=\\frac{x}{10}$، فإن $E(X)=$",
+        opts: ["1", "5", "3", "None"],
+        ans: 2,
+        hint: "اضرب كل قيمة لـ $x$ في احتمالها واجمع.",
+        formula: "E(X) = \\sum x f(x)",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$E(X) = \\frac{1(1)+2(2)+3(3)+4(4)}{10} = \\frac{30}{10} = 3$</span>."
+        ],
+        finalAnswer: "(c) 3"
+      },
+      {
+        id: 53, num: "64", cat: "rv",
+        q: "Let $X=1,2,3,4$ with pdf $f(x)=\\frac{x}{10}$, then $E(X^2)=$",
+        ar: "ليكن $X=1,2,3,4$ بدالة احتمال $f(x)=\\frac{x}{10}$، فإن $E(X^2)=$",
+        opts: ["5", "10", "3", "None"],
+        ans: 1,
+        hint: "اجمع $x^2 \\cdot \\frac{x}{10} = \\frac{x^3}{10}$.",
+        formula: "E(X^2) = \\sum x^2 f(x)",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$E(X^2) = \\frac{1+8+27+64}{10} = \\frac{100}{10} = 10$</span>."
+        ],
+        finalAnswer: "(b) 10"
+      },
+      {
+        id: 54, num: "65", cat: "rv",
+        q: "Let $X=1,2,3,4$ with pdf $f(x)=\\frac{x}{10}$, then $E(2X-1)=$",
+        ar: "ليكن $X=1,2,3,4$ بدالة احتمال $f(x)=\\frac{x}{10}$، فإن $E(2X-1)=$",
+        opts: ["5", "10", "3", "None"],
+        ans: 0,
+        hint: "استخدم خطية التوقع: $E(2X-1) = 2E(X) - 1$.",
+        formula: "E(aX+b) = aE(X) + b",
+        steps: [
+          "من سؤال 63 لدينا <span dir=\"ltr\" class=\"math-inline\">$E(X) = 3$</span>.",
+          "<span dir=\"ltr\" class=\"math-inline\">$E(2X-1) = 2(3) - 1 = 5$</span>."
+        ],
+        finalAnswer: "(a) 5"
+      },
+      {
+        id: 55, num: "66", cat: "rv",
+        q: "If X is a continuous random variable with pdf $f(x)=2x$, $0<x<1$, then CDF function $F(x)$ is:",
+        ar: "إذا كانت دالة الكثافة $f(x)=2x$ على $(0,1)$، فإن الدالة التراكمية $F(x)$ هي:",
+        opts: ["$F(x)=x^2, 0<x<1$", "$F(x)=3x^2, 0<x<1$", "$F(x)=2x^2, 0<x<1$", "None"],
+        ans: 0,
+        hint: "كامل $2t$ من $0$ إلى $x$.",
+        formula: "F(x) = \\int_{0}^{x} 2t \\, dt",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$F(x) = [t^2]_{0}^{x} = x^2$</span> للفترة <span dir=\"ltr\" class=\"math-inline\">$0 < x < 1$</span>."
+        ],
+        finalAnswer: "(a) F(x) = x², 0 < x < 1"
+      },
+      {
+        id: 56, num: "67", cat: "rv",
+        q: "If X is a continuous random variable with pdf $f(x)=2x$, $0<x<1$, then $P(\\frac{1}{2} < X \\le \\frac{3}{4})=$",
+        ar: "إذا كانت $f(x)=2x$ على $(0,1)$، فأوجد $P(\\frac{1}{2} < X \\le \\frac{3}{4})$:",
+        opts: ["$2/16$", "$7/16$", "$5/16$", "None"],
+        ans: 2,
+        hint: "احسب $F(3/4) - F(1/2)$ حيث $F(x) = x^2$.",
+        formula: "P(a < X \\le b) = F(b) - F(a)",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$(\\frac{3}{4})^2 - (\\frac{1}{2})^2 = \\frac{9}{16} - \\frac{4}{16} = \\frac{5}{16}$</span>."
+        ],
+        finalAnswer: "(c) 5/16"
+      },
+      {
+        id: 57, num: "68", cat: "rv",
+        q: "If X is a continuous random variable with pdf $f(x)=2x$, $0<x<1$, then $P(\\frac{1}{4} < X \\le 2)=$",
+        ar: "إذا كانت $f(x)=2x$ على $(0,1)$، فأوجد $P(\\frac{1}{4} < X \\le 2)$:",
+        opts: ["$2/16$", "$15/16$", "$7/16$", "None"],
+        ans: 1,
+        hint: "انتبه! أعلى حد للدالة هو $1$ وليس $2$، إذن $F(2) = 1$.",
+        formula: "P(\\tfrac{1}{4} < X \\le 2) = F(1) - F(\\tfrac{1}{4})",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$1 - (\\frac{1}{4})^2 = 1 - \\frac{1}{16} = \\frac{15}{16}$</span>."
+        ],
+        finalAnswer: "(b) 15/16"
+      },
+      {
+        id: 58, num: "69", cat: "distributions",
+        q: "Let X be a Poisson random variable with parameter $\\lambda=9$. Then, the standard deviation of X is:",
+        ar: "متغير عشوائي يتبع بواسون بمعامل $\\lambda=9$. فإن الانحراف المعياري يساوي:",
+        opts: ["9", "3", "1", "0"],
+        ans: 1,
+        hint: "خذ الجذر التربيعي لـ $\\lambda$.",
+        formula: "\\sigma = \\sqrt{\\lambda}",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$\\sigma = \\sqrt{9} = 3$</span>."
+        ],
+        finalAnswer: "(b) 3"
+      },
+      {
+        id: 59, num: "70", cat: "distributions",
+        q: "Suppose that X has a Poisson distribution with $P(X=3)=P(X=4)$, then $\\lambda=$",
+        ar: "إذا كان $X$ يتبع توزيع بواسون وكان $P(X=3)=P(X=4)$، فإن $\\lambda=$",
+        opts: ["0", "3", "4", "None"],
+        ans: 2,
+        hint: "ساوِ الصيغتين واختصر $e^{-\\lambda}$.",
+        formula: "\\frac{e^{-\\lambda}\\lambda^3}{3!} = \\frac{e^{-\\lambda}\\lambda^4}{4!}",
+        steps: [
+          "بالاختصار نحصل على <span dir=\"ltr\" class=\"math-inline\">$1 = \\frac{\\lambda}{4}$</span>.",
+          "إذن <span dir=\"ltr\" class=\"math-inline\">$\\lambda = 4$</span>."
+        ],
+        finalAnswer: "(c) 4"
+      },
+      {
+        id: 60, num: "71", cat: "normal",
+        q: "Z distribution is given by:",
+        ar: "القيمة المعيارية $Z$ تُعطى بالعلاقة:",
+        opts: ["$\\frac{X-\\mu}{\\sigma}$", "$\\frac{\\mu-\\bar{X}}{\\sigma}$", "$\\frac{\\bar{X}-\\mu}{\\sigma}$", "None"],
+        ans: 0,
+        hint: "اطرح المتوسط من القيمة $X$ واقسم على الانحراف المعياري.",
+        formula: "Z = \\frac{X - \\mu}{\\sigma}",
+        steps: [
+          "الصيغة القياسية لتحويل المتغير الطبيعي $X$ إلى المعياري $Z$ هي <span dir=\"ltr\" class=\"math-inline\">$\\frac{X-\\mu}{\\sigma}$</span>."
+        ],
+        finalAnswer: "(a) (X - μ) / σ"
+      },
+      {
+        id: 61, num: "72", cat: "rv",
+        q: "A function that assigns a real number to each outcome in sample space of a random experiment is:",
+        ar: "دالة تسند عدداً حقيقياً لكل ناتج في فضاء العينة لتجربة عشوائية هي:",
+        opts: ["Variable", "Random variable", "Constant", "Sample"],
+        ans: 1,
+        hint: "هذا هو التعريف الأساسي للمتغير العشوائي.",
+        formula: "X: S \\to \\mathbb{R}",
+        steps: [
+          "يُعرف ذلك بالمتغير العشوائي (Random variable)."
+        ],
+        finalAnswer: "(b) Random variable"
+      },
+      {
+        id: 62, num: "73", cat: "normal",
+        q: "If $f(x)=\\frac{1}{\\sqrt{8\\pi}}\\exp\\left[-\\frac{(x-6)^2}{8}\\right]$, $-\\infty<x<\\infty$, then population mean $\\mu=$",
+        ar: "إذا كانت دالة الكثافة الطبيعية $f(x)=\\frac{1}{\\sqrt{8\\pi}}e^{-\\frac{(x-6)^2}{8}}$، فإن المتوسط $\\mu=$",
+        opts: ["5", "6", "-6", "None"],
+        ans: 1,
+        hint: "الرقم المطروح من $x$ داخل القوس التربيعي هو المتوسط.",
+        formula: "(x - \\mu)^2 = (x - 6)^2",
+        steps: [
+          "بالمقارنة المباشرة نجد <span dir=\"ltr\" class=\"math-inline\">$\\mu = 6$</span>."
+        ],
+        finalAnswer: "(b) 6"
+      },
+      {
+        id: 63, num: "74", cat: "normal",
+        q: "From Q 73, population standard deviation $\\sigma=$",
+        ar: "من السؤال 73، الانحراف المعياري للمجتمع $\\sigma=$",
+        opts: ["2", "4", "-8", "8"],
+        ans: 0,
+        hint: "أوجد $\\sigma^2$ من $2\\sigma^2 = 8$ ثم خذ الجذر.",
+        formula: "2\\sigma^2 = 8 \\implies \\sigma = \\sqrt{4}",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$2\\sigma^2 = 8 \\implies \\sigma^2 = 4 \\implies \\sigma = 2$</span>."
+        ],
+        finalAnswer: "(a) 2"
+      },
+      {
+        id: 64, num: "75", cat: "distributions",
+        q: "If the mean of binomial probability distribution is 25, then the mean of Poisson probability distribution (approximating it) is:",
+        ar: "إذا كان متوسط توزيع ذي الحدين هو $25$، فإن متوسط توزيع بواسون المقرّب له هو:",
+        opts: ["50", "25", "5", "None"],
+        ans: 1,
+        hint: "عند التقريب نضع $\\lambda = np$.",
+        formula: "\\lambda = n \\cdot p",
+        steps: [
+          "متوسط بواسون يساوي نفس متوسط ذي الحدين: <span dir=\"ltr\" class=\"math-inline\">$\\lambda = 25$</span>."
+        ],
+        finalAnswer: "(b) 25"
+      },
+      {
+        id: 65, num: "76", cat: "basic",
+        q: "The joint probability of the independent events J and K is equal to:",
+        ar: "الاحتمال المشترك للحدثين المستقلين $J$ و $K$ يساوي:",
+        opts: ["$P(J)\\cdot P(K)$", "$P(J)+P(K)$", "$P(J)\\cdot P(K)+P(J-K)$", "$P(J)\\cdot P(K)-P(J\\cdot K)$"],
+        ans: 0,
+        hint: "قاعدة الضرب للأحداث المستقلة.",
+        formula: "P(J \\cap K) = P(J) \\cdot P(K)",
+        steps: [
+          "لأن الحدثين مستقلان فإن احتمال وقوعهما معاً هو حاصل ضرب احتماليهما."
+        ],
+        finalAnswer: "(a) P(J) · P(K)"
+      },
+      {
+        id: 66, num: "77", cat: "basic",
+        q: "For two events, the probability of occurrence of both events at same time or occurrence in series is classified as:",
+        ar: "لحدثين، يُصنف احتمال وقوعهما معاً في نفس الوقت أو على التوالي كـ:",
+        opts: ["joint probability", "dependent probability", "series probability", "conditional probability"],
+        ans: 0,
+        hint: "وقوع حدثين معاً يُسمى احتمالاً مشتركاً.",
+        formula: "P(A \\cap B) = \\text{Joint Probability}",
+        steps: [
+          "التقاطع أو الوقوع المتزامن يُعرف بالاحتمال المشترك (joint probability)."
+        ],
+        finalAnswer: "(a) joint probability"
+      },
+      {
+        id: 67, num: "78", cat: "rv",
+        q: "The mean of the random variable X if its pdf is given by $f(x)=6x(1-x)$, $0 \\le x \\le 1$ is:",
+        ar: "متوسط المتغير العشوائي $X$ إذا كانت $f(x)=6x(1-x)$ على $[0,1]$ هو:",
+        opts: ["$2/3$", "$1/2$", "$1/4$", "$3/4$"],
+        ans: 1,
+        hint: "الدالة متماثلة تماماً حول منتصف الفترة $[0,1]$.",
+        formula: "E(X) = \\int_{0}^{1} 6x^2(1-x)\\,dx",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$E(X) = 6\\left[\\frac{x^3}{3} - \\frac{x^4}{4}\\right]_0^1 = 6\\left(\\frac{1}{3} - \\frac{1}{4}\\right) = 6\\left(\\frac{1}{12}\\right) = \\frac{1}{2}$</span>."
+        ],
+        finalAnswer: "(b) 1/2"
+      },
+      {
+        id: 68, num: "79", cat: "basic",
+        q: "If two events A and B are independent, then $P(A|B)$ is equal to:",
+        ar: "إذا كان الحدثان $A$ و $B$ مستقلين، فإن $P(A|B)$ يساوي:",
+        opts: ["$P(B)$", "$P(A)\\cdot P(B)$", "$P(A)$", "$P(A \\cap B)$"],
+        ans: 2,
+        hint: "وقوع $B$ لا يغير من احتمال $A$.",
+        formula: "P(A|B) = P(A)",
+        steps: [
+          "بسبب الاستقلال: <span dir=\"ltr\" class=\"math-inline\">$P(A|B) = \\frac{P(A)P(B)}{P(B)} = P(A)$</span>."
+        ],
+        finalAnswer: "(c) P(A)"
+      },
+      {
+        id: 69, num: "80", cat: "basic",
+        q: "Two or more events are independent if the occurrence of one _____ the occurrence of the other.",
+        ar: "يكون حدثان أو أكثر مستقلين إذا كان وقوع أحدهما _____ وقوع الآخر.",
+        opts: ["is the same as the", "depends on", "does not affect the", "differs from the"],
+        ans: 2,
+        hint: "معنى الاستقلال أن أحدهما لا يؤثر على الآخر.",
+        formula: "P(A|B) = P(A)",
+        steps: [
+          "لا يؤثر وقوع أحدهما على احتمال وقوع الآخر (does not affect the)."
+        ],
+        finalAnswer: "(c) does not affect the"
+      },
+      {
+        id: 70, num: "81", cat: "normal",
+        q: "If the standard deviation of the population is 35 and the sample size is 9, then the standard deviation of the sampling distribution is:",
+        ar: "إذا كان الانحراف المعياري للمجتمع $35$ وحجم العينة $9$، فإن الانحراف المعياري لتوزيع المعاينة هو:",
+        opts: ["3.389", "11.67", "1.52", "35"],
+        ans: 1,
+        hint: "اقسم $\\sigma$ على الجذر التربيعي لحجم العينة $n$.",
+        formula: "\\sigma_{\\bar{X}} = \\frac{\\sigma}{\\sqrt{n}}",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$\\sigma_{\\bar{X}} = \\frac{35}{\\sqrt{9}} = \\frac{35}{3} \\approx 11.67$</span>."
+        ],
+        finalAnswer: "(b) 11.67"
+      },
+      {
+        id: 71, num: "82", cat: "rv",
+        q: "If $f$ is a function (mapping) from S into the set R of all real numbers and $X=f(s), s\\in S$, then which among the following holds?",
+        ar: "إذا كانت $f$ دالة من $S$ إلى $\\mathbb{R}$ وكان $X=f(s)$، فأي مما يلي صحيح؟",
+        opts: ["X is an independent variable", "X is called a random variable on S", "S is called a random variable on S", "S is an independent variable"],
+        ans: 1,
+        hint: "هذا هو التعريف الرياضي للمتغير العشوائي.",
+        formula: "X = f(s), \\; s \\in S",
+        steps: [
+          "الدالة $X$ نفسها تُسمى متغيراً عشوائياً على فضاء العينة $S$."
+        ],
+        finalAnswer: "(b) X is called a random variable on S"
+      },
+      {
+        id: 72, num: "83", cat: "rv",
+        q: "If X and Y are independent random variables, then $V(X+Y)=$",
+        ar: "إذا كان $X$ و $Y$ متغيرين عشوائيين مستقلين، فإن $V(X+Y)=$",
+        opts: ["$V(X)+V(Y)$", "$V(X)-V(Y)$", "$V(X)\\cdot V(Y)$", "$\\frac{V(X)+V(Y)}{\\sqrt{V(X)V(Y)}}$"],
+        ans: 0,
+        hint: "التغاير (Covariance) بين المتغيرين المستقلين يساوي صفراً.",
+        formula: "V(X+Y) = V(X) + V(Y) + 2\\text{Cov}(X,Y)",
+        steps: [
+          "بسبب الاستقلال <span dir=\"ltr\" class=\"math-inline\">$\\text{Cov}(X,Y) = 0$</span>.",
+          "إذن <span dir=\"ltr\" class=\"math-inline\">$V(X+Y) = V(X) + V(Y)$</span>."
+        ],
+        finalAnswer: "(a) V(X) + V(Y)"
+      },
+      {
+        id: 73, num: "84", cat: "rv",
+        q: "If X and Y are independent random variables, then $E(XY)$ is equal to:",
+        ar: "إذا كان $X$ و $Y$ متغيرين عشوائيين مستقلين، فإن $E(XY)$ يساوي:",
+        opts: ["$E(X)+E(Y)$", "$E(X)\\cdot E(Y)$", "$\\frac{E(X)+E(Y)}{\\sqrt{E(X)E(Y)}}$", "$\\frac{E(X)-E(Y)}{\\sqrt{E(X)E(Y)}}$"],
+        ans: 1,
+        hint: "توقع حاصل ضرب متغيرين مستقلين يساوي حاصل ضرب توقعيهما.",
+        formula: "E(XY) = E(X) \\cdot E(Y)",
+        steps: [
+          "من خصائص الاستقلال يتوزع التوقع على الضرب: <span dir=\"ltr\" class=\"math-inline\">$E(XY) = E(X)E(Y)$</span>."
+        ],
+        finalAnswer: "(b) E(X) · E(Y)"
+      },
+      {
+        id: 74, num: "85", cat: "conditional",
+        q: "Urn A1 contains 3 red and 5 white balls. Urn A2 contains 2 red and 1 white balls. Urn A3 contains 2 red and 3 white balls. An urn is selected at random and a ball is drawn. If the ball is red, the probability that it came from urn A2 is:",
+        ar: "ثلاث جرار: A1 (3 حمراء و5 بيضاء)، A2 (2 حمراء و1 بيضاء)، A3 (2 حمراء و3 بيضاء). سُحبت كرة فكانت حمراء، ما احتمال أنها من A2؟",
+        opts: ["$80/173$", "$50/173$", "$30/173$", "$10/173$"],
+        ans: 0,
+        hint: "استخدم نظرية بيز مع احتمالات متساوية لاختيار كل جرة ($1/3$).",
+        formula: "P(A_2|R) = \\frac{P(R|A_2)}{P(R|A_1)+P(R|A_2)+P(R|A_3)}",
+        steps: [
+          "احتمالات الحمراء: <span dir=\"ltr\" class=\"math-inline\">$\\frac{3}{8}, \\frac{2}{3}, \\frac{2}{5}$</span>.",
+          "المجموع بمقام مشترك 120: <span dir=\"ltr\" class=\"math-inline\">$\\frac{45+80+48}{120} = \\frac{173}{120}$</span>.",
+          "الاحتمال المطلوب: <span dir=\"ltr\" class=\"math-inline\">$\\frac{80}{173}$</span>."
+        ],
+        finalAnswer: "(a) 80/173"
+      },
+      {
+        id: 75, num: "86", cat: "normal",
+        q: "How many different samples of size $n$ can be drawn from a finite population of size $N$ if $N=10$ and $n=2$?",
+        ar: "كم عينة مختلفة بحجم $n=2$ يمكن سحبها من مجتمع محدود حجمه $N=10$؟",
+        opts: ["60", "45", "100", "120"],
+        ans: 1,
+        hint: "احسب التوافيق $\\binom{N}{n}$.",
+        formula: "\\binom{N}{n} = \\frac{N!}{n!(N-n)!}",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$\\binom{10}{2} = \\frac{10 \\times 9}{2} = 45$</span>."
+        ],
+        finalAnswer: "(b) 45"
+      },
+      {
+        id: 76, num: "87", cat: "normal",
+        q: "The value of the finite population correction factor for $n=100$ and $N=10000$ is:",
+        ar: "قيمة معامل تصحيح المجتمع المحدود (FPC) عندما $n=100$ و $N=10000$ هي:",
+        opts: ["0.50", "0.70", "0.99", "0.80"],
+        ans: 2,
+        hint: "استخدم قانون الجذر التربيعي لـ $(N-n)/(N-1)$.",
+        formula: "\\text{FPC} = \\sqrt{\\frac{N - n}{N - 1}}",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$\\sqrt{\\frac{10000 - 100}{10000 - 1}} = \\sqrt{\\frac{9900}{9999}} \\approx 0.995 \\approx 0.99$</span>."
+        ],
+        finalAnswer: "(c) 0.99"
+      },
+      {
+        id: 77, num: "88", cat: "normal",
+        q: "If $n=2$, $N=5$ and $\\sigma=2.82$, the standard deviation of the sample mean equals:",
+        ar: "إذا كان $n=2$ و $N=5$ و $\\sigma=2.82$، فإن الانحراف المعياري لمتوسط العينة يساوي:",
+        opts: ["2.35", "1.73", "3.5", "4.6"],
+        ans: 1,
+        hint: "اضرب $\\sigma/\\sqrt{n}$ في معامل تصحيح المجتمع المحدود.",
+        formula: "\\sigma_{\\bar{X}} = \\frac{\\sigma}{\\sqrt{n}} \\sqrt{\\frac{N-n}{N-1}}",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$\\frac{2.82}{\\sqrt{2}} \\times \\sqrt{\\frac{3}{4}} \\approx 1.994 \\times 0.866 \\approx 1.73$</span>."
+        ],
+        finalAnswer: "(b) 1.73"
+      },
+      {
+        id: 78, num: "89", cat: "normal",
+        q: "Consider the population with the three values 20, 30, and 40. Then the variance of the population =",
+        ar: "لمجتمع مكون من القيم الثلاث $20, 30, 40$، فإن تباين المجتمع يساوي:",
+        opts: ["66.6", "80.5", "40.7", "20.4"],
+        ans: 0,
+        hint: "المتوسط هو $30$، احسب متوسط مربعات الفروق عن $30$.",
+        formula: "\\sigma^2 = \\frac{\\sum (x_i - \\mu)^2}{N}",
+        steps: [
+          "المتوسط <span dir=\"ltr\" class=\"math-inline\">$\\mu = 30$</span>.",
+          "<span dir=\"ltr\" class=\"math-inline\">$\\sigma^2 = \\frac{(20-30)^2 + (30-30)^2 + (40-30)^2}{3} = \\frac{200}{3} \\approx 66.67$</span>."
+        ],
+        finalAnswer: "(a) 66.6"
+      },
+      {
+        id: 79, num: "90", cat: "basic",
+        q: "Three light bulbs are chosen at random from 15 bulbs of which 5 are defective. Then the probability that at least one is defective equals:",
+        ar: "اختيرت 3 مصابيح عشوائياً من 15 مصباحاً منها 5 معيبة. ما احتمال أن يكون واحد على الأقل معيباً؟",
+        opts: ["$30/91$", "$45/91$", "$50/91$", "$67/91$"],
+        ans: 3,
+        hint: "استخدم المكمل: $1 - P(\\text{none defective})$.",
+        formula: "P(\\ge 1 \\text{ defective}) = 1 - \\frac{\\binom{10}{3}}{\\binom{15}{3}}",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$1 - \\frac{120}{455} = 1 - \\frac{24}{91} = \\frac{67}{91}$</span>."
+        ],
+        finalAnswer: "(d) 67/91"
+      },
+      {
+        id: 80, num: "90b", cat: "conditional",
+        q: "Let A and B be events with $P(A)=1/2$, $P(B)=1/3$, and $P(A \\cap B)=1/4$. Then $P(A^c|B^c)=$",
+        ar: "ليكن $P(A)=1/2$ و $P(B)=1/3$ و $P(A \\cap B)=1/4$. فإن $P(A^c|B^c)=$",
+        opts: ["$1/8$", "$3/8$", "$5/8$", "$7/8$"],
+        ans: 2,
+        hint: "استخدم قانون دي مورغان: $P(A^c \\cap B^c) = 1 - P(A \\cup B)$.",
+        formula: "P(A^c|B^c) = \\frac{1 - P(A \\cup B)}{1 - P(B)}",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$P(A \\cup B) = \\frac{1}{2} + \\frac{1}{3} - \\frac{1}{4} = \\frac{7}{12}$</span>.",
+          "<span dir=\"ltr\" class=\"math-inline\">$P(A^c|B^c) = \\frac{1 - 7/12}{1 - 1/3} = \\frac{5/12}{2/3} = \\frac{5}{8}$</span>."
+        ],
+        finalAnswer: "(c) 5/8"
+      },
+      {
+        id: 81, num: "91", cat: "basic",
+        q: "(See Q90b above — included to match PDF numbering gap)",
+        ar: "(راجع السؤال 90b أعلاه — أُدرج لمطابقة ترقيم ملف الـ PDF)",
+        opts: ["$1/8$", "$3/8$", "$5/8$", "$7/8$"],
+        ans: 2,
+        hint: "نفس معطيات وحل السؤال 90b أعلاه.",
+        formula: "P(A^c|B^c) = \\frac{1 - P(A \\cup B)}{1 - P(B)}",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$P(A^c|B^c) = \\frac{5/12}{8/12} = \\frac{5}{8}$</span>."
+        ],
+        finalAnswer: "(c) 5/8"
+      },
+      {
+        id: 82, num: "92", cat: "basic",
+        q: "An urn contains 7 red and 3 white marbles. Three marbles are drawn one after the other (without replacement). The probability that the first two are red and the third is white is:",
+        ar: "جرة بها 7 كرات حمراء و3 بيضاء. سُحبت 3 كرات على التوالي بدون إرجاع. ما احتمال أن تكون الأوليان حمراوين والثالثة بيضاء؟",
+        opts: ["$7/40$", "$12/40$", "$15/40$", "$1/40$"],
+        ans: 0,
+        hint: "اضرب احتمالات السحب المتتالي مع إنقاص العدد الكلي في كل سحبة.",
+        formula: "P(R_1 R_2 W_3) = \\frac{7}{10} \\cdot \\frac{6}{9} \\cdot \\frac{3}{8}",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$\\frac{7 \\times 6 \\times 3}{10 \\times 9 \\times 8} = \\frac{126}{720} = \\frac{7}{40}$</span>."
+        ],
+        finalAnswer: "(a) 7/40"
+      },
+      {
+        id: 83, num: "93", cat: "rv",
+        q: "Let X be a random variable with $V(X)=2/3$, then $V(5X+2)=$",
+        ar: "ليكن $X$ متغيراً عشوائياً تباينه $V(X)=2/3$، فإن $V(5X+2)=$",
+        opts: ["$10/3$", "$25/3$", "$12/3$", "$50/3$"],
+        ans: 3,
+        hint: "الثابت المضاف ($+2$) لا يؤثر على التباين، والمعامل $5$ يُربّع.",
+        formula: "V(aX + b) = a^2 V(X)",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$V(5X+2) = 5^2 \\times \\frac{2}{3} = 25 \\times \\frac{2}{3} = \\frac{50}{3}$</span>."
+        ],
+        finalAnswer: "(d) 50/3"
+      },
+      {
+        id: 84, num: "94", cat: "rv",
+        q: "Let Y be a random variable with CDF $F(y)=P(Y\\le y)=1-1/y^2$, then $f(y)=$",
+        ar: "ليكن $Y$ متغيراً عشوائياً دالته التراكمية $F(y)=1-1/y^2$، فإن $f(y)=$",
+        opts: ["$2/y$", "$2/y^2$", "$2/y^3$", "$1/y^2$"],
+        ans: 2,
+        hint: "اشتق الدالة التراكمية $F(y)$ بالنسبة لـ $y$.",
+        formula: "f(y) = \\frac{d}{dy}\\left(1 - y^{-2}\\right)",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$f(y) = 2y^{-3} = \\frac{2}{y^3}$</span>."
+        ],
+        finalAnswer: "(c) 2/y³"
+      },
+      {
+        id: 85, num: "95", cat: "normal",
+        q: "Let $X \\sim N(50,25)$, then:",
+        ar: "إذا كان $X \\sim N(50,25)$، فإن:",
+        opts: ["$\\mu=50, \\sigma=25$", "$\\mu=50, \\sigma=5$", "$\\mu=5, \\sigma=25$", "$\\mu=5, \\sigma=5$"],
+        ans: 1,
+        hint: "التباين هو $25$، إذن الانحراف المعياري هو جذره.",
+        formula: "X \\sim N(\\mu, \\sigma^2)",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$\\mu = 50$</span> و <span dir=\"ltr\" class=\"math-inline\">$\\sigma = \\sqrt{25} = 5$</span>."
+        ],
+        finalAnswer: "(b) μ = 50, σ = 5"
+      },
+      {
+        id: 86, num: "96", cat: "normal",
+        q: "The procedure of selecting the desired portion from a population which describes the characteristics of the whole population is:",
+        ar: "عملية اختيار الجزء المطلوب من المجتمع لوصف خصائص المجتمع كله تُسمى:",
+        opts: ["Sampling", "Random sample", "Estimation", "Error"],
+        ans: 0,
+        hint: "المقصود هو العملية/الإجراء (Procedure) نفسه.",
+        formula: "\\text{Process of selecting a sample} = \\text{Sampling}",
+        steps: [
+          "عملية سحب العينة من المجتمع تُعرف بالمعاينة (Sampling)."
+        ],
+        finalAnswer: "(a) Sampling"
+      },
+      {
+        id: 87, num: "97", cat: "normal",
+        q: "$\\Phi(c) - \\Phi(-c) =$",
+        ar: "قيمة المقدار $\\Phi(c) - \\Phi(-c)$ تساوي:",
+        opts: ["$2\\Phi(c)-1$", "$2\\Phi(c)$", "$\\Phi(c)$", "$1-2\\Phi(-c)$"],
+        ans: 0,
+        hint: "تذكر خاصية التماثل: $\\Phi(-c) = 1 - \\Phi(c)$.",
+        formula: "\\Phi(-c) = 1 - \\Phi(c)",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$\\Phi(c) - (1 - \\Phi(c)) = 2\\Phi(c) - 1$</span>."
+        ],
+        finalAnswer: "(a) 2Φ(c) - 1"
+      },
+      {
+        id: 88, num: "98", cat: "rv",
+        q: "For discrete random variable X, if $P(X=x)=k$, $x=1,2,3$, then $k=$",
+        ar: "لمتغير عشوائي متقطع $X$، إذا كان $P(X=x)=k$ للقيم $x=1,2,3$، فإن $k=$",
+        opts: ["$1/6$", "$2/3$", "$1/5$", "None of these"],
+        ans: 3,
+        hint: "مجموع الاحتمالات الثلاثة المتساوية يساوي 1 ($3k = 1$).",
+        formula: "\\sum_{x=1}^{3} k = 1",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$k + k + k = 1 \\implies k = \\frac{1}{3}$</span>.",
+          "القيمة <span dir=\"ltr\" class=\"math-inline\">$1/3$</span> غير موجودة في الاختيارات، إذن None of these."
+        ],
+        finalAnswer: "(d) None of these (1/3)"
+      },
+      {
+        id: 89, num: "99", cat: "distributions",
+        q: "If X has a Bernoulli distribution, then the standard deviation of X will be:",
+        ar: "إذا كان $X$ يتبع توزيع برنولي، فإن الانحراف المعياري يساوي:",
+        opts: ["$pq$", "$\\sqrt{pq}$", "$npq$", "$\\sqrt{npq}$"],
+        ans: 1,
+        note: "في الـ PDF الاختيارين (a) و(b) مطبوعين بحرف (b).",
+        hint: "تباين برنولي هو $pq$، والانحراف المعياري هو جذره.",
+        formula: "\\sigma = \\sqrt{V(X)} = \\sqrt{pq}",
+        steps: [
+          "في توزيع برنولي <span dir=\"ltr\" class=\"math-inline\">$n = 1$</span>، إذن التباين <span dir=\"ltr\" class=\"math-inline\">$pq$</span> والانحراف <span dir=\"ltr\" class=\"math-inline\">$\\sqrt{pq}$</span>."
+        ],
+        finalAnswer: "(b) √(pq)"
+      },
+      {
+        id: 90, num: "100", cat: "rv",
+        q: "The value of $k$ for which $f(x)=k e^{-2x}$ for $x>0$ (0 elsewhere) is a pdf is:",
+        ar: "قيمة الثابت $k$ التي تجعل $f(x)=k e^{-2x}$ (لـ $x>0$) دالة كثافة احتمالية هي:",
+        opts: ["$1/2$", "1", "2", "None of these"],
+        ans: 2,
+        hint: "كامل الدالة من $0$ إلى $\\infty$ وساوِ الناتج بـ $1$.",
+        formula: "\\int_{0}^{\\infty} k e^{-2x}\\,dx = 1",
+        steps: [
+          "<span dir=\"ltr\" class=\"math-inline\">$\\frac{k}{2} = 1 \\implies k = 2$</span>."
+        ],
+        finalAnswer: "(c) 2"
+      }
+    ];
+
+    // App State
+    let questions = [...QUESTIONS];
+    let currentCategory = 'all';
+    let mode = 'practice';
+    let userAnswers = {};
+    let bookmarks = new Set();
+    let showBookmarksOnly = false;
+    let showWrongOnly = false;
+    let showAllTranslations = true;
+    let examSubmitted = false;
+    let isShuffled = false;
+    let totalMinutes = 90;
+    let secondsRemaining = totalMinutes * 60;
+    let elapsedSeconds = 0;
+    let timerInterval = null;
+    let activeQuestionNum = '1';
+
+    function safeRenderMath(el) {
+      if (!el || typeof renderMathInElement !== 'function') return;
+      if (el.dataset && el.dataset.rendered === 'true') return;
+      renderMathInElement(el, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+      if (el.dataset) el.dataset.rendered = 'true';
+    }
+
+    function safeRenderAllVisible() {
+      const container = document.getElementById('questions-container');
+      if (!container) return;
+      container.querySelectorAll('.math-visible').forEach(el => safeRenderMath(el));
+    }
+
+    function isolateMath(text) {
+      return text.replace(/(\$[^$]+\$)/g, '<span dir="ltr" class="math-inline">$1</span>');
+    }
+
+    function formatClock(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    }
+
+    function updateTimerDisplay() {
+      document.getElementById('timer-display').textContent = formatClock(secondsRemaining);
+    }
+
+    function changeTimerDuration(mins) {
+      totalMinutes = Number(mins);
+      secondsRemaining = totalMinutes * 60;
+      elapsedSeconds = 0;
+      updateTimerDisplay();
+    }
+
+    function startTimer() {
+      stopTimer();
+      timerInterval = setInterval(() => {
+        if (secondsRemaining > 0) {
+          secondsRemaining--;
+          elapsedSeconds++;
+          updateTimerDisplay();
+        } else {
+          stopTimer();
+          finishExam();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function setMode(newMode) {
+      mode = newMode;
+      const pBtn = document.getElementById('mode-practice-btn');
+      const eBtn = document.getElementById('mode-exam-btn');
+      const subBtn = document.getElementById('submit-exam-btn');
+      const timerWrap = document.getElementById('timer-wrap');
+
+      if (mode === 'practice') {
+        pBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border cursor-pointer bg-[#38bdf8]/20 text-[#38bdf8] border-[#38bdf8]/50';
+        eBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border cursor-pointer bg-slate-900 text-slate-400 border-[#1e293b] hover:text-white';
+        subBtn.classList.add('hidden');
+        timerWrap.classList.add('hidden');
+        timerWrap.classList.remove('flex');
+        stopTimer();
+      } else {
+        eBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border cursor-pointer bg-[#eab308]/20 text-[#eab308] border-[#eab308]/50';
+        pBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border cursor-pointer bg-slate-900 text-slate-400 border-[#1e293b] hover:text-white';
+        subBtn.classList.remove('hidden');
+        timerWrap.classList.remove('hidden');
+        timerWrap.classList.add('flex');
+        if (!examSubmitted) startTimer();
+      }
+      renderQuestions();
+      renderNavigator();
+    }
+
+    function toggleAllTranslations() {
+      showAllTranslations = !showAllTranslations;
+      const btn = document.getElementById('toggle-all-ar-btn');
+      btn.textContent = showAllTranslations ? '🌐 الترجمة: ظاهرة' : '🌐 الترجمة: مخفية';
+      btn.className = showAllTranslations
+        ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[#38bdf8]/40 bg-[#38bdf8]/15 text-[#38bdf8] hover:bg-[#38bdf8]/25 cursor-pointer'
+        : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[#1e293b] bg-slate-900 text-slate-400 hover:text-white cursor-pointer';
+      renderQuestions();
+    }
+
+    function toggleShuffle() {
+      isShuffled = !isShuffled;
+      const btn = document.getElementById('shuffle-btn');
+      if (isShuffled) {
+        for (let i = questions.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [questions[i], questions[j]] = [questions[j], questions[i]];
+        }
+        btn.classList.add('bg-[#38bdf8]/20', 'border-[#38bdf8]/50');
+      } else {
+        questions = [...QUESTIONS];
+        btn.classList.remove('bg-[#38bdf8]/20', 'border-[#38bdf8]/50');
+      }
+      renderQuestions();
+      renderNavigator();
+    }
+
+    function toggleNavigatorPanel() {
+      document.getElementById('navigator-body').classList.toggle('hidden');
+    }
+
+    function getFilteredQuestions() {
+      return questions.filter(q => {
+        if (currentCategory !== 'all' && q.cat !== currentCategory) return false;
+        if (showBookmarksOnly && !bookmarks.has(q.id)) return false;
+        if (showWrongOnly) {
+          return userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.ans;
+        }
+        return true;
+      });
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = currentCategory === cat.id && !showWrongOnly;
+        const count = cat.id === 'all' ? questions.length : questions.filter(q => q.cat === cat.id).length;
+        return `
+          <button onclick="selectCategory('${cat.id}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold border flex items-center gap-1.5 cursor-pointer ${
+              active
+                ? 'bg-[#eab308]/20 border-[#eab308]/60 text-[#eab308]'
+                : 'bg-[#111622] border-[#1e293b] text-slate-300 hover:border-[#38bdf8]/40'
+            }">
+            <span>${cat.ar}</span>
+            <span class="px-1.5 py-0.5 rounded bg-white/10 text-[10px] font-en">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      currentCategory = catId;
+      showWrongOnly = false;
+      document.getElementById('filter-banner').classList.add('hidden');
+      renderCategoryTabs();
+      renderQuestions();
+      renderNavigator();
+    }
+
+    function toggleBookmarkFilter() {
+      showBookmarksOnly = !showBookmarksOnly;
+      const btn = document.getElementById('bookmark-filter-btn');
+      btn.classList.toggle('bg-[#eab308]/20', showBookmarksOnly);
+      btn.classList.toggle('border-[#eab308]/60', showBookmarksOnly);
+      btn.classList.toggle('text-[#eab308]', showBookmarksOnly);
+      renderQuestions();
+      renderNavigator();
+    }
+
+    function toggleBookmark(id) {
+      if (bookmarks.has(id)) bookmarks.delete(id);
+      else bookmarks.add(id);
+      document.getElementById('bookmark-count').textContent = bookmarks.size;
+      const btn = document.getElementById(`bm-btn-${id}`);
+      if (btn) {
+        const flagged = bookmarks.has(id);
+        btn.className = `px-2.5 py-1 rounded-lg text-xs border flex items-center gap-1 cursor-pointer ${
+          flagged
+            ? 'bg-[#eab308]/20 border-[#eab308]/50 text-[#eab308]'
+            : 'bg-slate-900 border-[#1e293b] text-slate-400 hover:text-[#eab308]'
+        }`;
+        btn.innerHTML = `<span>${flagged ? '★' : '☆'}</span> ${flagged ? 'محفوظ' : 'حفظ للمراجعة'}`;
+      }
+      updateNavigatorButton(id);
+    }
+
+    function resetFilters() {
+      currentCategory = 'all';
+      showBookmarksOnly = false;
+      showWrongOnly = false;
+      document.getElementById('filter-banner').classList.add('hidden');
+      const btn = document.getElementById('bookmark-filter-btn');
+      btn.classList.remove('bg-[#eab308]/20', 'border-[#eab308]/60', 'text-[#eab308]');
+      renderCategoryTabs();
+      renderQuestions();
+      renderNavigator();
+    }
+
+    // 0ms Instant option selection (NO full re-render, NO KaTeX re-run)
+    function selectAnswer(id, idx) {
+      if (mode === 'exam' && examSubmitted) return;
+      const prevActive = activeQuestionNum;
+      const q = QUESTIONS.find(item => item.id === id);
+      if (!q) return;
+      activeQuestionNum = q.num;
+      userAnswers[id] = idx;
+      updateStats();
+
+      const reveal = (mode === 'practice') || (mode === 'exam' && examSubmitted);
+      q.opts.forEach((_, optIdx) => {
+        const btn = document.getElementById(`opt-${id}-${optIdx}`);
+        const badge = document.getElementById(`opt-badge-${id}-${optIdx}`);
+        if (!btn || !badge) return;
+
+        if (reveal) {
+          if (optIdx === q.ans) {
+            btn.className = 'math-visible w-full p-3 rounded-xl border flex items-center gap-3 cursor-pointer bg-[#10b981]/15 border-[#10b981] text-emerald-200';
+            badge.className = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs uppercase shrink-0 bg-[#10b981] text-slate-950 font-bold';
+          } else if (idx === optIdx && optIdx !== q.ans) {
+            btn.className = 'math-visible w-full p-3 rounded-xl border flex items-center gap-3 cursor-pointer bg-[#ef4444]/15 border-[#ef4444] text-red-200';
+            badge.className = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs uppercase shrink-0 bg-[#ef4444] text-white font-bold';
+          } else {
+            btn.className = 'math-visible w-full p-3 rounded-xl border flex items-center gap-3 cursor-pointer bg-slate-950/60 border-[#1e293b] text-slate-500';
+            badge.className = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs uppercase shrink-0 bg-white/10 text-slate-400';
+          }
+        } else if (idx === optIdx) {
+          btn.className = 'math-visible w-full p-3 rounded-xl border flex items-center gap-3 cursor-pointer bg-[#38bdf8]/20 border-[#38bdf8] text-white';
+          badge.className = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs uppercase shrink-0 bg-[#38bdf8] text-slate-950 font-bold';
+        } else {
+          btn.className = 'math-visible w-full p-3 rounded-xl border flex items-center gap-3 cursor-pointer bg-slate-950 border-[#1e293b] text-slate-200 hover:border-[#38bdf8]/50 hover:bg-slate-900';
+          badge.className = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs uppercase shrink-0 bg-white/10 text-slate-300';
+        }
+      });
+
+      const prevQ = QUESTIONS.find(item => item.num === prevActive);
+      if (prevQ && prevQ.id !== id) updateNavigatorButton(prevQ.id);
+      updateNavigatorButton(id);
+    }
+
+    function updateNavigatorButton(id) {
+      const btn = document.getElementById(`nav-btn-${id}`);
+      if (!btn) return;
+      const q = QUESTIONS.find(item => item.id === id);
+      if (!q) return;
+      const choice = userAnswers[id];
+      const hasChoice = choice !== undefined;
+      const flagged = bookmarks.has(id);
+      const reveal = (mode === 'practice' && hasChoice) || (mode === 'exam' && examSubmitted);
+
+      let cls = 'bg-slate-900 border-[#1e293b] text-slate-300 hover:border-[#38bdf8]';
+      if (reveal && hasChoice) {
+        cls = (choice === q.ans)
+          ? 'bg-[#10b981]/30 border-[#10b981] text-emerald-200 font-bold'
+          : 'bg-[#ef4444]/30 border-[#ef4444] text-red-200 font-bold';
+      } else if (hasChoice) {
+        cls = 'bg-[#38bdf8]/30 border-[#38bdf8] text-sky-200 font-bold';
+      }
+      const ring = flagged ? 'ring-2 ring-[#eab308]' : (activeQuestionNum === q.num ? 'ring-2 ring-[#38bdf8]/70' : '');
+      btn.className = `h-8 rounded-lg border text-xs font-en cursor-pointer ${cls} ${ring}`;
+    }
+
+    // Lazy Hint & Solution toggles (HIDDEN by default)
+    function toggleHint(id) {
+      const el = document.getElementById(`hint-${id}`);
+      const btn = document.getElementById(`hint-btn-${id}`);
+      if (!el || !btn) return;
+      const isHidden = el.classList.contains('panel-hidden');
+      if (isHidden) {
+        el.classList.remove('panel-hidden');
+        btn.textContent = '💡 إخفاء التلميح';
+        safeRenderMath(el);
+      } else {
+        el.classList.add('panel-hidden');
+        btn.textContent = '💡 إظهار التلميح';
+      }
+    }
+
+    function toggleSolution(id) {
+      const el = document.getElementById(`sol-${id}`);
+      const btn = document.getElementById(`sol-btn-${id}`);
+      if (!el || !btn) return;
+      const isHidden = el.classList.contains('panel-hidden');
+      if (isHidden) {
+        el.classList.remove('panel-hidden');
+        btn.textContent = '📘 إخفاء الحل التفصيلي';
+        safeRenderMath(el);
+      } else {
+        el.classList.add('panel-hidden');
+        btn.textContent = '📘 إظهار الحل التفصيلي';
+      }
+    }
+
+    function scrollToQuestion(id) {
+      const q = QUESTIONS.find(item => item.id === id);
+      if (!q) return;
+      const prevQ = QUESTIONS.find(item => item.num === activeQuestionNum);
+      activeQuestionNum = q.num;
+      const el = document.getElementById(`q-card-${id}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'auto', block: 'center' });
+      }
+      if (prevQ && prevQ.id !== id) updateNavigatorButton(prevQ.id);
+      updateNavigatorButton(id);
+    }
+
+    function updateStats() {
+      const total = QUESTIONS.length;
+      const keys = Object.keys(userAnswers);
+      const answered = keys.length;
+      let correct = 0;
+
+      keys.forEach(id => {
+        const q = QUESTIONS.find(item => item.id === Number(id));
+        if (q && userAnswers[id] === q.ans) correct++;
+      });
+
+      const acc = answered === 0 ? 0 : Math.round((correct / answered) * 100);
+      const prog = Math.round((answered / total) * 100);
+
+      document.getElementById('stat-score').textContent = correct;
+      document.getElementById('stat-answered').textContent = `${answered}/${total}`;
+      document.getElementById('stat-accuracy').textContent = `${acc}%`;
+      document.getElementById('progress-bar').style.width = `${prog}%`;
+    }
+
+    function renderNavigator() {
+      const grid = document.getElementById('navigator-grid');
+      const filtered = getFilteredQuestions();
+      document.getElementById('nav-count').textContent = filtered.length;
+
+      grid.innerHTML = filtered.map(q => {
+        const choice = userAnswers[q.id];
+        const hasChoice = choice !== undefined;
+        const flagged = bookmarks.has(q.id);
+        const reveal = (mode === 'practice' && hasChoice) || (mode === 'exam' && examSubmitted);
+
+        let cls = 'bg-slate-900 border-[#1e293b] text-slate-300 hover:border-[#38bdf8]';
+        if (reveal && hasChoice) {
+          cls = (choice === q.ans)
+            ? 'bg-[#10b981]/30 border-[#10b981] text-emerald-200 font-bold'
+            : 'bg-[#ef4444]/30 border-[#ef4444] text-red-200 font-bold';
+        } else if (hasChoice) {
+          cls = 'bg-[#38bdf8]/30 border-[#38bdf8] text-sky-200 font-bold';
+        }
+        const ring = flagged ? 'ring-2 ring-[#eab308]' : (activeQuestionNum === q.num ? 'ring-2 ring-[#38bdf8]/70' : '');
+
+        return `
+          <button id="nav-btn-${q.id}" onclick="scrollToQuestion(${q.id})"
+            class="h-8 rounded-lg border text-xs font-en cursor-pointer ${cls} ${ring}">
+            ${q.num}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      const emptyState = document.getElementById('empty-state');
+      const filtered = getFilteredQuestions();
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      const letters = ['a', 'b', 'c', 'd'];
+
+      container.innerHTML = filtered.map(q => {
+        const catObj = CATEGORIES.find(c => c.id === q.cat);
+        const choice = userAnswers[q.id];
+        const hasChoice = choice !== undefined;
+        const reveal = (mode === 'practice' && hasChoice) || (mode === 'exam' && examSubmitted);
+        const flagged = bookmarks.has(q.id);
+
+        const optionsHtml = q.opts.map((opt, idx) => {
+          let cls = 'bg-slate-950 border-[#1e293b] text-slate-200 hover:border-[#38bdf8]/50 hover:bg-slate-900';
+          let badge = 'bg-white/10 text-slate-300';
+
+          if (reveal) {
+            if (idx === q.ans) {
+              cls = 'bg-[#10b981]/15 border-[#10b981] text-emerald-200';
+              badge = 'bg-[#10b981] text-slate-950 font-bold';
+            } else if (choice === idx && idx !== q.ans) {
+              cls = 'bg-[#ef4444]/15 border-[#ef4444] text-red-200';
+              badge = 'bg-[#ef4444] text-white font-bold';
+            } else {
+              cls = 'bg-slate-950/60 border-[#1e293b] text-slate-500';
+              badge = 'bg-white/10 text-slate-400';
+            }
+          } else if (choice === idx) {
+            cls = 'bg-[#38bdf8]/20 border-[#38bdf8] text-white';
+            badge = 'bg-[#38bdf8] text-slate-950 font-bold';
+          }
+
+          return `
+            <button id="opt-${q.id}-${idx}" onclick="selectAnswer(${q.id}, ${idx})" dir="ltr"
+              class="math-visible w-full p-3 rounded-xl border flex items-center gap-3 cursor-pointer ${cls}">
+              <span id="opt-badge-${q.id}-${idx}" class="w-7 h-7 rounded-lg flex items-center justify-center text-xs uppercase shrink-0 ${badge}">${letters[idx]}</span>
+              <span class="en-stem text-sm sm:text-[15px] flex-1">${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        const noteHtml = q.note
+          ? `<div class="ar-text text-xs text-amber-200 bg-[#eab308]/10 border border-[#eab308]/30 rounded-xl px-3 py-2">⚠️ ${isolateMath(q.note)}</div>`
+          : '';
+
+        const stepsHtml = q.steps.map(s => `<li class="ar-text text-sm text-slate-200">${s}</li>`).join('');
+
+        return `
+          <article id="q-card-${q.id}" class="card-surface rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-[#eab308]/15 border border-[#eab308]/30 text-[#eab308] text-xs font-extrabold font-en">Q${q.num}</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-[#38bdf8]/10 border border-[#38bdf8]/20 text-[#38bdf8] text-xs font-semibold">${catObj ? catObj.ar : q.cat}</span>
+              </div>
+              <button id="bm-btn-${q.id}" onclick="toggleBookmark(${q.id})"
+                class="px-2.5 py-1 rounded-lg text-xs border flex items-center gap-1 cursor-pointer ${
+                  flagged
+                    ? 'bg-[#eab308]/20 border-[#eab308]/50 text-[#eab308]'
+                    : 'bg-slate-900 border-[#1e293b] text-slate-400 hover:text-[#eab308]'
+                }">
+                <span>${flagged ? '★' : '☆'}</span> ${flagged ? 'محفوظ' : 'حفظ للمراجعة'}
+              </button>
+            </div>
+
+            <div dir="ltr" class="math-visible en-stem text-base sm:text-[17px] font-medium text-white leading-relaxed">${q.q}</div>
+
+            ${showAllTranslations ? `
+              <div dir="rtl" class="math-visible ar-text rounded-xl px-3.5 py-2 bg-[#38bdf8]/10 border border-[#38bdf8]/20 text-sky-100 text-sm">
+                <span class="text-[#38bdf8] font-bold text-xs ml-1">🌐 الترجمة:</span> ${isolateMath(q.ar)}
+              </div>
+            ` : ''}
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">${optionsHtml}</div>
+
+            <!-- Hint & Solution Toggle Buttons (STRICTLY HIDDEN BY DEFAULT) -->
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#1e293b]">
+              <button id="hint-btn-${q.id}" onclick="toggleHint(${q.id})"
+                class="px-3.5 py-1.5 rounded-xl bg-[#eab308]/10 hover:bg-[#eab308]/20 border border-[#eab308]/30 text-[#eab308] text-xs sm:text-sm font-semibold cursor-pointer">
+                💡 إظهار التلميح
+              </button>
+              <button id="sol-btn-${q.id}" onclick="toggleSolution(${q.id})"
+                class="px-3.5 py-1.5 rounded-xl bg-[#38bdf8]/10 hover:bg-[#38bdf8]/20 border border-[#38bdf8]/30 text-[#38bdf8] text-xs sm:text-sm font-semibold cursor-pointer">
+                📘 إظهار الحل التفصيلي
+              </button>
+            </div>
+
+            <div id="hint-${q.id}" class="panel-hidden">
+              <div class="ar-text mt-2 p-3.5 rounded-xl bg-[#eab308]/10 border border-[#eab308]/30 text-amber-100 text-sm">
+                <strong class="text-[#eab308]">💡 فكرة الحل:</strong> ${isolateMath(q.hint)}
+              </div>
+            </div>
+
+            <div id="sol-${q.id}" class="panel-hidden">
+              <div class="mt-2 p-4 rounded-xl bg-slate-950 border border-[#38bdf8]/30 space-y-3">
+                ${noteHtml}
+                <div class="space-y-1">
+                  <div class="text-xs font-bold text-slate-400">📐 القانون المستخدم:</div>
+                  <div dir="ltr" class="bg-[#0a0d14] border border-[#1e293b] rounded-xl px-3.5 py-2 text-center text-[#38bdf8] text-sm overflow-x-auto">$$${q.formula}$$</div>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="text-xs font-bold text-slate-400">🧭 خطوات الحل:</div>
+                  <ol class="list-decimal list-inside space-y-1.5 pr-1">${stepsHtml}</ol>
+                </div>
+                <div class="pt-2 border-t border-[#1e293b] flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-400">✅ الإجابة النهائية:</span>
+                  <span dir="ltr" class="px-3 py-1 rounded-lg bg-[#10b981]/20 border border-[#10b981]/50 text-[#10b981] text-sm font-bold font-en">${q.finalAnswer}</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      safeRenderAllVisible();
+    }
+
+    function finishExam() {
+      stopTimer();
+      examSubmitted = true;
+      renderQuestions();
+      renderNavigator();
+
+      const total = QUESTIONS.length;
+      let correct = 0, wrong = 0, skipped = 0;
+
+      QUESTIONS.forEach(q => {
+        if (userAnswers[q.id] === undefined) skipped++;
+        else if (userAnswers[q.id] === q.ans) correct++;
+        else wrong++;
+      });
+
+      const acc = Math.round((correct / total) * 100);
+      document.getElementById('sum-acc').textContent = `${acc}%`;
+      document.getElementById('sum-correct').textContent = correct;
+      document.getElementById('sum-wrong').textContent = wrong;
+      document.getElementById('sum-skipped').textContent = skipped;
+      document.getElementById('sum-time').textContent = formatClock(elapsedSeconds);
+
+      const breakdownHtml = CATEGORIES.filter(c => c.id !== 'all').map(cat => {
+        const catQs = QUESTIONS.filter(q => q.cat === cat.id);
+        const catCorrect = catQs.filter(q => userAnswers[q.id] === q.ans).length;
+        const pct = catQs.length ? Math.round((catCorrect / catQs.length) * 100) : 0;
+        return `
+          <div class="bg-slate-950 border border-[#1e293b] rounded-xl p-3 space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-200">${cat.ar}</span>
+              <span class="text-[#38bdf8] font-bold font-en">${catCorrect} / ${catQs.length} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-l from-[#38bdf8] to-[#10b981]" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('summary-breakdown').innerHTML = breakdownHtml;
+      document.getElementById('summary-modal').classList.remove('hidden');
+    }
+
+    function closeSummaryModal() {
+      document.getElementById('summary-modal').classList.add('hidden');
+    }
+
+    function retryWrongQuestions() {
+      closeSummaryModal();
+      showWrongOnly = true;
+      currentCategory = 'all';
+      document.getElementById('filter-banner').classList.remove('hidden');
+      renderCategoryTabs();
+      renderQuestions();
+      renderNavigator();
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function confirmResetExam() {
+      stopTimer();
+      userAnswers = {};
+      examSubmitted = false;
+      showWrongOnly = false;
+      secondsRemaining = totalMinutes * 60;
+      elapsedSeconds = 0;
+      updateTimerDisplay();
+      document.getElementById('filter-banner').classList.add('hidden');
+      if (mode === 'exam') startTimer();
+      updateStats();
+      renderCategoryTabs();
+      renderQuestions();
+      renderNavigator();
+      closeResetModal();
+    }
+
+    // Immediate render on DOM load
+    document.addEventListener('DOMContentLoaded', () => {
+      updateTimerDisplay();
+      updateStats();
+      renderCategoryTabs();
+      renderQuestions();
+      renderNavigator();
+    });
+
+    // Keyboard shortcuts: ArrowLeft/Right, 1-4, H, S
+    document.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) return;
+      const filtered = getFilteredQuestions();
+      if (!filtered.length) return;
+      const curIdx = filtered.findIndex(q => q.num === activeQuestionNum);
+      const safeIdx = curIdx >= 0 ? curIdx : 0;
+      const curQ = filtered[safeIdx];
+
+      if (e.key === 'ArrowLeft' && safeIdx < filtered.length - 1) {
+        e.preventDefault();
+        scrollToQuestion(filtered[safeIdx + 1].id);
+      } else if (e.key === 'ArrowRight' && safeIdx > 0) {
+        e.preventDefault();
+        scrollToQuestion(filtered[safeIdx - 1].id);
+      } else if (['1', '2', '3', '4'].includes(e.key)) {
+        const optIdx = Number(e.key) - 1;
+        if (curQ && curQ.opts[optIdx] !== undefined) {
+          selectAnswer(curQ.id, optIdx);
+        }
+      } else if (e.key.toLowerCase() === 'h' && curQ) {
+        toggleHint(curQ.id);
+      } else if (e.key.toLowerCase() === 's' && curQ) {
+        toggleSolution(curQ.id);
+      }
+    });
+  </script>
+</body>
+</html>
