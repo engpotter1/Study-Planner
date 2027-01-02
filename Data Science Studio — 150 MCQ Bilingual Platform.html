@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Science Studio — بنك أسئلة مقدمة علوم البيانات (150 سؤال)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== THEME VARIABLES ===== */
+:root[data-theme="dark"] {
+  --bg: #0b0e14;
+  --bg-soft: #10141e;
+  --card: #141923;
+  --card-hover: #19202e;
+  --border: rgba(212, 175, 55, 0.16);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --gold: #d4af37;
+  --gold-bright: #f0c954;
+  --gold-soft: rgba(212, 175, 55, 0.14);
+  --text: #eef1f6;
+  --text-muted: #98a2b3;
+  --text-dim: #667085;
+  --green: #10b981;
+  --green-soft: rgba(16, 185, 129, 0.14);
+  --red: #f43f5e;
+  --red-soft: rgba(244, 63, 94, 0.14);
+  --teal: #38bdf8;
+  --teal-soft: rgba(56, 189, 248, 0.12);
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.13);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --code-bg: rgba(255, 255, 255, 0.07);
+}
+:root[data-theme="light"] {
+  --bg: #f7f5ef;
+  --bg-soft: #efeae0;
+  --card: #ffffff;
+  --card-hover: #fcfaf5;
+  --border: rgba(184, 134, 11, 0.24);
+  --border-subtle: rgba(30, 41, 59, 0.10);
+  --gold: #b8860b;
+  --gold-bright: #996f00;
+  --gold-soft: rgba(184, 134, 11, 0.11);
+  --text: #1e293b;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+  --green: #059669;
+  --green-soft: rgba(5, 150, 105, 0.11);
+  --red: #e11d48;
+  --red-soft: rgba(225, 29, 72, 0.10);
+  --teal: #0284c7;
+  --teal-soft: rgba(2, 132, 199, 0.10);
+  --amber: #b45309;
+  --amber-soft: rgba(180, 83, 9, 0.10);
+  --shadow: 0 8px 24px rgba(30, 41, 59, 0.07);
+  --code-bg: rgba(30, 41, 59, 0.07);
+}
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.en {
+  font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif;
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+code, .code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88em;
+  background: var(--code-bg);
+  color: var(--gold-bright);
+  padding: 2px 6px;
+  border-radius: 6px;
+  direction: ltr;
+  display: inline-block;
+  unicode-bidi: isolate;
+}
+button, input, select { font-family: inherit; }
+
+/* ===== SLIM 3PX TOP READING PROGRESS ===== */
+#readProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  z-index: 9999;
+  transition: width 0.08s linear;
+}
+
+/* ===== LAYOUT ===== */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px 80px;
+}
+
+/* ===== NATURAL SCROLLING HEADER ===== */
+.site-header {
+  padding: 22px 0 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 20px;
+}
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--gold), #8c6a12);
+  color: #0b0e14;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.05rem;
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.25);
+  flex-shrink: 0;
+}
+.brand-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--gold-bright);
+  line-height: 1.2;
+}
+.brand-sub {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--card);
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.btn:hover { border-color: var(--gold); color: var(--gold-bright); background: var(--card-hover); }
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), #b99324);
+  color: #0b0e14;
+  border-color: transparent;
+  font-weight: 700;
+}
+.btn-gold:hover { filter: brightness(1.08); color: #0b0e14; }
+.btn-danger { border-color: rgba(244,63,94,0.35); color: var(--red); }
+.btn-danger:hover { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+.btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
+
+/* ===== TABS ===== */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.tab-btn {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--card);
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.tab-btn:hover { color: var(--text); border-color: var(--border); }
+.tab-btn.active {
+  background: var(--gold-soft);
+  color: var(--gold-bright);
+  border-color: var(--gold);
+}
+
+/* ===== STATS BAR ===== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.stat-pill {
+  background: var(--card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 12px 14px;
+  text-align: center;
+}
+.stat-val {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--gold-bright);
+  line-height: 1.2;
+}
+.stat-val.green { color: var(--green); }
+.stat-val.red { color: var(--red); }
+.stat-lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+/* ===== INFO BANNER ===== */
+.info-banner {
+  background: var(--gold-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.86rem;
+  color: var(--text);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===== FILTER & CONTROL PANEL ===== */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.lecture-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.lec-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.lec-pill:hover { border-color: var(--gold); color: var(--text); }
+.lec-pill.active {
+  background: var(--gold);
+  color: #0b0e14;
+  border-color: var(--gold);
+  font-weight: 700;
+}
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.search-input {
+  flex: 1 1 240px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 0.9rem;
+  outline: none;
+}
+.search-input:focus { border-color: var(--gold); }
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+.toggle-chip input { accent-color: var(--gold); width: 15px; height: 15px; cursor: pointer; }
+
+/* ===== QUESTION CARD ===== */
+.q-list { display: flex; flex-direction: column; gap: 16px; }
+.q-card {
+  background: var(--card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s ease;
+}
+.q-card.correct { border-color: rgba(16, 185, 129, 0.45); }
+.q-card.wrong { border-color: rgba(244, 63, 94, 0.45); }
+.q-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.q-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.q-badge {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: var(--gold-soft);
+  color: var(--gold-bright);
+  border: 1px solid var(--border);
+}
+.q-lec {
+  font-size: 0.76rem;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+}
+.status-pill {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.status-pill.ok { background: var(--green-soft); color: var(--green); }
+.status-pill.no { background: var(--red-soft); color: var(--red); }
+.bm-btn {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  border-radius: 8px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.16s ease;
+}
+.bm-btn.active { color: var(--gold-bright); border-color: var(--gold); background: var(--gold-soft); }
+
+.q-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.55;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+
+/* ===== OPTIONS ===== */
+.opts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.opt-btn {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  text-align: left;
+  direction: ltr;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--gold); background: var(--card-hover); }
+.opt-btn:disabled { cursor: default; }
+.opt-letter {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.82rem;
+  background: var(--card);
+  border: 1px solid var(--border-subtle);
+  color: var(--gold-bright);
+}
+.opt-btn.selected {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+.opt-btn.correct-reveal {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+.opt-btn.correct-reveal .opt-letter {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+.opt-btn.wrong-reveal {
+  border-color: var(--red);
+  background: var(--red-soft);
+}
+.opt-btn.wrong-reveal .opt-letter {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red);
+}
+
+/* ===== ACTION BUTTONS (HIDDEN UNTIL CLICKED) ===== */
+.q-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.act-btn {
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.act-btn:hover { color: var(--text); border-color: var(--border); }
+.act-btn.tr.open { background: var(--teal-soft); color: var(--teal); border-color: rgba(56,189,248,0.4); }
+.act-btn.hi.open { background: var(--amber-soft); color: var(--amber); border-color: rgba(245,158,11,0.4); }
+.act-btn.ex.open { background: var(--green-soft); color: var(--green); border-color: rgba(16,185,129,0.4); }
+
+/* ===== CALLOUT BOXES ===== */
+.callout {
+  margin-top: 12px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.callout-tr {
+  background: var(--teal-soft);
+  border-right: 4px solid var(--teal);
+}
+.callout-hi {
+  background: var(--amber-soft);
+  border-right: 4px solid var(--amber);
+}
+.callout-ex {
+  background: var(--green-soft);
+  border-right: 4px solid var(--green);
+}
+.callout-title {
+  font-weight: 800;
+  font-size: 0.86rem;
+  margin-bottom: 6px;
+}
+.tr-opts { margin-top: 6px; padding-right: 4px; list-style: none; display: flex; flex-direction: column; gap: 3px; font-size: 0.88rem; }
+.tr-opts strong { color: var(--teal); font-family: 'Plus Jakarta Sans', sans-serif; margin-left: 6px; }
+
+/* ===== EXAM MODE ===== */
+.exam-setup {
+  max-width: 680px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.9rem; }
+.form-select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 0.92rem;
+}
+.timer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+.timer-clock {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  direction: ltr;
+}
+.timer-clock.low { color: var(--red); }
+.nav-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.nav-pill {
+  min-width: 36px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--card);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.nav-pill.done { background: var(--gold-soft); color: var(--gold-bright); border-color: var(--gold); }
+
+/* ===== RESULT BARS ===== */
+.acc-bar-wrap { margin-bottom: 10px; }
+.acc-bar-top { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px; }
+.acc-bar-bg { height: 10px; border-radius: 999px; background: var(--bg-soft); overflow: hidden; }
+.acc-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--green)); transition: width 0.4s ease; }
+
+/* ===== CHEAT SHEET ===== */
+.cheat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+.cheat-card {
+  background: var(--card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.cheat-card h3 {
+  color: var(--gold-bright);
+  font-size: 1rem;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 6px;
+}
+.cheat-card ul { padding-right: 18px; font-size: 0.88rem; display: flex; flex-direction: column; gap: 6px; }
+.cm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 12px 0;
+}
+.cm-box label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 700; }
+.cm-box input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  text-align: center;
+}
+.cm-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.cm-stat {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+}
+.cm-stat .v { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--gold-bright); font-size: 1rem; }
+.cm-stat .l { font-size: 0.72rem; color: var(--text-muted); }
+
+/* ===== FLOATING SCROLL TO TOP ===== */
+#scrollTopBtn {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 900;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold), #b99324);
+  color: #0b0e14;
+  font-weight: 800;
+  font-size: 0.84rem;
+  border: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+#scrollTopBtn.show { opacity: 1; pointer-events: auto; }
+#scrollTopBtn:hover { transform: translateY(-2px); }
+
+/* ===== MODAL (NO alert/confirm) ===== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: none;
+  place-items: center;
+  z-index: 2000;
+  padding: 16px;
+}
+.modal-backdrop.open { display: grid; }
+.modal-box {
+  background: var(--card);
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  padding: 22px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: var(--shadow);
+}
+.modal-box h3 { color: var(--gold-bright); margin-bottom: 8px; }
+.modal-box p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 18px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* ===== UTILITIES ===== */
+.hidden { display: none !important; }
+.empty-state {
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--text-muted);
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px dashed var(--border-subtle);
+}
+.mistakes-summary {
+  margin-top: 26px;
+  background: var(--card);
+  border: 1px solid rgba(244,63,94,0.35);
+  border-radius: 18px;
+  padding: 18px;
+}
+.mistake-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  margin-top: 8px;
+  font-size: 0.86rem;
+}
+@media (max-width: 640px) {
+  .q-card { padding: 14px; }
+  .brand-title { font-size: 1.2rem; }
+  .container { padding: 0 12px 72px; }
+}
+</style>
+</head>
+<body>
+<div id="readProgress"></div>
+
+<div class="container">
+  <!-- Natural Scrolling Header -->
+  <header class="site-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-logo">DS</div>
+        <div>
+          <div class="brand-title en">Data Science Studio</div>
+          <div class="brand-sub">بنك أسئلة مقدمة علوم البيانات — 150 سؤال (Lectures 1–10)</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn" onclick="toggleTheme()">☀️ الوضع الفاتح</button>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="study" onclick="switchTab('study')">📚 وضع التدريب</button>
+      <button class="tab-btn" data-tab="exam" onclick="switchTab('exam')">⏱️ الامتحان المؤقّت</button>
+      <button class="tab-btn" data-tab="review" onclick="switchTab('review')">⭐ الأخطاء والمفضلة</button>
+      <button class="tab-btn" data-tab="cheat" onclick="switchTab('cheat')">📐 ملخص القوانين</button>
+    </nav>
+  </header>
+
+  <!-- ==================== TAB 1: STUDY MODE ==================== -->
+  <section id="tab-study">
+    <div class="stats-grid" id="studyStats"></div>
+
+    <div class="info-banner">
+      <span>💡</span>
+      <span>تم تفعيل <strong>خلط الاختيارات</strong> افتراضياً لأن <strong>122 من 150</strong> إجابة في الملف الأصلي هي <code>A</code> — يمكنك إطفاؤه في أي وقت لمطابقة ترتيب PDF.</span>
+    </div>
+
+    <div class="panel">
+      <div class="lecture-pills" id="lecturePills"></div>
+      <div class="controls-row">
+        <input id="searchInput" class="search-input" type="text" placeholder="ابحث في السؤال أو الاختيارات أو الترجمة العربية..." oninput="applyStudyFilters()">
+        <label class="toggle-chip">
+          <input type="checkbox" id="shuffleOptsToggle" checked onchange="toggleShuffleOpts()">
+          خلط الاختيارات
+        </label>
+        <button class="btn btn-sm" onclick="shuffleStudyQuestions()">🔀 خلط الأسئلة</button>
+        <button class="btn btn-sm" id="btnToggleAllAns" onclick="toggleAllAnswers()">👁️ إظهار الإجابات</button>
+        <button class="btn btn-sm" id="btnToggleAllTr" onclick="toggleAllTranslations()">🌐 ترجمة الكل</button>
+        <button class="btn btn-sm" id="btnToggleAllEx" onclick="toggleAllExplanations()">📖 شرح الكل</button>
+        <button class="btn btn-sm btn-danger" onclick="openResetModal()">🗑️ تصفير التقدم</button>
+      </div>
+    </div>
+
+    <div id="studyList" class="q-list"></div>
+
+    <div id="practiceMistakesPanel" class="mistakes-summary hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <h3 style="color:var(--red);font-size:1rem;">⚠️ ملخص الأخطاء في جلسة التدريب (<span id="pmCount">0</span>)</h3>
+        <button class="btn btn-sm btn-gold" onclick="switchTab('review'); setReviewFilter('mistakes');">تدرب على الأخطاء فقط</button>
+      </div>
+      <div id="practiceMistakesList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: TIMED EXAM MODE ==================== -->
+  <section id="tab-exam" class="hidden">
+    <div id="examSetupView" class="exam-setup">
+      <h2 style="color:var(--gold-bright);margin-bottom:6px;">⏱️ إعداد الامتحان المؤقّت</h2>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:18px;">اختبر نفسك في جو امتحان حقيقي مع مؤقّت تنازلي، ثم راجع نتيجتك وسجل الأخطاء بالتفصيل.</p>
+      <div class="form-group">
+        <label for="examScope">نطاق الأسئلة:</label>
+        <select id="examScope" class="form-select">
+          <option value="all">الكل (150 سؤال)</option>
+          <option value="rand30">30 سؤال عشوائي</option>
+          <option value="rand50">50 سؤال عشوائي</option>
+          <option value="lec1">Lec 1: Intro &amp; Data Collection (19)</option>
+          <option value="lec2">Lec 2: Data Cleaning (19)</option>
+          <option value="lec3">Lec 3: Kaggle &amp; Task Types (15)</option>
+          <option value="lec4">Lec 4: ML Paradigms (19)</option>
+          <option value="lec5">Lec 5: Kaggle &amp; Pandas EDA (16)</option>
+          <option value="lec6">Lec 6: Data Visualization (15)</option>
+          <option value="lec7">Lec 7–8: Regression &amp; R² (23)</option>
+          <option value="lec8">Lec 9–10: Trees &amp; Evaluation (24)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="examDuration">مدة الامتحان:</label>
+        <select id="examDuration" class="form-select">
+          <option value="15">15 دقيقة</option>
+          <option value="30" selected>30 دقيقة</option>
+          <option value="60">60 دقيقة</option>
+          <option value="90">90 دقيقة</option>
+        </select>
+      </div>
+      <div class="form-group" style="display:flex;flex-wrap:wrap;gap:12px;">
+        <label class="toggle-chip"><input type="checkbox" id="examShuffleOpts" checked> خلط الاختيارات</label>
+        <label class="toggle-chip"><input type="checkbox" id="examAllowQTr"> السماح بترجمة نص السؤال فقط أثناء الامتحان</label>
+      </div>
+      <button class="btn btn-gold" style="width:100%;padding:12px;font-size:1rem;" onclick="startExam()">🚀 بدء الامتحان الآن</button>
+    </div>
+
+    <div id="examActiveView" class="hidden">
+      <div class="timer-bar">
+        <div>
+          <span style="font-size:0.85rem;color:var(--text-muted);">الوقت المتبقي: </span>
+          <span id="examClock" class="timer-clock">30:00</span>
+        </div>
+        <div id="examProgressText" style="font-weight:700;font-size:0.9rem;"></div>
+        <button class="btn btn-gold" onclick="submitExam()">تسليم الامتحان وعرض النتيجة</button>
+      </div>
+      <div id="examNavGrid" class="nav-grid"></div>
+      <div id="examList" class="q-list"></div>
+      <div style="margin-top:20px;text-align:center;">
+        <button class="btn btn-gold" style="padding:12px 26px;font-size:1rem;" onclick="submitExam()">تسليم الامتحان وعرض النتيجة</button>
+      </div>
+    </div>
+
+    <div id="examResultView" class="hidden"></div>
+  </section>
+
+  <!-- ==================== TAB 3: MISTAKES & BOOKMARKS ==================== -->
+  <section id="tab-review" class="hidden">
+    <div class="panel">
+      <div class="controls-row" style="justify-content:space-between;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="lec-pill active" data-rf="mistakes" onclick="setReviewFilter('mistakes')">الأخطاء فقط</button>
+          <button class="lec-pill" data-rf="bookmarks" onclick="setReviewFilter('bookmarks')">المفضلة فقط</button>
+          <button class="lec-pill" data-rf="both" onclick="setReviewFilter('both')">الاثنين معاً</button>
+        </div>
+        <button class="btn btn-sm btn-danger" onclick="clearMistakesLog()">🗑️ مسح سجل الأخطاء</button>
+      </div>
+    </div>
+    <div id="reviewList" class="q-list"></div>
+  </section>
+
+  <!-- ==================== TAB 4: CHEAT SHEET ==================== -->
+  <section id="tab-cheat" class="hidden">
+    <div class="cheat-grid">
+      <div class="cheat-card">
+        <h3>🧹 خطوات تنظيف البيانات (6 Steps — Lec 2)</h3>
+        <ul>
+          <li><strong>1. Profile &amp; Audit:</strong> فحص ومراجعة البيانات واكتشاف المشاكل.</li>
+          <li><strong>2. Remove Irrelevant:</strong> حذف الصفوف/الأعمدة غير المفيدة والمكررات.</li>
+          <li><strong>3. Fix Structural Errors:</strong> توحيد التنسيق، الإملاء، التواريخ، الوحدات.</li>
+          <li><strong>4. Handle Missing Values:</strong> Mean/Median/Mode أو KNN/Regression أو الحذف.</li>
+          <li><strong>5. Detect &amp; Manage Outliers:</strong> اكتشاف ومعالجة القيم الشاذة.</li>
+          <li><strong>6. Validate &amp; Document:</strong> التحقق وتوثيق القرارات لضمان التكرارية.</li>
+        </ul>
+      </div>
+
+      <div class="cheat-card">
+        <h3>📊 أنواع البيانات والأدوار (Lec 1)</h3>
+        <ul>
+          <li><strong>Primary Data:</strong> تُجمع لأول مرة من المصدر (مقابلة، استبيان).</li>
+          <li><strong>Secondary Data:</strong> جاهزة ومنشورة (تقارير حكومية، أبحاث).</li>
+          <li><strong>Investigator:</strong> الشخص الذي يدير البحث الإحصائي.</li>
+          <li><strong>Enumerator:</strong> يساعد في جمع البيانات.</li>
+          <li><strong>Respondent:</strong> الشخص الذي نجمع منه البيانات.</li>
+        </ul>
+      </div>
+
+      <div class="cheat-card">
+        <h3>🤖 أنماط تعلم الآلة (ML Paradigms — Lec 4)</h3>
+        <ul>
+          <li><strong>Supervised:</strong> بيانات مُعلّمة (Classification, Regression) — SVM, Decision Tree, Random Forest.</li>
+          <li><strong>Unsupervised:</strong> بلا Labels — Clustering (<code>K-Means, DBSCAN, HCA</code>)، Anomaly (<code>Isolation Forest</code>)، PCA/t-SNE، Association (<code>Apriori, Eclat</code>).</li>
+          <li><strong>Semi-supervised:</strong> قليل مُعلّم + كثير غير مُعلّم (Google Photos).</li>
+          <li><strong>Reinforcement:</strong> Agent + Policy + Rewards &amp; Penalties.</li>
+        </ul>
+      </div>
+
+      <div class="cheat-card">
+        <h3>🐼 أوامر Pandas و EDA (Lec 5)</h3>
+        <ul>
+          <li><code>pd.read_csv()</code> قراءة ملف CSV</li>
+          <li><code>df.head()</code> أول 5 صفوف | <code>df.shape</code> (صفوف، أعمدة)</li>
+          <li><code>df.info()</code> أنواع الأعمدة وعدد القيم غير الفارغة</li>
+          <li><code>df.describe().T</code> ملخص إحصائي مع قلب الصفوف/الأعمدة</li>
+          <li><code>df.duplicated()</code> / <code>df.drop_duplicates()</code></li>
+          <li><code>df.isnull().sum()</code> / <code>df.isnull().values.any()</code></li>
+          <li><code>df['age'] = df['age'].fillna(df['age'].mean())</code></li>
+        </ul>
+      </div>
+
+      <div class="cheat-card">
+        <h3>📈 الرسوم البيانية (Lec 6)</h3>
+        <ul>
+          <li><strong>Histogram:</strong> توزيع متغير رقمي داخل bins (الالتواء والقمم).</li>
+          <li><strong>Scatter Plot:</strong> العلاقة بين متغيرين رقميين (x مستقل).</li>
+          <li><strong>Box vs Violin:</strong> الـ Box أوضح للـ Outliers، والـ Violin يضيف كثافة التوزيع (KDE).</li>
+          <li><strong>Heatmap:</strong> <code>sns.heatmap(df.corr(), annot=True, fmt='.2f', cmap='Pastel2', linewidth=2)</code></li>
+        </ul>
+      </div>
+
+      <div class="cheat-card">
+        <h3>📉 الانحدار الخطي و R² و اختيار الميزات (Lec 7–8)</h3>
+        <ul>
+          <li>المعادلة: <code>y = β₀ + β₁x₁ + … + βₙxₙ + ε</code></li>
+          <li><code>OLS</code> يقلل مجموع مربعات البواقي (MSE).</li>
+          <li><code>R² = 1 − (SSᵣₑₛ / SSₜₒₜ)</code></li>
+          <li><code>R² = 1.0</code> مثالي | <code>0.0</code> مثل المتوسط | <code>&lt; 0</code> أسوأ من المتوسط.</li>
+          <li>على خط <code>y=x</code>: Predicted &gt; Actual ← Overprediction.</li>
+          <li><code>VarianceThreshold(threshold=0.0)</code> يحذف الثابتة.</li>
+          <li><code>SelectKBest(f_classif, k=5)</code> أفضل 5 ميزات للتصنيف.</li>
+        </ul>
+      </div>
+
+      <div class="cheat-card">
+        <h3>🌳 أشجار القرار (Lec 9)</h3>
+        <ul>
+          <li>المكونات: Root node، Decision/internal nodes، Branches، Leaf nodes.</li>
+          <li><strong>Gini Impurity:</strong> <code>Gini = 1 − ∑ pᵢ²</code></li>
+          <li><strong>Shannon Entropy:</strong> <code>H = −∑ pᵢ log₂(pᵢ)</code></li>
+          <li>العقدة النقية 100% لها Gini = 0 و Entropy = 0.</li>
+          <li><code>max_depth=4</code> لتقليل التعقيد ومنع الـ Overfitting.</li>
+        </ul>
+      </div>
+
+      <div class="cheat-card">
+        <h3>🧮 حاسبة مصفوفة الالتباس التفاعلية (Lec 10)</h3>
+        <div class="cm-grid">
+          <div class="cm-box"><label>TN (سلبي صحيح)</label><input type="number" id="cmTN" value="22" min="0" oninput="calcCM()"></div>
+          <div class="cm-box"><label>FP (Type I Error)</label><input type="number" id="cmFP" value="16" min="0" oninput="calcCM()"></div>
+          <div class="cm-box"><label>FN (Type II Error)</label><input type="number" id="cmFN" value="11" min="0" oninput="calcCM()"></div>
+          <div class="cm-box"><label>TP (إيجابي صحيح)</label><input type="number" id="cmTP" value="351" min="0" oninput="calcCM()"></div>
+        </div>
+        <div class="cm-results" id="cmResults"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<button id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ لأعلى</button>
+
+<!-- Confirmation Modal -->
+<div id="resetModal" class="modal-backdrop">
+  <div class="modal-box">
+    <h3>تصفير التقدم بالكامل</h3>
+    <p>هل أنت متأكد أنك تريد مسح كل إجاباتك وسجل الأخطاء والمفضلة في وضع التدريب؟ لا يمكن التراجع عن هذه الخطوة.</p>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeResetModal()">إلغاء</button>
+      <button class="btn btn-danger" onclick="confirmReset()">نعم، صفّر التقدم</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== LECTURES META ===== */
+const LECTURES = [
+  { id: 0, label: 'الكل (150)' },
+  { id: 1, label: 'Lec 1: Intro & Data Collection (19)', short: 'Lec 1' },
+  { id: 2, label: 'Lec 2: Data Cleaning (19)', short: 'Lec 2' },
+  { id: 3, label: 'Lec 3: Kaggle & Task Types (15)', short: 'Lec 3' },
+  { id: 4, label: 'Lec 4: ML Paradigms (19)', short: 'Lec 4' },
+  { id: 5, label: 'Lec 5: Kaggle & Pandas EDA (16)', short: 'Lec 5' },
+  { id: 6, label: 'Lec 6: Data Visualization (15)', short: 'Lec 6' },
+  { id: 7, label: 'Lec 7–8: Regression & R² (23)', short: 'Lec 7–8' },
+  { id: 8, label: 'Lec 9–10: Trees & Evaluation (24)', short: 'Lec 9–10' }
+];
+const LEC_SHORT = {};
+LECTURES.forEach(l => { if (l.id > 0) LEC_SHORT[l.id] = l.short; });
+
+/* ===== ALL 150 VERIFIED QUESTIONS ===== */
+const QUESTIONS = [
+// Lec 1 (Q1-Q19)
+{id:1,lec:1,q:"Which of the following core disciplines are combined in Data Science?",opts:[{en:"Math/statistics, specialized programming, AI/ML, and domain expertise",ar:"الرياضيات/الإحصاء، البرمجة المتخصصة، الذكاء الاصطناعي/تعلم الآلة، وخبرة المجال",ok:true},{en:"Hardware wiring, graphic design, and accounting",ar:"توصيل الهاردوير والتصميم الجرافيكي والمحاسبة",ok:false},{en:"Civil engineering, architecture, and linguistics",ar:"الهندسة المدنية والعمارة واللغويات",ok:false},{en:"Only pure mathematics without programming",ar:"الرياضيات البحتة فقط بدون برمجة",ok:false}],qAr:"أي من التخصصات الأساسية التالية تجتمع معاً في علم البيانات؟",hintAr:"لما تشوف كلمة \"core disciplines\" في السؤال ← دور على التوليفة الرباعية: رياضيات/إحصاء + برمجة + AI/ML + خبرة مجال.",expAr:"علم البيانات مجال متعدد التخصصات يجمع بين الرياضيات والإحصاء، البرمجة المتخصصة، الذكاء الاصطناعي وتعلم الآلة، وفهم المجال (Domain Expertise) لتحويل البيانات لقرارات."},
+{id:2,lec:1,q:"What is the main goal of combining multiple disciplines in Data Science?",opts:[{en:"Building faster computer monitors",ar:"تصنيع شاشات كمبيوتر أسرع",ok:false},{en:"Uncovering actionable insights from data",ar:"استخراج رؤى وأفكار قابلة للتنفيذ من البيانات",ok:true},{en:"Replacing all databases with spreadsheets",ar:"استبدال كل قواعد البيانات بجداول إكسيل",ok:false},{en:"Designing physical server racks",ar:"تصميم رفوف السيرفرات المادية",ok:false}],qAr:"ما هو الهدف الرئيسي من دمج عدة تخصصات في علم البيانات؟",hintAr:"لما تشوف كلمة \"main goal\" في Data Science ← دور على \"actionable insights\" (رؤى قابلة للتنفيذ).",expAr:"الهدف الأساسي لعلم البيانات ليس مجرد تخزين أو برمجة، بل استخراج رؤى عملية تساعد المؤسسة على اتخاذ قرارات حقيقية."},
+{id:3,lec:1,q:"Which of the following is NOT listed as a main objective of data collection?",opts:[{en:"Supporting decision-making",ar:"دعم اتخاذ القرار",ok:false},{en:"Identifying trends and patterns",ar:"تحديد الاتجاهات والأنماط",ok:false},{en:"Encrypting database backups",ar:"تشفير النسخ الاحتياطية لقواعد البيانات",ok:true},{en:"Measuring performance and progress",ar:"قياس الأداء والتقدم",ok:false}],qAr:"أي مما يلي لا يُعد من الأهداف الرئيسية لجمع البيانات؟",hintAr:"لما تشوف \"NOT\" + \"data collection\" ← دور على الحاجة الخاصة بالأمن السيبراني زي \"Encrypting\".",expAr:"تشفير النسخ الاحتياطية مهمة أمنية (IT/Security)، وليست من أهداف جمع البيانات التحليلية مثل دعم القرار أو قياس الأداء أو اكتشاف الأنماط."},
+{id:4,lec:1,q:"Who conducts a statistical enquiry?",opts:[{en:"Respondent",ar:"المستجيب / المبحوث",ok:false},{en:"Enumerator",ar:"جامع البيانات",ok:false},{en:"Investigator",ar:"الباحث / المحقق الإحصائي",ok:true},{en:"Auditor",ar:"المدقق",ok:false}],qAr:"من الذي يدير ويجري البحث الإحصائي؟",hintAr:"لما تشوف \"conducts a statistical enquiry\" ← دور على \"Investigator\".",expAr:"الـ Investigator هو صاحب البحث الإحصائي الذي يخطط له ويديره. أما الـ Enumerator فيساعده في الجمع، والـ Respondent هو من يعطي المعلومات."},
+{id:5,lec:1,q:"What is the role of enumerators in a statistical enquiry?",opts:[{en:"They supply the raw data as subjects",ar:"يزوّدون البيانات الخام كأشخاص مشاركين",ok:false},{en:"They assist the investigator in collecting information",ar:"يساعدون الباحث في جمع المعلومات",ok:true},{en:"They write the final machine learning model",ar:"يكتبون نموذج تعلم الآلة النهائي",ok:false},{en:"They manage server encryption",ar:"يديرون تشفير الخوادم",ok:false}],qAr:"ما هو دور جامعي البيانات (Enumerators) في البحث الإحصائي؟",hintAr:"لما تشوف \"enumerators\" ← دور على \"assist the investigator\".",expAr:"الـ Enumerators هم الفريق الميداني الذي يساعد الـ Investigator في جمع البيانات من المستجيبين."},
+{id:6,lec:1,q:"Individuals from whom statistical information is collected are called:",opts:[{en:"Investigators",ar:"الباحثون",ok:false},{en:"Enumerators",ar:"جامعو البيانات",ok:false},{en:"Respondents",ar:"المستجيبون / المبحوثون",ok:true},{en:"Supervisors",ar:"المشرفون",ok:false}],qAr:"الأفراد الذين تُجمع منهم المعلومات الإحصائية يُسمّون:",hintAr:"لما تشوف \"from whom... collected\" ← دور على \"Respondents\" (اللي بيردّوا).",expAr:"الـ Respondents هم الأشخاص المشاركون الذين يقدمون الإجابات والمعلومات المطلوبة في الاستبيان أو المقابلة."},
+{id:7,lec:1,q:"Direct personal investigation and questionnaires are methods of collecting:",opts:[{en:"Secondary data",ar:"بيانات ثانوية",ok:false},{en:"Primary data",ar:"بيانات أولية",ok:true},{en:"Archived data",ar:"بيانات مؤرشفة",ok:false},{en:"Synthetic data",ar:"بيانات اصطناعية",ok:false}],qAr:"التحقيق الشخصي المباشر والاستبيانات هي طرق لجمع:",hintAr:"لما تشوف \"Direct\" أو \"questionnaires\" ← دور على \"Primary data\".",expAr:"طالما بتجمع البيانات بنفسك مباشرة من المصدر (مقابلة/استبيان)، فهي بيانات أولية (Primary data)."},
+{id:8,lec:1,q:"Which of the following is an example of secondary data?",opts:[{en:"Conducting your own face-to-face interview",ar:"إجراء مقابلة شخصية بنفسك",ok:false},{en:"Mailing a custom questionnaire",ar:"إرسال استبيان مخصص بالبريد",ok:false},{en:"Using published government reports or journals",ar:"استخدام تقارير حكومية منشورة أو مجلات علمية",ok:true},{en:"Calling respondents personally for a new survey",ar:"الاتصال بالمستجيبين شخصياً لاستطلاع جديد",ok:false}],qAr:"أي مما يلي مثال على البيانات الثانوية؟",hintAr:"لما تشوف \"secondary data\" ← دور على \"published\" (منشورة جاهزة).",expAr:"البيانات الثانوية هي بيانات جُمعت مسبقاً ونُشرت مثل التقارير الحكومية والمجلات والأبحاث."},
+{id:9,lec:1,q:"Which non-technical skill is essential for a data scientist?",opts:[{en:"Critical thinking",ar:"التفكير النقدي",ok:true},{en:"Soldering circuits",ar:"لحام الدوائر الكهربائية",ok:false},{en:"Video editing",ar:"مونتاج الفيديو",ok:false},{en:"Typing 200 words per minute",ar:"الكتابة بسرعة 200 كلمة في الدقيقة",ok:false}],qAr:"أي مهارة غير تقنية تُعد أساسية لعالم البيانات؟",hintAr:"لما تشوف \"non-technical skill\" ← دور على \"Critical thinking\".",expAr:"التفكير النقدي أساسي لصياغة الأسئلة الصحيحة وتفسير النتائج وعدم الانخداع بالارتباطات الوهمية."},
+{id:10,lec:1,q:"Communication helps data scientists primarily to:",opts:[{en:"Speed up CPU clock rates",ar:"تسريع تردد المعالج",ok:false},{en:"Share insights clearly with stakeholders",ar:"مشاركة الرؤى بوضوح مع أصحاب المصلحة",ok:true},{en:"Bypass data cleaning steps",ar:"تخطي خطوات تنظيف البيانات",ok:false},{en:"Replace SQL queries",ar:"استبدال استعلامات SQL",ok:false}],qAr:"يساعد التواصل (Communication) علماء البيانات بشكل أساسي على:",hintAr:"لما تشوف \"Communication\" ← دور على \"Share insights\" + \"stakeholders\".",expAr:"أفضل نموذج ML لا يفيد إذا لم يستطع عالم البيانات شرح نتائجه ببساطة ووضوح لصناع القرار."},
+{id:11,lec:1,q:"Which language is primarily used for querying relational databases?",opts:[{en:"HTML",ar:"HTML",ok:false},{en:"SQL",ar:"SQL",ok:true},{en:"CSS",ar:"CSS",ok:false},{en:"Markdown",ar:"Markdown",ok:false}],qAr:"أي لغة تُستخدم بشكل أساسي للاستعلام من قواعد البيانات العلائقية؟",hintAr:"لما تشوف \"querying relational databases\" ← دور فوراً على \"SQL\".",expAr:"لغة SQL (Structured Query Language) هي اللغة القياسية للاستعلام عن البيانات وإدارتها في قواعد البيانات العلائقية."},
+{id:12,lec:1,q:"Which pair consists of business intelligence / visualization tools mentioned in Data Science?",opts:[{en:"Tableau and Power BI",ar:"Tableau و Power BI",ok:true},{en:"Notepad and Paint",ar:"المفكرة والرسام",ok:false},{en:"Git and SSH",ar:"Git و SSH",ok:false},{en:"BIOS and DOS",ar:"BIOS و DOS",ok:false}],qAr:"أي زوج يتكون من أدوات ذكاء الأعمال / تصور البيانات المذكورة؟",hintAr:"لما تشوف \"business intelligence / visualization\" ← دور على \"Tableau and Power BI\".",expAr:"Tableau و Power BI من أشهر أدوات BI لإنشاء لوحات معلومات تفاعلية وتقارير مرئية."},
+{id:13,lec:1,q:"Hadoop and Spark are primarily associated with:",opts:[{en:"Small text editing",ar:"تحرير النصوص الصغيرة",ok:false},{en:"Big data processing",ar:"معالجة البيانات الضخمة (Big Data)",ok:true},{en:"Image cropping",ar:"قص الصور",ok:false},{en:"Email filtering rules",ar:"قواعد فلترة الإيميل",ok:false}],qAr:"يرتبط كل من Hadoop و Spark بشكل أساسي بـ:",hintAr:"لما تشوف \"Hadoop and Spark\" ← دور على \"Big data\".",expAr:"Hadoop و Apache Spark إطارا عمل موزّعان لمعالجة وتحليل كميات ضخمة جداً من البيانات."},
+{id:14,lec:1,q:"Which programming languages are most commonly cited in the lecture for Data Science?",opts:[{en:"Python and R",ar:"Python و R",ok:true},{en:"PHP and HTML",ar:"PHP و HTML",ok:false},{en:"Assembly and Pascal",ar:"Assembly و Pascal",ok:false},{en:"COBOL and Fortran",ar:"COBOL و Fortran",ok:false}],qAr:"ما هما لغتا البرمجة الأكثر ذكراً في المحاضرة لعلم البيانات؟",hintAr:"لما تشوف \"programming languages\" في علم البيانات ← دور على \"Python and R\".",expAr:"Python و R هما اللغتان الأوسع استخداماً بفضل مكتباتهما القوية في الإحصاء والتحليل وتعلم الآلة."},
+{id:15,lec:1,q:"Data collected for the very first time directly from the source is known as:",opts:[{en:"Primary data",ar:"بيانات أولية",ok:true},{en:"Secondary data",ar:"بيانات ثانوية",ok:false},{en:"Tertiary data",ar:"بيانات ثالثية",ok:false},{en:"Metadata",ar:"بيانات وصفية",ok:false}],qAr:"البيانات التي تُجمع لأول مرة مباشرة من المصدر تُعرف بـ:",hintAr:"لما تشوف \"very first time\" ← دور على \"Primary data\".",expAr:"البيانات الأولية تُجمع خصيصاً للبحث الحالي لأول مرة مباشرة من مصدرها الأصلي."},
+{id:16,lec:1,q:"Research institute publications and journals are sources of:",opts:[{en:"Primary data",ar:"بيانات أولية",ok:false},{en:"Secondary data",ar:"بيانات ثانوية",ok:true},{en:"Sensor data",ar:"بيانات مستشعرات",ok:false},{en:"Transactional logs only",ar:"سجلات معاملات فقط",ok:false}],qAr:"منشورات المعاهد البحثية والمجلات العلمية هي مصادر لـ:",hintAr:"لما تشوف \"publications and journals\" ← دور على \"Secondary data\".",expAr:"المجلات والمنشورات جاهزة ومنشورة مسبقاً، لذلك تُعد مصدراً للبيانات الثانوية."},
+{id:17,lec:1,q:"Which Python library is specifically highlighted as a plotting tool in Lecture 1?",opts:[{en:"Matplotlib",ar:"Matplotlib",ok:true},{en:"Flask",ar:"Flask",ok:false},{en:"Django",ar:"Django",ok:false},{en:"Requests",ar:"Requests",ok:false}],qAr:"أي مكتبة Python تم إبرازها كأداة للرسم البياني في المحاضرة 1؟",hintAr:"لما تشوف \"plotting tool\" ← دور على \"Matplotlib\".",expAr:"Matplotlib هي المكتبة الأساسية في Python لرسم المخططات البيانية. بينما Flask و Django للويب."},
+{id:18,lec:1,q:"Which of the following best describes domain expertise?",opts:[{en:"Knowledge of the specific subject or industry being analyzed",ar:"معرفة الموضوع أو الصناعة المحددة التي يتم تحليلها",ok:true},{en:"Ability to register internet domain names",ar:"القدرة على تسجيل أسماء نطاقات الإنترنت",ok:false},{en:"Knowing how to assemble desktop computers",ar:"معرفة تجميع أجهزة الكمبيوتر المكتبية",ok:false},{en:"Writing CSS stylesheets",ar:"كتابة ملفات تنسيق CSS",ok:false}],qAr:"أي مما يلي يصف خبرة المجال (Domain Expertise) بأفضل شكل؟",hintAr:"لما تشوف \"domain expertise\" ← دور على \"specific subject or industry\".",expAr:"خبرة المجال تعني فهم طبيعة الصناعة (طب، بنوك، تسويق...) لطرح أسئلة منطقية وتفسير النتائج صح."},
+{id:19,lec:1,q:"Which activity directly falls under measuring performance and progress in data collection?",opts:[{en:"Tracking metrics over time against goals",ar:"تتبع المقاييس عبر الزمن مقارنة بالأهداف",ok:true},{en:"Randomly deleting rows",ar:"حذف الصفوف عشوائياً",ok:false},{en:"Ignoring trends",ar:"تجاهل الاتجاهات",ok:false},{en:"Avoiding documentation",ar:"تجنب التوثيق",ok:false}],qAr:"أي نشاط يندرج مباشرة تحت قياس الأداء والتقدم في جمع البيانات؟",hintAr:"لما تشوف \"measuring performance and progress\" ← دور على \"Tracking metrics\".",expAr:"قياس الأداء والتقدم يتم عبر تتبع المؤشرات (KPIs/metrics) بمرور الوقت ومقارنتها بالأهداف المطلوبة."},
+
+// Lec 2 (Q20-Q38)
+{id:20,lec:2,q:"Why is data cleaning considered a foundational step before EDA and modeling?",opts:[{en:"Raw data is often noisy, incomplete, and inconsistent",ar:"البيانات الخام غالباً ما تكون مليئة بالضوضاء وناقصة وغير متسقة",ok:true},{en:"Models only accept PDF files",ar:"النماذج تقبل ملفات PDF فقط",ok:false},{en:"It eliminates the need for statistics",ar:"تُلغي الحاجة إلى الإحصاء",ok:false},{en:"It reduces the number of columns to one",ar:"تقلل عدد الأعمدة إلى عمود واحد",ok:false}],qAr:"لماذا يُعتبر تنظيف البيانات خطوة تأسيسية قبل EDA والنمذجة؟",hintAr:"لما تشوف \"foundational step\" + \"Raw data\" ← دور على \"noisy, incomplete, and inconsistent\".",expAr:"البيانات الخام نادراً ما تكون جاهزة، وتحتوي أخطاء وقيم مفقودة وتكرارات تؤدي لنتائج خاطئة (Garbage In, Garbage Out)."},
+{id:21,lec:2,q:"What is the primary risk of duplicate records in a dataset?",opts:[{en:"They encrypt the dataset",ar:"تقوم بتشفير البيانات",ok:false},{en:"They overrepresent observations and skew outcomes",ar:"تُبالغ في تمثيل بعض المشاهدات وتشوّه النتائج",ok:true},{en:"They convert integers to strings",ar:"تحول الأرقام الصحيحة إلى نصوص",ok:false},{en:"They automatically delete missing values",ar:"تحذف القيم المفقودة تلقائياً",ok:false}],qAr:"ما هو الخطر الرئيسي للسجلات المكررة في مجموعة البيانات؟",hintAr:"لما تشوف \"duplicate records\" ← دور على \"overrepresent\" و \"skew outcomes\".",expAr:"التكرار يعطي وزناً مضاعفاً لنفس المعلومة، فيؤثر على المتوسطات ويزوّر قرار النموذج."},
+{id:22,lec:2,q:"What risk do incorrect data types (e.g., numbers stored as text) create?",opts:[{en:"They improve model accuracy",ar:"تحسّن دقة النموذج",ok:false},{en:"They cause calculation errors or analysis failures",ar:"تسبب أخطاء حسابية أو فشل في التحليل",ok:true},{en:"They remove outliers automatically",ar:"تزيل القيم الشاذة تلقائياً",ok:false},{en:"They compress memory usage",ar:"تضغط استخدام الذاكرة",ok:false}],qAr:"ما الخطر الذي تسببه أنواع البيانات الخاطئة (مثل أرقام مخزنة كنصوص)؟",hintAr:"لما تشوف \"incorrect data types\" ← دور على \"calculation errors\".",expAr:"إذا تم تخزين رقم كـ String، ستفشل عمليات الجمع أو حساب المتوسط أو ستعطي نتائج غير صحيحة."},
+{id:23,lec:2,q:"How can outliers negatively affect data analysis?",opts:[{en:"They distort statistical measures and model performance",ar:"تشوّه المقاييس الإحصائية وأداء النموذج",ok:true},{en:"They standardize date formats",ar:"توحّد تنسيق التواريخ",ok:false},{en:"They create perfect correlations",ar:"تُنشئ ارتباطات مثالية",ok:false},{en:"They eliminate missing values",ar:"تقضي على القيم المفقودة",ok:false}],qAr:"كيف يمكن للقيم الشاذة (Outliers) أن تؤثر سلباً على تحليل البيانات؟",hintAr:"لما تشوف \"outliers\" ← دور على \"distort statistical measures\".",expAr:"القيم الشاذة تسحب المتوسط (Mean) والانحراف المعياري بعيداً عن الواقع وتشتت النماذج الحساسة."},
+{id:24,lec:2,q:"What is the FIRST step in the 6-step Data Cleaning Process?",opts:[{en:"Profile and audit the dataset",ar:"فحص ومراجعة مجموعة البيانات (Profile and audit)",ok:true},{en:"Train a deep neural network",ar:"تدريب شبكة عصبية عميقة",ok:false},{en:"Deploy the model to production",ar:"نشر النموذج للإنتاج",ok:false},{en:"Validate and document the final report",ar:"التحقق وتوثيق التقرير النهائي",ok:false}],qAr:"ما هي الخطوة الأولى في عملية تنظيف البيانات ذات الـ 6 خطوات؟",hintAr:"لما تشوف \"FIRST step\" في التنظيف ← دور على \"Profile and audit\".",expAr:"قبل ما تصلح أي خطأ، لازم أولاً تفحص البيانات وتعرف أين المشاكل ونوعها وحجمها."},
+{id:25,lec:2,q:"What is the FINAL step in the 6-step Data Cleaning Process?",opts:[{en:"Profile and audit the dataset",ar:"فحص ومراجعة البيانات",ok:false},{en:"Remove irrelevant observations",ar:"إزالة المشاهدات غير ذات الصلة",ok:false},{en:"Validate and document the cleaned dataset",ar:"التحقق وتوثيق البيانات النظيفة",ok:true},{en:"Collect raw data again",ar:"جمع البيانات الخام من جديد",ok:false}],qAr:"ما هي الخطوة الأخيرة في عملية تنظيف البيانات ذات الـ 6 خطوات؟",hintAr:"لما تشوف \"FINAL step\" ← دور على \"Validate and document\".",expAr:"الخطوة السادسة هي التأكد من نجاح كل خطوات التنظيف وتوثيق القرارات التي اتخذتها."},
+{id:26,lec:2,q:"Which step comes directly after fixing structural and consistency errors?",opts:[{en:"Handle missing values with a clear policy",ar:"التعامل مع القيم المفقودة بسياسة واضحة",ok:true},{en:"Publish the dashboard",ar:"نشر لوحة المعلومات",ok:false},{en:"Run Kaggle competitions",ar:"تشغيل مسابقات Kaggle",ok:false},{en:"Delete the entire table",ar:"حذف الجدول بالكامل",ok:false}],qAr:"أي خطوة تأتي مباشرة بعد إصلاح الأخطاء الهيكلية وأخطاء الاتساق؟",hintAr:"لما تشوف \"after fixing structural\" (خطوة 3) ← دور على \"Handle missing values\" (خطوة 4).",expAr:"الترتيب: 1-Profile، 2-Remove irrelevant، 3-Fix structural، 4-Handle missing values، 5-Outliers، 6-Validate & document."},
+{id:27,lec:2,q:"Which of the following is a basic statistical imputation method for missing values?",opts:[{en:"Mean, median, or mode imputation",ar:"التعويض بالمتوسط أو الوسيط أو المنوال",ok:true},{en:"Duplicating random rows",ar:"تكرار صفوف عشوائية",ok:false},{en:"Sorting alphabetically",ar:"الترتيب الأبجدي",ok:false},{en:"Hashing the column",ar:"تشفير العمود",ok:false}],qAr:"أي مما يلي يُعد طريقة تعويض إحصائية أساسية للقيم المفقودة؟",hintAr:"لما تشوف \"basic statistical imputation\" ← دور على \"Mean, median, or mode\".",expAr:"أشهر الطرق الإحصائية البسيطة هي تعويض القيم المفقودة بالمتوسط (Mean) أو الوسيط (Median) للرقمي والمنوال (Mode) للفئوي."},
+{id:28,lec:2,q:"Which advanced method can be used to impute missing values?",opts:[{en:"Regression, k-nearest neighbors (KNN), or decision trees",ar:"الانحدار، أو أقرب جار (KNN)، أو أشجار القرار",ok:true},{en:"Changing font sizes",ar:"تغيير أحجام الخطوط",ok:false},{en:"Taking screenshots",ar:"التقاط لقطات شاشة",ok:false},{en:"Renaming the CSV file",ar:"إعادة تسمية ملف CSV",ok:false}],qAr:"أي طريقة متقدمة يمكن استخدامها لتعويض القيم المفقودة؟",hintAr:"لما تشوف \"advanced method\" + \"impute\" ← دور على \"Regression, KNN, decision trees\".",expAr:"الطرق المتقدمة تعتمد على نماذج ML لتوقع القيمة المفقودة بدقة أعلى من مجرد المتوسط البسيط."},
+{id:29,lec:2,q:"When is it generally appropriate to remove records with missing values?",opts:[{en:"When missingness is extensive or the record is unreliable",ar:"عندما يكون الفقدان كبيراً أو السجل غير موثوق",ok:true},{en:"Whenever a dataset has more than 10 rows",ar:"كلما كان بالبيانات أكثر من 10 صفوف",ok:false},{en:"Only on Mondays",ar:"يوم الإثنين فقط",ok:false},{en:"Never under any circumstances",ar:"مطلقاً تحت أي ظرف",ok:false}],qAr:"متى يكون من المناسب عموماً حذف السجلات التي بها قيم مفقودة؟",hintAr:"لما تشوف \"appropriate to remove\" ← دور على \"extensive\" أو \"unreliable\".",expAr:"نحذف السجل إذا كان يحتوي على نقص شديد يجعل تعويضه غير موثوق ولا يضيف قيمة للتحليل."},
+{id:30,lec:2,q:"In the lecture's sample cleaning table, how was a missing nan value in the Name column handled?",opts:[{en:"Replaced with 0",ar:"استُبدلت بالرقم 0",ok:false},{en:"Replaced with Unknown",ar:"استُبدلت بكلمة Unknown",ok:true},{en:"Replaced with the median number",ar:"استُبدلت بالوسيط العددي",ok:false},{en:"Left as an error message",ar:"تُركت كرسالة خطأ",ok:false}],qAr:"في جدول التنظيف النموذجي بالمحاضرة، كيف تم التعامل مع قيمة nan المفقودة في عمود Name؟",hintAr:"لما تشوف \"nan\" في عمود \"Name\" ← دور على \"Unknown\".",expAr:"عمود الاسم نصي، لذا لا يصلح تعويضه برقم 0 أو بالوسيط؛ الأفضل استبداله بـ Unknown."},
+{id:31,lec:2,q:"What formatting issue was emphasized for the Date column in Lecture 2?",opts:[{en:"Maintaining consistent formatting (extended to include timestamps)",ar:"الحفاظ على تنسيق موحد (يشمل الطوابع الزمنية timestamps)",ok:true},{en:"Converting dates into negative numbers",ar:"تحويل التواريخ لأرقام سالبة",ok:false},{en:"Removing the year from every row",ar:"حذف السنة من كل صف",ok:false},{en:"Writing months in random languages",ar:"كتابة الشهور بلغات عشوائية",ok:false}],qAr:"ما هي مشكلة التنسيق التي تم التأكيد عليها لعمود التاريخ (Date) في المحاضرة 2؟",hintAr:"لما تشوف \"Date column\" ← دور على \"consistent formatting\".",expAr:"توحيد صيغة التاريخ (بما فيها الوقت/timestamp) ضروري ليتمكن البرنامج من ترتيب التواريخ وحساب الفترات الزمنية."},
+{id:32,lec:2,q:"Removing observations and fields that do not contribute to the analysis is step:",opts:[{en:"1",ar:"1",ok:false},{en:"2",ar:"2",ok:true},{en:"5",ar:"5",ok:false},{en:"6",ar:"6",ok:false}],qAr:"حذف المشاهدات والحقول التي لا تساهم في التحليل هو الخطوة رقم:",hintAr:"لما تشوف \"Removing observations and fields\" ← تذكر الخطوة 2 (بعد الفحص).",expAr:"الخطوة 1 هي Profile & Audit، ثم تأتي الخطوة 2 لإزالة البيانات المكررة وغير المهمة."},
+{id:33,lec:2,q:"Which cleaning action improves model interpretability and accuracy?",opts:[{en:"Detecting and correcting errors in raw data",ar:"اكتشاف وتصحيح الأخطاء في البيانات الخام",ok:true},{en:"Adding random noise to labels",ar:"إضافة ضوضاء عشوائية للـ labels",ok:false},{en:"Keeping duplicate entries",ar:"الاحتفاظ بالمدخلات المكررة",ok:false},{en:"Mixing text and numeric units in one column",ar:"خلط النصوص والوحدات الرقمية في عمود واحد",ok:false}],qAr:"أي إجراء تنظيف يحسّن قابلية تفسير النموذج ودقته؟",hintAr:"لما تشوف \"improves model interpretability\" ← دور على \"Detecting and correcting errors\".",expAr:"تصحيح الأخطاء في البيانات الخام يمنح النموذج إشارات نظيفة ودقيقة ويسهّل فهم نتائجه."},
+{id:34,lec:2,q:"Fixing typos, capitalization mismatches, and inconsistent units belongs to:",opts:[{en:"Fixing structural and consistency errors",ar:"إصلاح الأخطاء الهيكلية وأخطاء الاتساق",ok:true},{en:"Model deployment",ar:"نشر النموذج",ok:false},{en:"Reinforcement learning",ar:"التعلم المعزز",ok:false},{en:"Web scraping",ar:"استخراج البيانات من الويب",ok:false}],qAr:"تصحيح الأخطاء الإملائية واختلاف الأحرف الكبيرة/الصغيرة والوحدات غير المتسقة ينتمي إلى:",hintAr:"لما تشوف \"typos, capitalization, inconsistent units\" ← دور على \"structural and consistency\".",expAr:"كل هذه المشاكل تخص توحيد شكل البيانات واتساقها (مثل تحويل kg و lb لوحدة واحدة)."},
+{id:35,lec:2,q:"Detecting and managing outliers is which step in the 6-step Data Cleaning Process?",opts:[{en:"Step 1",ar:"الخطوة 1",ok:false},{en:"Step 3",ar:"الخطوة 3",ok:false},{en:"Step 5",ar:"الخطوة 5",ok:true},{en:"Step 6",ar:"الخطوة 6",ok:false}],qAr:"اكتشاف وإدارة القيم الشاذة هي أي خطوة في عملية التنظيف ذات الـ 6 خطوات؟",hintAr:"لما تشوف \"outliers\" + \"which step\" ← تذكر الخطوة قبل الأخيرة (Step 5).",expAr:"الخطوة 5 هي إدارة القيم الشاذة، تليها الخطوة 6 والأخيرة وهي التحقق والتوثيق."},
+{id:36,lec:2,q:"Which missing-value imputation method is least sensitive to extreme outliers in numerical data?",opts:[{en:"Median",ar:"الوسيط (Median)",ok:true},{en:"Mean",ar:"المتوسط (Mean)",ok:false},{en:"Maximum",ar:"القيمة العظمى",ok:false},{en:"Sum",ar:"المجموع",ok:false}],qAr:"أي طريقة لتعويض القيم المفقودة هي الأقل تأثراً بالقيم الشاذة المتطرفة في البيانات الرقمية؟",hintAr:"لما تشوف \"least sensitive to extreme outliers\" ← دور فوراً على \"Median\".",expAr:"الوسيط (Median) يعتمد على القيمة في المنتصف فقط، لذا لا يتأثر كثيراً بوجود رقم ضخم جداً أو صغير جداً مقارنة بالـ Mean."},
+{id:37,lec:2,q:"For categorical columns with missing values, the most common simple imputation is:",opts:[{en:"Mode (most frequent category)",ar:"المنوال (الفئة الأكثر تكراراً)",ok:true},{en:"Mean",ar:"المتوسط",ok:false},{en:"Variance",ar:"التباين",ok:false},{en:"Standard deviation",ar:"الانحراف المعياري",ok:false}],qAr:"للأعمدة الفئوية (Categorical) التي بها قيم مفقودة، الطريقة البسيطة الأكثر شيوعاً هي:",hintAr:"لما تشوف \"categorical\" + \"imputation\" ← دور على \"Mode\".",expAr:"النصوص والفئات لا يمكن حساب متوسطها، لذا نستخدم القيمة الأكثر تكراراً (Mode)."},
+{id:38,lec:2,q:"Why should you document the cleaned dataset at the end of cleaning?",opts:[{en:"For reproducibility and transparency of cleaning decisions",ar:"لضمان قابلية التكرار والشفافية لقرارات التنظيف",ok:true},{en:"To make the file size larger",ar:"لتكبير حجم الملف",ok:false},{en:"To hide missing values",ar:"لإخفاء القيم المفقودة",ok:false},{en:"To prevent others from reading it",ar:"لمنع الآخرين من قراءته",ok:false}],qAr:"لماذا يجب عليك توثيق مجموعة البيانات النظيفة في نهاية التنظيف؟",hintAr:"لما تشوف \"document\" ← دور على \"reproducibility and transparency\".",expAr:"التوثيق يسمح لزملائك ولنفسك مستقبلاً بفهم كيف تم تنظيف البيانات وإعادة تنفيذ نفس الخطوات بدقة."},
+
+// Lec 3 (Q39-Q53)
+{id:39,lec:3,q:"In supervised learning, what is a feature?",opts:[{en:"An input property used to make predictions",ar:"خاصية مدخلة تُستخدم لعمل التنبؤات",ok:true},{en:"The final predicted output value",ar:"قيمة المخرج النهائية المتوقعة",ok:false},{en:"The programming language used",ar:"لغة البرمجة المستخدمة",ok:false},{en:"The dataset license",ar:"رخصة مجموعة البيانات",ok:false}],qAr:"في التعلم المُشرَف، ما هي الميزة (Feature)؟",hintAr:"لما تشوف \"feature\" ← دور على \"input\" (مدخل).",expAr:"الـ Feature هي أي متغير مدخل (مثل مساحة البيت أو عدد الغرف) يستخدمه النموذج للتوقع."},
+{id:40,lec:3,q:"Which of the following is another name for a feature?",opts:[{en:"Target variable",ar:"المتغير الهدف",ok:false},{en:"Dependent variable",ar:"المتغير التابع",ok:false},{en:"Independent variable / predictor",ar:"متغير مستقل / مُتنبئ (Independent variable / predictor)",ok:true},{en:"Label",ar:"التسمية / الهدف",ok:false}],qAr:"أي مما يلي يُعد اسماً آخر للميزة (Feature)؟",hintAr:"لما تشوف \"another name for a feature\" ← دور على \"Independent variable / predictor\".",expAr:"المدخلات (X) تُسمى Features أو Independent variables أو Predictors، بينما المخرج (Y) يُسمى Label أو Target أو Dependent variable."},
+{id:41,lec:3,q:"In supervised learning, what is a label?",opts:[{en:"The output/target the model is trained to predict",ar:"المخرج أو الهدف الذي يُدرّب النموذج على التنبؤ به",ok:true},{en:"A missing value indicator",ar:"مؤشر قيمة مفقودة",ok:false},{en:"A chart legend",ar:"مفتاح الرسم البياني",ok:false},{en:"An input attribute only",ar:"خاصية مدخلة فقط",ok:false}],qAr:"في التعلم المُشرَف، ما هي التسمية (Label)؟",hintAr:"لما تشوف \"label\" ← دور على \"output/target\".",expAr:"الـ Label هي الإجابة الصحيحة أو الهدف الذي نريد من النموذج أن يتعلم التنبؤ به."},
+{id:42,lec:3,q:"Which term is synonymous with label?",opts:[{en:"Predictor",ar:"مُتنبئ",ok:false},{en:"Attribute",ar:"خاصية",ok:false},{en:"Dependent variable / target",ar:"متغير تابع / هدف (Dependent variable / target)",ok:true},{en:"Feature",ar:"ميزة",ok:false}],qAr:"أي مصطلح مرادف لـ label؟",hintAr:"لما تشوف \"synonymous with label\" ← دور على \"Dependent variable / target\".",expAr:"الـ Label يعتمد على المدخلات، لذلك يُسمى Dependent variable أو Target."},
+{id:43,lec:3,q:"Predicting whether an email is spam or ham is a:",opts:[{en:"Regression task",ar:"مهمة انحدار",ok:false},{en:"Classification task",ar:"مهمة تصنيف (Classification)",ok:true},{en:"Clustering task",ar:"مهمة تجميع",ok:false},{en:"Dimensionality reduction task",ar:"تقليل الأبعاد",ok:false}],qAr:"التنبؤ بما إذا كان البريد الإلكتروني spam أو ham هي:",hintAr:"لما تشوف فئتين زي \"spam or ham\" ← دور على \"Classification\".",expAr:"طالما المخرج فئات منفصلة (نعم/لا، spam/ham)، فالمهمة هي Classification."},
+{id:44,lec:3,q:"Predicting the price of a house is a:",opts:[{en:"Classification task",ar:"مهمة تصنيف",ok:false},{en:"Regression task",ar:"مهمة انحدار (Regression)",ok:true},{en:"Association rule task",ar:"قواعد ارتباط",ok:false},{en:"Anomaly detection task",ar:"كشف شذوذ",ok:false}],qAr:"التنبؤ بسعر منزل هي:",hintAr:"لما تشوف رقم مستمر زي \"price\" ← دور على \"Regression\".",expAr:"سعر المنزل قيمة رقمية مستمرة، لذا تُعد مهمة Regression."},
+{id:45,lec:3,q:"Classification models predict:",opts:[{en:"Discrete categories or classes",ar:"فئات أو أصناف منفصلة",ok:true},{en:"Continuous numeric quantities",ar:"كميات رقمية مستمرة",ok:false},{en:"Unlabeled clusters only",ar:"عناقيد غير معلمة فقط",ok:false},{en:"Random numbers",ar:"أرقام عشوائية",ok:false}],qAr:"نماذج التصنيف (Classification) تتنبأ بـ:",hintAr:"لما تشوف \"Classification\" ← دور على \"Discrete categories\".",expAr:"التصنيف يخرج فئات محددة منفصلة مثل (ناجح/راسب، قطة/كلب)."},
+{id:46,lec:3,q:"Regression models predict:",opts:[{en:"Continuous numeric values",ar:"قيماً رقمية مستمرة",ok:true},{en:"Binary yes/no labels only",ar:"تسميات ثنائية فقط",ok:false},{en:"Text paragraphs",ar:"فقرات نصية",ok:false},{en:"Folder names",ar:"أسماء مجلدات",ok:false}],qAr:"نماذج الانحدار (Regression) تتنبأ بـ:",hintAr:"لما تشوف \"Regression\" ← دور على \"Continuous numeric\".",expAr:"الانحدار يتنبأ برقم مستمر مثل السعر أو درجة الحرارة أو الدرجة."},
+{id:47,lec:3,q:"In the house-price table (Size, Beds, Baths, Zip, Price), which column is the label?",opts:[{en:"Size",ar:"المساحة",ok:false},{en:"Beds",ar:"غرف النوم",ok:false},{en:"Zip",ar:"الرمز البريدي",ok:false},{en:"Price",ar:"السعر (Price)",ok:true}],qAr:"في جدول أسعار المنازل، أي عمود هو الـ label؟",hintAr:"العمود اللي عايزين نتوقعه في جدول المنازل ← \"Price\".",expAr:"المساحة والغرف والحمامات والرمز البريدي كلها مدخلات (Features)، أما السعر فهو الهدف (Label)."},
+{id:48,lec:3,q:"In the same house-price table, Size, Beds, Baths, and Zip are:",opts:[{en:"Labels",ar:"تسميات",ok:false},{en:"Features",ar:"ميزات / مدخلات (Features)",ok:true},{en:"Metrics",ar:"مقاييس",ok:false},{en:"Hyperparameters",ar:"معاملات فائقة",ok:false}],qAr:"في نفس جدول أسعار المنازل، المساحة والغرف والحمامات والرمز البريدي هي:",hintAr:"كل الأعمدة المدخلة اللي بنبني عليها التوقع ← \"Features\".",expAr:"هذه الأعمدة تُستخدم كمدخلات لتقدير سعر المنزل، فهي Features."},
+{id:49,lec:3,q:"Where do you go on Kaggle to find downloadable datasets?",opts:[{en:"The Datasets tab",ar:"تبويب Datasets",ok:true},{en:"The Billing tab",ar:"تبويب الفواتير",ok:false},{en:"The Password tab",ar:"تبويب كلمة المرور",ok:false},{en:"The Logout button",ar:"زر تسجيل الخروج",ok:false}],qAr:"أين تذهب في موقع Kaggle للعثور على مجموعات البيانات القابلة للتحميل؟",hintAr:"لما تشوف \"Kaggle\" + \"downloadable datasets\" ← دور على \"Datasets tab\".",expAr:"تبويب Datasets في Kaggle يجمع كل مجموعات البيانات المتاحة للبحث والتحميل."},
+{id:50,lec:3,q:"What information does a dataset's Data Card on Kaggle provide?",opts:[{en:"Description, column info, and usage details",ar:"الوصف ومعلومات الأعمدة وتفاصيل الاستخدام",ok:true},{en:"Your credit card history",ar:"سجل بطاقتك الائتمانية",ok:false},{en:"Operating system drivers",ar:"تعريفات نظام التشغيل",ok:false},{en:"Private emails",ar:"إيميلات خاصة",ok:false}],qAr:"ما المعلومات التي توفرها بطاقة البيانات (Data Card) في Kaggle؟",hintAr:"لما تشوف \"Data Card\" ← دور على \"Description, column info\".",expAr:"الـ Data Card توضح محتوى البيانات وشرح الأعمدة والمصدر والرخصة."},
+{id:51,lec:3,q:"On Kaggle, the Code tab of a dataset lets you view:",opts:[{en:"Public notebooks exploring that dataset",ar:"الدفاتر (Notebooks) العامة التي تستكشف هذه البيانات",ok:true},{en:"Kaggle's private source code",ar:"الكود المصدري الخاص بـ Kaggle",ok:false},{en:"Printer settings",ar:"إعدادات الطابعة",ok:false},{en:"Router logs",ar:"سجلات الراوتر",ok:false}],qAr:"في Kaggle، تبويب Code الخاص بمجموعة بيانات يتيح لك رؤية:",hintAr:"لما تشوف \"Code tab\" على Kaggle ← دور على \"Public notebooks\".",expAr:"تبويب Code يعرض أكواد وتجارب المجتمع (Notebooks) المنشورة على نفس الداتا."},
+{id:52,lec:3,q:"Predicting a student's exact exam score (0–100) is an example of:",opts:[{en:"Regression",ar:"انحدار (Regression)",ok:true},{en:"Binary classification",ar:"تصنيف ثنائي",ok:false},{en:"Clustering",ar:"تجميع",ok:false},{en:"Association rules",ar:"قواعد ارتباط",ok:false}],qAr:"التنبؤ بدرجة الطالب الدقيقة في الامتحان (0–100) هو مثال على:",hintAr:"لما تشوف \"exact exam score (0–100)\" (رقم) ← \"Regression\".",expAr:"الدرجة من 0 إلى 100 قيمة عددية مستمرة، لذلك هي Regression."},
+{id:53,lec:3,q:"Predicting whether a student will Pass or Fail is an example of:",opts:[{en:"Classification",ar:"تصنيف (Classification)",ok:true},{en:"Regression",ar:"انحدار",ok:false},{en:"PCA",ar:"PCA",ok:false},{en:"Imputation",ar:"تعويض",ok:false}],qAr:"التنبؤ بما إذا كان الطالب سينجح أو يرسب هو مثال على:",hintAr:"لما تشوف \"Pass or Fail\" (فئتين) ← \"Classification\".",expAr:"ناجح/راسب فئتان منفصلتان، لذلك فهي مهمة Classification."},
+
+// Lec 4 (Q54-Q72)
+{id:54,lec:4,q:"How are AI, Machine Learning, and Deep Learning related?",opts:[{en:"DL is a subset of ML, and ML is a subset of AI",ar:"التعلم العميق جزء من تعلم الآلة، وتعلم الآلة جزء من الذكاء الاصطناعي",ok:true},{en:"AI is a subset of DL",ar:"الذكاء الاصطناعي جزء من التعلم العميق",ok:false},{en:"ML and AI are completely unrelated",ar:"لا علاقة بينهما",ok:false},{en:"DL does not use neural networks",ar:"DL لا يستخدم الشبكات العصبية",ok:false}],qAr:"كيف يرتبط الذكاء الاصطناعي وتعلم الآلة والتعلم العميق؟",hintAr:"الترتيب من الأصغر للأكبر: DL ⊂ ML ⊂ AI.",expAr:"AI هو المظلة الكبرى، بداخله ML، وبداخل ML يوجد Deep Learning."},
+{id:55,lec:4,q:"Deep Learning specifically relies on:",opts:[{en:"Artificial neural networks",ar:"الشبكات العصبية الاصطناعية",ok:true},{en:"Manual Excel formulas only",ar:"معادلات إكسيل اليدوية فقط",ok:false},{en:"Bar charts",ar:"الأعمدة البيانية",ok:false},{en:"Paper surveys",ar:"الاستبيانات الورقية",ok:false}],qAr:"يعتمد التعلم العميق (Deep Learning) بشكل خاص على:",hintAr:"لما تشوف \"Deep Learning\" ← دور فوراً على \"neural networks\".",expAr:"الـ Deep Learning يعتمد على شبكات عصبية اصطناعية متعددة الطبقات."},
+{id:56,lec:4,q:"Traditional programming follows which flow?",opts:[{en:"Input + Equation (rules) → Output",ar:"المدخلات + القواعد → المخرجات",ok:true},{en:"Input + Output → Equation",ar:"المدخلات + المخرجات → المعادلة",ok:false},{en:"Output + Output → Input",ar:"المخرجات + المخرجات → المدخلات",ok:false},{en:"Random guess → Output",ar:"تخمين عشوائي → مخرجات",ok:false}],qAr:"البرمجة التقليدية تتبع أي مسار؟",hintAr:"برمجة تقليدية = إنت تكتب القاعدة: Input + Equation → Output.",expAr:"في البرمجة التقليدية نكتب القواعد يدوياً ونعطي البيانات لنحصل على المخرجات."},
+{id:57,lec:4,q:"Machine Learning follows which flow?",opts:[{en:"Input + Equation → Output",ar:"المدخلات + القواعد → المخرجات",ok:false},{en:"Input + Output → Equation (learned model)",ar:"المدخلات + المخرجات → المعادلة (النموذج المتعلم)",ok:true},{en:"Rules + Manual edits → Data",ar:"قواعد + تعديلات يدوية → بيانات",ok:false},{en:"Equation only → Labels",ar:"معادلة فقط → تسميات",ok:false}],qAr:"تعلم الآلة (ML) يتبع أي مسار؟",hintAr:"تعلم الآلة = هو يطلع القاعدة: Input + Output → Equation.",expAr:"نعطي النموذج المدخلات والإجابات الصحيحة، وهو يستنتج القاعدة أو المعادلة."},
+{id:58,lec:4,q:"In Tom Mitchell's (1997) definition, what do T, P, and E stand for?",opts:[{en:"Task, Performance measure, Experience",ar:"المهمة (Task)، مقياس الأداء (Performance)، الخبرة (Experience)",ok:true},{en:"Table, Python, Error",ar:"جدول، بايثون، خطأ",ok:false},{en:"Time, Price, Entropy",ar:"وقت، سعر، إنتروبيا",ok:false},{en:"Tree, Precision, Encoding",ar:"شجرة، دقة، ترميز",ok:false}],qAr:"في تعريف توم ميتشل (1997)، إلى ماذا ترمز T و P و E؟",hintAr:"T=Task, P=Performance, E=Experience.",expAr:"يتعلم البرنامج من الخبرة (E) لتحسين أدائه (P) في أداء مهمة معينة (T)."},
+{id:59,lec:4,q:"Why is an ML spam filter preferred over a rule-based filter when spammers write \"For U\" instead of \"4U\"?",opts:[{en:"It automatically adapts to shifting patterns from updated data",ar:"يتكيّف تلقائياً مع تغيّر الأنماط من البيانات المحدّثة",ok:true},{en:"It requires manually writing more rules every day",ar:"يتطلب كتابة قواعد يدوياً كل يوم",ok:false},{en:"It ignores all incoming emails",ar:"يتجاهل كل الإيميلات",ok:false},{en:"It deletes the inbox",ar:"يحذف صندوق الوارد",ok:false}],qAr:"لماذا يُفضّل فلتر السبام المبني على ML عن القواعد الثابتة عند تغيير \"4U\" إلى \"For U\"؟",hintAr:"لما تشوف \"For U\" / \"4U\" ← دور على \"automatically adapts\".",expAr:"مرسلو السبام يغيرون الكلمات باستمرار؛ الـ ML يتعلم الأنماط الجديدة تلقائياً عند تحديث البيانات."},
+{id:60,lec:4,q:"Which of the following is NOT one of the four main ML paradigms?",opts:[{en:"Supervised learning",ar:"التعلم المُشرَف",ok:false},{en:"Unsupervised learning",ar:"التعلم غير المُشرَف",ok:false},{en:"Semi-supervised learning",ar:"التعلم شبه المُشرَف",ok:false},{en:"Manual-rule learning",ar:"التعلم بالقواعد اليدوية",ok:true}],qAr:"أي مما يلي ليس من أنماط تعلم الآلة الأربعة الرئيسية؟",hintAr:"الأنماط 4 فقط: Supervised, Unsupervised, Semi-supervised, Reinforcement.",expAr:"Manual-rule learning ليس من أنماط الـ ML أصلاً، بل هو برمجة تقليدية."},
+{id:61,lec:4,q:"Supervised learning requires:",opts:[{en:"Labeled training data (inputs with known outputs)",ar:"بيانات تدريب مُعلّمة (مدخلات مع مخرجات معروفة)",ok:true},{en:"Completely unlabeled data only",ar:"بيانات غير معلمة بالكامل",ok:false},{en:"No data at all",ar:"بدون أي بيانات",ok:false},{en:"Only image files",ar:"ملفات صور فقط",ok:false}],qAr:"يتطلب التعلم المُشرَف:",hintAr:"لما تشوف \"Supervised\" ← دور فوراً على \"Labeled\".",expAr:"يُسمى مُشرَفاً لأننا نزوّده بأمثلة محلولة (مُعلّمة) ليتعلم منها."},
+{id:62,lec:4,q:"Which algorithm is an example of Supervised Learning?",opts:[{en:"K-Means",ar:"K-Means",ok:false},{en:"PCA",ar:"PCA",ok:false},{en:"Decision Tree / Random Forest",ar:"شجرة القرار / الغابة العشوائية",ok:true},{en:"Apriori",ar:"Apriori",ok:false}],qAr:"أي خوارزمية تُعد مثالاً على التعلم المُشرَف؟",hintAr:"K-Means و PCA و Apriori كلها غير مُشرَفة ← الإجابة Decision Tree / Random Forest.",expAr:"أشجار القرار والغابات العشوائية تُستخدم في التصنيف والانحدار (Supervised Learning)."},
+{id:63,lec:4,q:"K-Means, DBSCAN, and HCA are algorithms used for:",opts:[{en:"Clustering (Unsupervised learning)",ar:"التجميع / Clustering (تعلم غير مُشرَف)",ok:true},{en:"Regression",ar:"الانحدار",ok:false},{en:"Classification",ar:"التصنيف",ok:false},{en:"Missing-value printing",ar:"طباعة القيم المفقودة",ok:false}],qAr:"تُستخدم خوارزميات K-Means و DBSCAN و HCA من أجل:",hintAr:"لما تشوف \"K-Means, DBSCAN, HCA\" ← دور على \"Clustering\".",expAr:"كلها خوارزميات تجميع (Clustering) تقسم البيانات غير المعلمة لمجموعات متشابهة."},
+{id:64,lec:4,q:"One-class SVM and Isolation Forest are commonly used for:",opts:[{en:"Anomaly detection",ar:"اكتشاف الشذوذ (Anomaly detection)",ok:true},{en:"Linear regression",ar:"الانحدار الخطي",ok:false},{en:"Data collection surveys",ar:"استطلاعات جمع البيانات",ok:false},{en:"Pie chart creation",ar:"رسم مخطط دائري",ok:false}],qAr:"يُستخدم One-class SVM و Isolation Forest عادةً من أجل:",hintAr:"لما تشوف \"Isolation Forest\" ← دور على \"Anomaly detection\".",expAr:"عزل القيم الغريبة أو الاحتيالية يُسمى Anomaly detection."},
+{id:65,lec:4,q:"PCA and t-SNE are techniques for:",opts:[{en:"Dimensionality reduction",ar:"تقليل الأبعاد (Dimensionality reduction)",ok:true},{en:"Binary classification",ar:"تصنيف ثنائي",ok:false},{en:"SQL joining",ar:"دمج SQL",ok:false},{en:"Date parsing",ar:"تحليل التواريخ",ok:false}],qAr:"تُعد PCA و t-SNE تقنيتين من أجل:",hintAr:"لما تشوف \"PCA and t-SNE\" ← دور على \"Dimensionality reduction\".",expAr:"تُستخدمان لضغط عدد كبير من الأعمدة لأبعاد أقل مع الحفاظ على معظم المعلومات."},
+{id:66,lec:4,q:"Apriori and Eclat are algorithms for:",opts:[{en:"Association rule learning",ar:"تعلم قواعد الارتباط (Association rule)",ok:true},{en:"Linear regression",ar:"الانحدار الخطي",ok:false},{en:"Reinforcement learning",ar:"التعلم المعزز",ok:false},{en:"Image classification",ar:"تصنيف الصور",ok:false}],qAr:"خوارزميات Apriori و Eclat مخصصة لـ:",hintAr:"لما تشوف \"Apriori and Eclat\" ← دور على \"Association rule\".",expAr:"مثل تحليل سلة المشتريات: من يشتري الخبز غالباً يشتري الزبدة."},
+{id:67,lec:4,q:"Semi-supervised learning works with:",opts:[{en:"A small amount of labeled data and a large amount of unlabeled data",ar:"كمية صغيرة من البيانات المعلمة وكمية كبيرة من غير المعلمة",ok:true},{en:"100% labeled data only",ar:"100% بيانات معلمة",ok:false},{en:"Rewards and penalties only",ar:"مكافآت وعقوبات فقط",ok:false},{en:"Zero data",ar:"صفر بيانات",ok:false}],qAr:"يعمل التعلم شبه المُشرَف (Semi-supervised) مع:",hintAr:"شبه مُشرَف = شوية صغيرين labeled + كتير unlabeled.",expAr:"يستفيد من القليل المُعلّم لتوجيه التعلم على الكمية الكبيرة غير المعلمة."},
+{id:68,lec:4,q:"Google Photos grouping faces with minimal user labels is a classic example of:",opts:[{en:"Semi-supervised learning",ar:"التعلم شبه المُشرَف",ok:true},{en:"Linear regression",ar:"الانحدار الخطي",ok:false},{en:"Traditional programming",ar:"البرمجة التقليدية",ok:false},{en:"Association rules",ar:"قواعد الارتباط",ok:false}],qAr:"تجميع Google Photos للوجوه بأقل قدر من التسميات مثال كلاسيكي على:",hintAr:"لما تشوف \"Google Photos\" ← \"Semi-supervised\".",expAr:"أنت تسمّي شخصاً في صورة أو صورتين، والنظام يتعرف على باقي آلاف الصور تلقائياً."},
+{id:69,lec:4,q:"In Reinforcement Learning, the learner is called an:",opts:[{en:"Agent",ar:"الوكيل (Agent)",ok:true},{en:"Enumerator",ar:"جامع بيانات",ok:false},{en:"Respondent",ar:"مستجيب",ok:false},{en:"Column",ar:"عمود",ok:false}],qAr:"في التعلم المعزز، يُسمى المتعلّم:",hintAr:"لما تشوف \"Reinforcement\" + \"learner\" ← \"Agent\".",expAr:"الـ Agent يتفاعل مع البيئة (Environment) ويتخذ قرارات لزيادة المكافأة."},
+{id:70,lec:4,q:"In Reinforcement Learning, what is a policy?",opts:[{en:"The strategy that defines what action an agent takes to maximize reward",ar:"الاستراتيجية التي تحدد الإجراء الذي يتخذه الوكيل لتعظيم المكافأة",ok:true},{en:"The CSV file header",ar:"رأس ملف CSV",ok:false},{en:"A copyright license",ar:"رخصة حقوق نشر",ok:false},{en:"The number of rows in a table",ar:"عدد الصفوف في جدول",ok:false}],qAr:"في التعلم المعزز، ما هي السياسة (Policy)؟",hintAr:"لما تشوف \"policy\" ← دور على \"strategy\" و \"maximize reward\".",expAr:"السياسة هي عقل الوكيل الذي يحدد أفضل فعل في كل حالة."},
+{id:71,lec:4,q:"An agent in Reinforcement Learning receives feedback from the environment as:",opts:[{en:"Rewards and penalties",ar:"مكافآت وعقوبات (Rewards and penalties)",ok:true},{en:"Excel charts",ar:"رسوم إكسيل",ok:false},{en:"PDF annotations",ar:"ملاحظات PDF",ok:false},{en:"SQL schemas",ar:"مخططات SQL",ok:false}],qAr:"يتلقى الوكيل في التعلم المعزز تغذية راجعة من البيئة على شكل:",hintAr:"لما تشوف \"feedback\" في RL ← \"Rewards and penalties\".",expAr:"يتعلم الـ Agent بالتجربة والخطأ عن طريق المكافآت عند الصواب والعقوبات عند الخطأ."},
+{id:72,lec:4,q:"Which of the following is a supervised learning algorithm?",opts:[{en:"Support Vector Machine (SVM)",ar:"آلة المتجهات الداعمة (SVM)",ok:true},{en:"K-Means",ar:"K-Means",ok:false},{en:"Apriori",ar:"Apriori",ok:false},{en:"Isolation Forest",ar:"Isolation Forest",ok:false}],qAr:"أي مما يلي خوارزمية تعلم مُشرَف؟",hintAr:"البقية غير مُشرَفة ← الإجابة \"SVM\".",expAr:"الـ SVM خوارزمية شهيرة جداً للتصنيف (ويمكن استخدامها للانحدار) في التعلم المُشرَف."},
+
+// Lec 5 (Q73-Q88)
+{id:73,lec:5,q:"Which Python library is commonly imported as <code>pd</code> for tabular data?",opts:[{en:"NumPy",ar:"NumPy",ok:false},{en:"Pandas",ar:"Pandas",ok:true},{en:"Matplotlib",ar:"Matplotlib",ok:false},{en:"Seaborn",ar:"Seaborn",ok:false}],qAr:"أي مكتبة Python تُستورد عادةً باسم pd للبيانات الجدولية؟",hintAr:"لما تشوف \"pd\" ← \"Pandas\".",expAr:"الاختصار القياسي هو <code>import pandas as pd</code>."},
+{id:74,lec:5,q:"Which Python library is commonly imported as <code>np</code> for numerical computing?",opts:[{en:"NumPy",ar:"NumPy",ok:true},{en:"Pandas",ar:"Pandas",ok:false},{en:"Scikit-learn",ar:"Scikit-learn",ok:false},{en:"SciPy",ar:"SciPy",ok:false}],qAr:"أي مكتبة Python تُستورد عادةً باسم np للحسابات الرقمية؟",hintAr:"لما تشوف \"np\" ← \"NumPy\".",expAr:"الاختصار القياسي هو <code>import numpy as np</code>."},
+{id:75,lec:5,q:"Which import alias is standard for Matplotlib's pyplot module?",opts:[{en:"import matplotlib.pyplot as plt",ar:"import matplotlib.pyplot as plt",ok:true},{en:"import matplotlib.pyplot as pd",ar:"import matplotlib.pyplot as pd",ok:false},{en:"import matplotlib.pyplot as np",ar:"import matplotlib.pyplot as np",ok:false},{en:"import matplotlib.pyplot as sns",ar:"import matplotlib.pyplot as sns",ok:false}],qAr:"ما هو الاسم المستعار القياسي لوحدة pyplot في Matplotlib؟",hintAr:"pyplot ← \"plt\".",expAr:"الاستيراد القياسي في كل مشاريع البيانات هو <code>import matplotlib.pyplot as plt</code>."},
+{id:76,lec:5,q:"What does <code>df.info()</code> display?",opts:[{en:"Schema, column data types, and non-null counts",ar:"الهيكل وأنواع بيانات الأعمدة وعدد القيم غير الفارغة",ok:true},{en:"Only the last 5 rows",ar:"آخر 5 صفوف فقط",ok:false},{en:"A scatter plot",ar:"مخطط انتشار",ok:false},{en:"The correlation heatmap",ar:"خريطة حرارة الارتباط",ok:false}],qAr:"ماذا يعرض الأمر <code>df.info()</code>؟",hintAr:"لما تشوف \"info()\" ← دور على \"data types, and non-null counts\".",expAr:"يعطي نظرة شاملة على أسماء الأعمدة، أنواعها (int, float, object)، وعدد القيم الموجودة."},
+{id:77,lec:5,q:"Which Pandas method checks for duplicate rows in a DataFrame?",opts:[{en:"df.duplicated()",ar:"df.duplicated()",ok:true},{en:"df.describe()",ar:"df.describe()",ok:false},{en:"df.info()",ar:"df.info()",ok:false},{en:"df.head()",ar:"df.head()",ok:false}],qAr:"أي دالة في Pandas تفحص الصفوف المكررة في DataFrame؟",hintAr:"duplicate rows ← \"df.duplicated()\".",expAr:"تُرجع سلسلة True/False لكل صف توضح إن كان مكرراً أم لا."},
+{id:78,lec:5,q:"What does <code>df.isnull().values.any()</code> return?",opts:[{en:"A boolean indicating whether any missing value exists in the DataFrame",ar:"قيمة منطقية (True/False) تشير لوجود أي قيمة مفقودة في الجدول",ok:true},{en:"The mean of every column",ar:"متوسط كل عمود",ok:false},{en:"The list of column names",ar:"قائمة أسماء الأعمدة",ok:false},{en:"A cleaned DataFrame",ar:"جدول نظيف",ok:false}],qAr:"ماذا يُرجع الأمر <code>df.isnull().values.any()</code>؟",hintAr:"وجود \".any()\" يعني إجابة بنعم أو لا (boolean).",expAr:"يُرجع True إذا وجدت قيمة مفقودة واحدة على الأقل في كامل الـ DataFrame، وFalse إذا لم توجد."},
+{id:79,lec:5,q:"What does the <code>.T</code> in <code>df.describe().T</code> do?",opts:[{en:"Transposes the summary table (swaps rows and columns)",ar:"يقلب الجدول (يبدّل الصفوف والأعمدة)",ok:true},{en:"Truncates the dataset to 10 rows",ar:"يقص البيانات لـ 10 صفوف",ok:false},{en:"Trains a tree model",ar:"يدرب شجرة قرار",ok:false},{en:"Tests for normality",ar:"يختبر التوزيع الطبيعي",ok:false}],qAr:"ماذا يفعل الرمز <code>.T</code> في <code>df.describe().T</code>؟",hintAr:".T اختصار Transpose ← \"swaps rows and columns\".",expAr:"يجعل قراءة جدول الإحصائيات أسهل خاصة عندما يكون عدد الأعمدة كبيراً."},
+{id:80,lec:5,q:"Which statistics are included in <code>df.describe()</code> for numeric columns?",opts:[{en:"Count, mean, std, min, quartiles (25%, 50%, 75%), max",ar:"العدد، المتوسط، الانحراف المعياري، الأصغر، الربيعيات (25%, 50%, 75%)، الأكبر",ok:true},{en:"Only column names",ar:"أسماء الأعمدة فقط",ok:false},{en:"Only duplicate counts",ar:"عدد المكررات فقط",ok:false},{en:"Only ROC AUC scores",ar:"درجات ROC AUC فقط",ok:false}],qAr:"ما الإحصائيات التي يعرضها <code>df.describe()</code> للأعمدة الرقمية؟",hintAr:"الأشهر في الإحصاء الوصفي: Count, mean, std, min, quartiles, max.",expAr:"هذه هي الخمس/الثماني إحصائيات الأساسية لفهم توزيع كل عمود رقمي سريعاً."},
+{id:81,lec:5,q:"How do you fill missing values in the age column using its mean in Pandas?",opts:[{en:"df['age'] = df['age'].fillna(df['age'].mean())",ar:"df['age'] = df['age'].fillna(df['age'].mean())",ok:true},{en:"df['age'] = df['age'].dropna(mean)",ar:"df['age'] = df['age'].dropna(mean)",ok:false},{en:"df['age'] = df['age'].fill(0)",ar:"df['age'] = df['age'].fill(0)",ok:false},{en:"df.mean('age')",ar:"df.mean('age')",ok:false}],qAr:"كيف تملأ القيم المفقودة في عمود age باستخدام متوسطه في Pandas؟",hintAr:"الدالة الصحيحة للملء هي <code>fillna()</code> ومعاها <code>.mean()</code>.",expAr:"دالة <code>fillna()</code> تعوض القيم الفارغة، ونمرر لها متوسط العمود نفسه."},
+{id:82,lec:5,q:"Inside a Kaggle notebook, input datasets are typically located in:",opts:[{en:"/kaggle/input/...",ar:"/kaggle/input/...",ok:true},{en:"C:\\Windows\\System32",ar:"C:\\Windows\\System32",ok:false},{en:"/etc/passwd",ar:"/etc/passwd",ok:false},{en:"/usr/bin/data",ar:"/usr/bin/data",ok:false}],qAr:"داخل دفتر Kaggle، توجد ملفات البيانات المدخلة عادةً في المسار:",hintAr:"المسار القياسي في Kaggle هو <code>/kaggle/input/...</code>.",expAr:"بيئة Kaggle تضع كل الملفات المرفقة بالمسابقة أو الدفتر داخل المجلد <code>/kaggle/input/</code>."},
+{id:83,lec:5,q:"Which Pandas function reads a comma-separated values (CSV) file into a DataFrame?",opts:[{en:"pd.read_csv()",ar:"pd.read_csv()",ok:true},{en:"pd.load_table()",ar:"pd.load_table()",ok:false},{en:"pd.open_csv()",ar:"pd.open_csv()",ok:false},{en:"pd.import_csv()",ar:"pd.import_csv()",ok:false}],qAr:"أي دالة في Pandas تقرأ ملف CSV وتحوله لـ DataFrame؟",hintAr:"قراءة CSV ← <code>pd.read_csv()</code>.",expAr:"الدالة الرسمية في Pandas لقراءة ملفات CSV هي <code>pd.read_csv()</code>."},
+{id:84,lec:5,q:"The <code>/kaggle/input/...</code> directory in a Kaggle notebook is:",opts:[{en:"Read-only",ar:"للقراءة فقط (Read-only)",ok:true},{en:"Automatically deleted every second",ar:"يُحذف كل ثانية",ok:false},{en:"Writable for saving plots",ar:"قابل للكتابة لحفظ الرسوم",ok:false},{en:"Used only for PDFs",ar:"يستخدم لـ PDF فقط",ok:false}],qAr:"مجلد <code>/kaggle/input/...</code> في Kaggle يكون:",hintAr:"input في Kaggle لا يمكن تعديله ← \"Read-only\".",expAr:"للحفظ والكتابة نستخدم <code>/kaggle/working/</code>، أما <code>input</code> فهو للقراءة فقط."},
+{id:85,lec:5,q:"Which method quickly displays the first 5 rows of a DataFrame?",opts:[{en:"df.head()",ar:"df.head()",ok:true},{en:"df.tail()",ar:"df.tail()",ok:false},{en:"df.info()",ar:"df.info()",ok:false},{en:"df.shape",ar:"df.shape",ok:false}],qAr:"أي دالة تعرض أول 5 صفوف من الـ DataFrame بسرعة؟",hintAr:"أول 5 صفوف ← \"head()\".",expAr:"<code>df.head()</code> يعرض البداية (5 افتراضياً)، بينما <code>df.tail()</code> يعرض النهاية."},
+{id:86,lec:5,q:"What does <code>df.shape</code> return?",opts:[{en:"A tuple of (number of rows, number of columns)",ar:"زوج مرتب (عدد الصفوف، عدد الأعمدة)",ok:true},{en:"The file size in bytes",ar:"حجم الملف بالبايت",ok:false},{en:"The data types of columns",ar:"أنواع الأعمدة",ok:false},{en:"The number of missing values",ar:"عدد القيم المفقودة",ok:false}],qAr:"ماذا يُرجع <code>df.shape</code>؟",hintAr:"shape = الأبعاد ← \"(rows, columns)\".",expAr:"يُرجع tuple يوضح حجم الجدول، مثلاً (400, 10) أي 400 صف و10 أعمدة."},
+{id:87,lec:5,q:"What does <code>df.isnull().sum()</code> show?",opts:[{en:"The count of missing values in each column",ar:"عدد القيم المفقودة في كل عمود",ok:true},{en:"The sum of all numbers in the table",ar:"مجموع كل الأرقام في الجدول",ok:false},{en:"The number of duplicate rows",ar:"عدد الصفوف المكررة",ok:false},{en:"The mean of each column",ar:"متوسط كل عمود",ok:false}],qAr:"ماذا يُظهر الأمر <code>df.isnull().sum()</code>؟",hintAr:"isnull + sum ← عدد المفقود في كل عمود.",expAr:"يحسب مجموع القيم الفارغة (NaN) داخل كل عمود على حدة."},
+{id:88,lec:5,q:"To remove duplicate rows from a DataFrame in Pandas, you use:",opts:[{en:"df.drop_duplicates()",ar:"df.drop_duplicates()",ok:true},{en:"df.remove_nulls()",ar:"df.remove_nulls()",ok:false},{en:"df.delete_rows()",ar:"df.delete_rows()",ok:false},{en:"df.unique()",ar:"df.unique()",ok:false}],qAr:"لإزالة الصفوف المكررة من DataFrame في Pandas نستخدم:",hintAr:"remove duplicate ← \"drop_duplicates()\".",expAr:"الدالة المخصصة لحذف التكرار في Pandas هي <code>df.drop_duplicates()</code>."},
+
+// Lec 6 (Q89-Q103)
+{id:89,lec:6,q:"What is a histogram used to display?",opts:[{en:"The distribution of numerical data grouped into bins showing frequencies",ar:"توزيع البيانات الرقمية مقسّمة إلى فئات (bins) تُظهر التكرارات",ok:true},{en:"The correlation matrix between 10 variables",ar:"مصفوفة الارتباط",ok:false},{en:"A decision tree's branches",ar:"فروع شجرة القرار",ok:false},{en:"Only text categories",ar:"فئات نصية فقط",ok:false}],qAr:"فيمَ يُستخدم المدرج التكراري (Histogram)؟",hintAr:"لما تشوف \"histogram\" ← دور على \"distribution\" + \"bins\".",expAr:"الـ Histogram يوضح كيف تتوزع قيم متغير رقمي واحد وتكرار كل نطاق."},
+{id:90,lec:6,q:"A scatter plot is best used for visualizing:",opts:[{en:"The relationship between two numeric variables",ar:"العلاقة بين متغيرين رقميين",ok:true},{en:"A single column's text values",ar:"قيم نصية لعمود واحد",ok:false},{en:"Exact SQL query execution plans",ar:"خطط تنفيذ SQL",ok:false},{en:"File folder hierarchies",ar:"تسلسل المجلدات",ok:false}],qAr:"مخطط الانتشار (Scatter plot) هو الأنسب لتصور:",hintAr:"لما تشوف \"scatter plot\" ← دور على \"relationship between two numeric\".",expAr:"النقاط في الـ Scatter plot تكشف إن كانت العلاقة طردية أو عكسية أو غير خطية."},
+{id:91,lec:6,q:"In a scatter plot, which variable is typically placed on the x-axis?",opts:[{en:"Independent variable",ar:"المتغير المستقل (Independent variable)",ok:true},{en:"Dependent variable",ar:"المتغير التابع",ok:false},{en:"Error residual only",ar:"الخطأ فقط",ok:false},{en:"Confusion matrix count",ar:"أعداد مصفوفة الالتباس",ok:false}],qAr:"في مخطط الانتشار، أي متغير يُوضع عادةً على المحور الأفقي x؟",hintAr:"المحور x ← دائماً \"Independent variable\".",expAr:"المتغير المستقل (السبب/المدخل) على المحور x، والمتغير التابع (النتيجة) على المحور y."},
+{id:92,lec:6,q:"In <code>sns.heatmap(df.corr(), annot=True, fmt='.2f')</code>, what does <code>annot=True</code> do?",opts:[{en:"Prints the numeric correlation values inside each cell",ar:"يطبع القيم الرقمية للارتباط داخل كل خلية",ok:true},{en:"Hides the color bar",ar:"يخفي شريط الألوان",ok:false},{en:"Sorts the rows alphabetically",ar:"يرتب الصفوف أبجدياً",ok:false},{en:"Deletes missing values",ar:"يحذف القيم المفقودة",ok:false}],qAr:"في دالة heatmap، ماذا يفعل المعامل <code>annot=True</code>؟",hintAr:"annot = annotation (توضيح) ← يكتب الأرقام داخل الخلايا.",expAr:"يجعل الأرقام واضحة ومكتوبة داخل كل مربع بدلاً من الاعتماد على اللون فقط."},
+{id:93,lec:6,q:"In <code>sns.heatmap(..., fmt='.2f')</code>, what does <code>fmt='.2f'</code> specify?",opts:[{en:"Format numbers to two decimal places",ar:"تنسيق الأرقام لمنزلتين عشريتين",ok:true},{en:"Use font size 2",ar:"استخدام خط بحجم 2",ok:false},{en:"Draw 2 figures",ar:"رسم شكلين",ok:false},{en:"Filter out values below 2",ar:"تصفية القيم أقل من 2",ok:false}],qAr:"في دالة heatmap، ماذا يحدد <code>fmt='.2f'</code>؟",hintAr:".2f تعني رقمين بعد العلامة العشرية (two decimal places).",expAr:"اختصار format لطباعة الأرقام العشرية بدقة رقمين مثل 0.85."},
+{id:94,lec:6,q:"What does <code>df.corr()</code> compute?",opts:[{en:"Pairwise correlation coefficients between numeric columns",ar:"معاملات الارتباط الزوجية بين الأعمدة الرقمية",ok:true},{en:"The number of rows",ar:"عدد الصفوف",ok:false},{en:"The mode of text columns",ar:"المنوال للأعمدة النصية",ok:false},{en:"The median absolute error",ar:"متوسط الخطأ المطلق",ok:false}],qAr:"ماذا يحسب الأمر <code>df.corr()</code>؟",hintAr:"corr اختصار correlation ← \"Pairwise correlation coefficients\".",expAr:"ينشئ مصفوفة ارتباط بين -1 و +1 لكل زوج من الأعمدة الرقمية."},
+{id:95,lec:6,q:"How does a violin plot differ from a box plot?",opts:[{en:"It adds mirrored density estimates to show distribution nuances",ar:"يضيف منحنى كثافة متماثل لإظهار تفاصيل التوزيع",ok:true},{en:"It only works for 2D maps",ar:"يعمل للخرائط فقط",ok:false},{en:"It never shows any distribution shape",ar:"لا يظهر شكل التوزيع أبداً",ok:false},{en:"It displays text labels instead of shapes",ar:"يعرض نصوصاً فقط",ok:false}],qAr:"كيف يختلف Violin plot عن Box plot؟",hintAr:"Violin plot شكله زي الكمان لأنه يضيف \"density estimates\".",expAr:"يمزج بين الـ Box plot ومنحنى الكثافة (KDE) فيكشف القمم المتعددة."},
+{id:96,lec:6,q:"Which advantage does a box plot have over a violin plot?",opts:[{en:"It more clearly highlights outliers and is more widely familiar",ar:"يبرز القيم الشاذة بوضوح أكبر وأكثر شيوعاً وألفةً",ok:true},{en:"It shows kernel density curves",ar:"يظهر منحنيات الكثافة",ok:false},{en:"It replaces histograms entirely",ar:"يستبدل الهيستوجرام تماماً",ok:false},{en:"It only accepts categorical data",ar:"يقبل البيانات الفئوية فقط",ok:false}],qAr:"ما الميزة التي يمتلكها Box plot على Violin plot؟",hintAr:"Box plot ← \"highlights outliers\" بوضوح.",expAr:"الـ Box plot أبسط في القراءة ويظهر نقاط الـ Outliers بشكل منفصل وواضح جداً."},
+{id:97,lec:6,q:"The <code>cmap='Pastel2'</code> argument in Seaborn's heatmap controls the:",opts:[{en:"Color palette used to shade the cells",ar:"لوحة الألوان المستخدمة لتظليل الخلايا",ok:true},{en:"Axis title font",ar:"خط عنوان المحور",ok:false},{en:"Image file format",ar:"صيغة الصورة",ok:false},{en:"Number of bins",ar:"عدد الفئات",ok:false}],qAr:"المعامل <code>cmap='Pastel2'</code> في heatmap يتحكم في:",hintAr:"cmap = Color Map ← \"Color palette\".",expAr:"يحدد تدرج الألوان المستخدم لتمثيل قيم الخلايا."},
+{id:98,lec:6,q:"What does the <code>linewidth=2</code> argument in <code>sns.heatmap()</code> control?",opts:[{en:"Width of the dividing lines between heatmap cells",ar:"سمك الخطوط الفاصلة بين خلايا الخريطة الحرارية",ok:true},{en:"Height of the figure in inches",ar:"ارتفاع الشكل بالبوصة",ok:false},{en:"Thickness of text characters",ar:"سُمك الحروف",ok:false},{en:"Number of decimal places",ar:"عدد المنازل العشرية",ok:false}],qAr:"في ماذا يتحكم المعامل <code>linewidth=2</code> في heatmap؟",hintAr:"linewidth ← عرض الخطوط الفاصلة بين الخلايا.",expAr:"يضيف فاصلاً واضحاً بين المربعات ليكون الشكل أجمل وأسهل في القراءة."},
+{id:99,lec:6,q:"A correlation coefficient of +1.0 indicates:",opts:[{en:"A perfect positive linear relationship",ar:"علاقة خطية طردية (موجبة) مثالية",ok:true},{en:"No linear relationship",ar:"لا توجد علاقة خطية",ok:false},{en:"A perfect negative linear relationship",ar:"علاقة عكسية مثالية",ok:false},{en:"An invalid calculation",ar:"حساب غير صالح",ok:false}],qAr:"معامل ارتباط +1.0 يدل على:",hintAr:"+1.0 ← \"perfect positive\".",expAr:"كلما زاد المتغير الأول زاد الثاني بنفس النسبة الخطية تماماً."},
+{id:100,lec:6,q:"A correlation coefficient of 0.0 indicates:",opts:[{en:"No linear relationship between the two variables",ar:"لا توجد علاقة خطية بين المتغيرين",ok:true},{en:"A perfect positive linear relationship",ar:"علاقة طردية مثالية",ok:false},{en:"A perfect negative linear relationship",ar:"علاقة عكسية مثالية",ok:false},{en:"Identical duplicate columns",ar:"أعمدة متطابقة مكررة",ok:false}],qAr:"معامل ارتباط 0.0 يدل على:",hintAr:"0.0 ← \"No linear relationship\".",expAr:"لا يوجد ارتباط خطي بين المتغيرين (لكن قد توجد علاقة غير خطية)."},
+{id:101,lec:6,q:"Which plot is most suitable for spotting skewness and multiple peaks (modes) in a single numeric variable?",opts:[{en:"Histogram or violin plot",ar:"المدرج التكراري (Histogram) أو مخطط الكمان (Violin plot)",ok:true},{en:"Confusion matrix",ar:"مصفوفة الالتباس",ok:false},{en:"ROC curve",ar:"منحنى ROC",ok:false},{en:"Correlation matrix",ar:"مصفوفة الارتباط",ok:false}],qAr:"أي مخطط هو الأنسب لاكتشاف الالتواء (skewness) والقمم المتعددة في متغير رقمي واحد؟",hintAr:"skewness + peaks ← \"Histogram or violin plot\".",expAr:"كلاهما يعرض شكل التوزيع الكامل بوضوح، مما يظهر الالتواء أو وجود أكثر من قمة."},
+{id:102,lec:6,q:"In a box plot, the horizontal line inside the box typically represents the:",opts:[{en:"Median (50th percentile)",ar:"الوسيط (Median / المئين الخمسين)",ok:true},{en:"Minimum value",ar:"أقل قيمة",ok:false},{en:"Standard deviation",ar:"الانحراف المعياري",ok:false},{en:"Count of rows",ar:"عدد الصفوف",ok:false}],qAr:"في مخطط الصندوق (Box plot)، يمثل الخط الأفقي داخل الصندوق:",hintAr:"الخط في منتصف الـ Box ← \"Median (50th percentile)\".",expAr:"يقسم البيانات إلى نصفين متساويين (50% أقل و50% أعلى)."},
+{id:103,lec:6,q:"Seaborn (<code>sns</code>) is built on top of which visualization library?",opts:[{en:"Matplotlib",ar:"Matplotlib",ok:true},{en:"TensorFlow",ar:"TensorFlow",ok:false},{en:"SQLite",ar:"SQLite",ok:false},{en:"Scikit-learn",ar:"Scikit-learn",ok:false}],qAr:"تم بناء مكتبة Seaborn فوق أي مكتبة رسوم بيانية؟",hintAr:"Seaborn مبنية فوق ← \"Matplotlib\".",expAr:"Seaborn تعطي واجهة أسهل وألواناً أجمل لكنها تعتمد داخلياً على Matplotlib."},
+
+// Lec 7-8 (Q104-Q126)
+{id:104,lec:7,q:"In multiple linear regression <code>y = β₀ + β₁x₁ + … + βₙxₙ + ε</code>, what is <code>β₀</code>?",opts:[{en:"The intercept (baseline value when all inputs are 0)",ar:"الجزء المقطوع / الثابت (Intercept عند تصفير المدخلات)",ok:true},{en:"The residual error term",ar:"حد الخطأ",ok:false},{en:"The R² score",ar:"درجة R²",ok:false},{en:"The number of features",ar:"عدد الميزات",ok:false}],qAr:"في الانحدار الخطي المتعدد، ما هو <code>β₀</code>؟",hintAr:"β₀ ← \"intercept\".",expAr:"هي القيمة الابتدائية لـ y عندما تكون جميع قيم x مساوية للصفر."},
+{id:105,lec:7,q:"What do <code>β₁ … βₙ</code> represent in linear regression?",opts:[{en:"Feature weights / slopes",ar:"أوزان الميزات / الميول (weights / slopes)",ok:true},{en:"Missing values",ar:"القيم المفقودة",ok:false},{en:"Tree depths",ar:"أعماق الأشجار",ok:false},{en:"Class probabilities",ar:"احتمالات الفئات",ok:false}],qAr:"ماذا تمثل <code>β₁ … βₙ</code> في الانحدار الخطي؟",hintAr:"β₁ … βₙ ← \"weights / slopes\".",expAr:"تحدد مقدار تغيّر y لكل زيادة بمقدار وحدة واحدة في x المقابلة."},
+{id:106,lec:7,q:"What does <code>ε</code> represent in the linear regression equation?",opts:[{en:"Residual / error term",ar:"الباقي / حد الخطأ (Residual / error term)",ok:true},{en:"Intercept",ar:"الجزء المقطوع",ok:false},{en:"Feature count",ar:"عدد الميزات",ok:false},{en:"Correlation coefficient",ar:"معامل الارتباط",ok:false}],qAr:"ماذا يمثل الرمز <code>ε</code> في معادلة الانحدار الخطي؟",hintAr:"ε (epsilon) ← \"error term / residual\".",expAr:"الفرق غير المفسّر بين القيمة الحقيقية والقيمة المتوقعة بالخط المستقيم."},
+{id:107,lec:7,q:"What does Ordinary Least Squares (OLS) minimize?",opts:[{en:"The sum of squared residuals (MSE loss)",ar:"مجموع مربعات البواقي (الأخطاء)",ok:true},{en:"The sum of feature names",ar:"مجموع أسماء الميزات",ok:false},{en:"The number of observations",ar:"عدد المشاهدات",ok:false},{en:"The R² score",ar:"درجة R²",ok:false}],qAr:"ما الذي تقوم طريقة المربعات الصغرى العادية (OLS) بتقليله؟",hintAr:"Least Squares = أقل مربعات ← \"sum of squared residuals\".",expAr:"تختار أفضل خط مستقيم يجعل مجموع مربعات الأخطاء أقل ما يمكن."},
+{id:108,lec:7,q:"Why are residuals squared in OLS?",opts:[{en:"To penalize large errors and prevent positive/negative errors from canceling out",ar:"لمعاقبة الأخطاء الكبيرة ومنع الأخطاء الموجبة والسالبة من إلغاء بعضها",ok:true},{en:"To turn regression into classification",ar:"لتحويل الانحدار لتصنيف",ok:false},{en:"To reduce the intercept to zero",ar:"لتصفير الثابت",ok:false},{en:"To ignore outliers completely",ar:"لتجاهل القيم الشاذة",ok:false}],qAr:"لماذا يتم تربيع الأخطاء (residuals) في OLS؟",hintAr:"التربيع ← يمنع الموجب والسالب من إلغاء بعضهما + يعاقب الأخطاء الكبيرة.",expAr:"لو جمعنا الأخطاء بدون تربيع، قد يساوي +5 و -5 صفراً فنعتقد أن النموذج مثالي وهو ليس كذلك."},
+{id:109,lec:7,q:"What is the correct formula for the coefficient of determination <code>R²</code>?",opts:[{en:"R² = 1 − (SSᵣₑₛ / SSₜₒₜ)",ar:"R² = 1 − (SSᵣₑₛ / SSₜₒₜ)",ok:true},{en:"R² = SSᵣₑₛ / SSₜₒₜ",ar:"R² = SSᵣₑₛ / SSₜₒₜ",ok:false},{en:"R² = 1 + (SSᵣₑₛ / SSₜₒₜ)",ar:"R² = 1 + (SSᵣₑₛ / SSₜₒₜ)",ok:false},{en:"R² = TP / (TP + FP)",ar:"R² = TP / (TP + FP)",ok:false}],qAr:"ما هي المعادلة الصحيحة لمعامل التحديد <code>R²</code>؟",hintAr:"تذكر دائماً: 1 ناقص (خطأ النموذج ÷ الخطأ الكلي).",expAr:"كلما قل خطأ النموذج SSᵣₑₛ اقترب الكسر من 0 واقتربت R² من 1."},
+{id:110,lec:7,q:"An <code>R²</code> score of 1.0 means:",opts:[{en:"Ideal fit (100% of variance explained)",ar:"ملاءمة مثالية (تفسير 100% من التباين)",ok:true},{en:"Model is no better than predicting the mean",ar:"النموذج ليس أفضل من المتوسط",ok:false},{en:"Model is worse than the mean baseline",ar:"النموذج أسوأ من المتوسط",ok:false},{en:"All features are constant",ar:"كل الميزات ثابتة",ok:false}],qAr:"قيمة <code>R² = 1.0</code> تعني:",hintAr:"1.0 = 100% ← \"Ideal fit\".",expAr:"النموذج يشرح كل التباين في البيانات بدون أي خطأ."},
+{id:111,lec:7,q:"An <code>R²</code> score of 0.0 means:",opts:[{en:"The model performs no better than simply predicting the mean",ar:"أداء النموذج ليس أفضل من مجرد توقع المتوسط",ok:true},{en:"100% accuracy",ar:"دقة 100%",ok:false},{en:"Zero residual error",ar:"صفر خطأ",ok:false},{en:"Perfect correlation",ar:"ارتباط مثالي",ok:false}],qAr:"قيمة <code>R² = 0.0</code> تعني:",hintAr:"0.0 ← \"no better than... predicting the mean\".",expAr:"في هذه الحالة SSᵣₑₛ = SSₜₒₜ فيكون الناتج 1 − 1 = 0."},
+{id:112,lec:7,q:"An <code>R²</code> score less than 0.0 indicates:",opts:[{en:"The model performs worse than a horizontal mean baseline",ar:"أداء النموذج أسوأ من خط المتوسط الأفقي",ok:true},{en:"A flawless fit",ar:"ملاءمة مثالية",ok:false},{en:"A binary classification task",ar:"تصنيف ثنائي",ok:false},{en:"Zero variance in features",ar:"صفر تباين",ok:false}],qAr:"قيمة <code>R²</code> أقل من 0.0 تشير إلى:",hintAr:"أقل من 0 ← \"worse than a horizontal mean baseline\".",expAr:"يعني أن خطأ النموذج أكبر حتى من مجرد تخمين المتوسط في كل مرة."},
+{id:113,lec:7,q:"What does <code>VarianceThreshold(threshold=0.0)</code> remove?",opts:[{en:"Constant / zero-variance features",ar:"الميزات الثابتة ذات التباين الصفري",ok:true},{en:"The target label",ar:"الهدف",ok:false},{en:"All negative numbers",ar:"الأرقام السالبة",ok:false},{en:"Half of the rows",ar:"نصف الصفوف",ok:false}],qAr:"ماذا يحذف الأمر <code>VarianceThreshold(threshold=0.0)</code>؟",hintAr:"threshold=0.0 ← يحذف الأعمدة الثابتة (zero-variance).",expAr:"العمود الذي له نفس القيمة في كل الصفوف تباينه صفر ولا يساعد النموذج أبداً."},
+{id:114,lec:7,q:"What does <code>SelectKBest(score_func=f_classif, k=5)</code> do?",opts:[{en:"Keeps the top 5 features based on the ANOVA F-test",ar:"يحتفظ بأفضل 5 ميزات بناءً على اختبار ANOVA F-test",ok:true},{en:"Trains 5 separate decision trees",ar:"يدرب 5 أشجار قرار",ok:false},{en:"Drops 5 random rows",ar:"يحذف 5 صفوف عشوائياً",ok:false},{en:"Computes 5 quartiles",ar:"يحسب 5 ربيعيات",ok:false}],qAr:"ماذا يفعل الأمر <code>SelectKBest(score_func=f_classif, k=5)</code>؟",hintAr:"k=5 + f_classif ← أفضل 5 ميزات بـ ANOVA F-test.",expAr:"يقيّم كل ميزة إحصائياً باستخدام ANOVA F-test ويختار أعلى 5 ميزات."},
+{id:115,lec:7,q:"On a Predicted vs. Actual plot with the diagonal line <code>y = x</code>, a point at (Predicted=80, Actual=55) is an:",opts:[{en:"Overprediction",ar:"توقع مبالغ فيه (Overprediction)",ok:true},{en:"Underprediction",ar:"توقع أقل من الواقع",ok:false},{en:"Exact match",ar:"تطابق تام",ok:false},{en:"True negative",ar:"سلبي صحيح",ok:false}],qAr:"على مخطط المتوقع مقابل الحقيقي، النقطة (Predicted=80, Actual=55) هي:",hintAr:"المتوقع (80) أكبر من الحقيقي (55) ← \"Overprediction\".",expAr:"توقع النموذج رقماً أعلى من الواقع الفعلي."},
+{id:116,lec:7,q:"On a Predicted vs. Actual plot, a point lying directly on the diagonal line <code>y = x</code> represents:",opts:[{en:"Zero prediction error (Predicted = Actual)",ar:"خطأ تنبؤ صفري (المتوقع = الحقيقي)",ok:true},{en:"Maximum error",ar:"أقصى خطأ",ok:false},{en:"A missing value",ar:"قيمة مفقودة",ok:false},{en:"Overfitting",ar:"تخصيص زائد",ok:false}],qAr:"النقطة التي تقع مباشرة على الخط القطري <code>y = x</code> تمثل:",hintAr:"y = x ← \"Zero prediction error\".",expAr:"لأن القيمة المتوقعة ساوت القيمة الحقيقية تماماً."},
+{id:117,lec:7,q:"On the same plot, a point at (Predicted=40, Actual=70) is an:",opts:[{en:"Underprediction",ar:"توقع أقل من الواقع (Underprediction)",ok:true},{en:"Overprediction",ar:"توقع مبالغ فيه",ok:false},{en:"Exact prediction",ar:"توقع دقيق",ok:false},{en:"False positive",ar:"إيجابي كاذب",ok:false}],qAr:"في نفس المخطط، النقطة (Predicted=40, Actual=70) هي:",hintAr:"المتوقع (40) أقل من الحقيقي (70) ← \"Underprediction\".",expAr:"توقع النموذج رقماً أقل من القيمة الحقيقية."},
+{id:118,lec:7,q:"In <code>R²</code>, what does <code>SSᵣₑₛ</code> stand for?",opts:[{en:"Sum of squared residuals",ar:"مجموع مربعات البواقي (الأخطاء)",ok:true},{en:"Sum of selected rows",ar:"مجموع الصفوف المختارة",ok:false},{en:"Standard score of regression",ar:"الدرجة القياسية",ok:false},{en:"Sample size ratio",ar:"نسبة حجم العينة",ok:false}],qAr:"في معادلة <code>R²</code>، إلى ماذا يرمز <code>SSᵣₑₛ</code>؟",hintAr:"res = residuals ← \"Sum of squared residuals\".",expAr:"يقيس حجم الخطأ المتبقي بعد تدريب النموذج."},
+{id:119,lec:7,q:"In <code>R²</code>, what does <code>SSₜₒₜ</code> stand for?",opts:[{en:"Total sum of squares (variance around the mean)",ar:"مجموع المربعات الكلي (التباين حول المتوسط)",ok:true},{en:"Total sample size",ar:"حجم العينة الكلي",ok:false},{en:"Test set threshold",ar:"عتبة الاختبار",ok:false},{en:"Sum of tree nodes",ar:"مجموع عقد الشجرة",ok:false}],qAr:"في معادلة <code>R²</code>، إلى ماذا يرمز <code>SSₜₒₜ</code>؟",hintAr:"tot = total ← \"Total sum of squares\".",expAr:"يقيس إجمالي التشتت حول متوسط القيم الحقيقية."},
+{id:120,lec:7,q:"If a feature has identical values in every single row, its variance is:",opts:[{en:"0.0",ar:"0.0",ok:true},{en:"1.0",ar:"1.0",ok:false},{en:"100.0",ar:"100.0",ok:false},{en:"Undefined",ar:"غير معرّف",ok:false}],qAr:"إذا كانت لميزة نفس القيمة المتطابقة في كل صف، فإن تباينها (variance) يساوي:",hintAr:"كل القيم متطابقة ← لا يوجد تشتت ← \"0.0\".",expAr:"التباين يقيس التشتت، وطالما لا يوجد اختلاف فالتباين يساوي صفراً."},
+{id:121,lec:7,q:"Linear regression is primarily used for:",opts:[{en:"Predicting continuous numerical outputs",ar:"التنبؤ بمخرجات رقمية مستمرة",ok:true},{en:"Clustering unlabeled documents",ar:"تجميع المستندات",ok:false},{en:"Mining association rules",ar:"استخراج قواعد الارتباط",ok:false},{en:"Learning game policies",ar:"تعلم سياسات الألعاب",ok:false}],qAr:"يُستخدم الانحدار الخطي بشكل أساسي لـ:",hintAr:"Linear regression ← \"continuous numerical\".",expAr:"هو النموذج الأساسي لتوقع أرقام مستمرة مثل الأسعار والدرجات."},
+{id:122,lec:7,q:"What is the purpose of feature selection?",opts:[{en:"To keep relevant informative features and remove redundant/uninformative ones",ar:"الاحتفاظ بالميزات المفيدة وإزالة المكررة أو غير المفيدة",ok:true},{en:"To increase dataset noise",ar:"زيادة الضوضاء",ok:false},{en:"To remove the target label",ar:"حذف الهدف",ok:false},{en:"To duplicate constant columns",ar:"تكرار الأعمدة الثابتة",ok:false}],qAr:"ما هو الغرض من اختيار الميزات (Feature selection)؟",hintAr:"keep relevant + remove redundant.",expAr:"يجعل النموذج أسرع وأبسط وأقل عرضة للـ Overfitting."},
+{id:123,lec:7,q:"In simple linear regression <code>y = β₀ + β₁x</code>, how many input features are there?",opts:[{en:"1",ar:"1",ok:true},{en:"2",ar:"2",ok:false},{en:"5",ar:"5",ok:false},{en:"Unlimited",ar:"غير محدود",ok:false}],qAr:"في الانحدار الخطي البسيط <code>y = β₀ + β₁x</code>، كم عدد الميزات المدخلة؟",hintAr:"simple = متغير واحد فقط (x).",expAr:"يوجد مدخل واحد فقط x، بعكس المتعدد الذي يحتوي x₁ … xₙ."},
+{id:124,lec:7,q:"A positive slope <code>β₁ &gt; 0</code> indicates that as <code>x</code> increases, predicted <code>y</code>:",opts:[{en:"Increases",ar:"يزداد",ok:true},{en:"Decreases",ar:"ينقص",ok:false},{en:"Remains constant",ar:"يبقى ثابتاً",ok:false},{en:"Becomes zero",ar:"يصبح صفراً",ok:false}],qAr:"الميل الموجب <code>β₁ &gt; 0</code> يدل على أنه كلما زادت <code>x</code>، فإن <code>y</code> المتوقعة:",hintAr:"ميل موجب ← علاقة طردية ← \"Increases\".",expAr:"العلاقة طردية: زيادة المدخل تزيد المخرج المتوقع."},
+{id:125,lec:7,q:"A residual is calculated as:",opts:[{en:"Actual value minus Predicted value",ar:"القيمة الحقيقية ناقص القيمة المتوقعة",ok:true},{en:"Mean minus Median",ar:"المتوسط ناقص الوسيط",ok:false},{en:"Feature count minus Row count",ar:"عدد الميزات ناقص الصفوف",ok:false},{en:"Precision minus Recall",ar:"الدقة ناقص الاستدعاء",ok:false}],qAr:"يُحسب الباقي (Residual) عن طريق:",hintAr:"Residual = Actual − Predicted.",expAr:"هو مقدار انحراف توقع النموذج عن القيمة الفعلية."},
+{id:126,lec:7,q:"ANOVA F-test (<code>f_classif</code>) in <code>SelectKBest</code> is used to score features for:",opts:[{en:"Classification tasks",ar:"مهام التصنيف (Classification)",ok:true},{en:"Unsupervised clustering",ar:"التجميع غير المعلم",ok:false},{en:"Image resizing",ar:"تغيير حجم الصور",ok:false},{en:"Date formatting",ar:"تنسيق التواريخ",ok:false}],qAr:"يُستخدم اختبار ANOVA F-test (<code>f_classif</code>) لتقييم الميزات في:",hintAr:"الاسم فيه classif ← \"Classification tasks\".",expAr:"في sklearn، f_classif للتصنيف بينما f_regression للانحدار."},
+
+// Lec 9-10 (Q127-Q150)
+{id:127,lec:8,q:"Which of the following is NOT one of the four structural components of a Decision Tree?",opts:[{en:"Root node",ar:"عقدة الجذر",ok:false},{en:"Decision/internal nodes",ar:"العقد الداخلية",ok:false},{en:"Branches and leaf nodes",ar:"الفروع وأوراق الشجرة",ok:false},{en:"Correlation matrix",ar:"مصفوفة الارتباط",ok:true}],qAr:"أي مما يلي ليس من المكونات الهيكلية الأربعة لشجرة القرار؟",hintAr:"مصفوفة الارتباط تخص التحليل الاستكشافي وليس هيكل الشجرة.",expAr:"شجرة القرار تتكون من: Root node، Internal nodes، Branches، و Leaf nodes."},
+{id:128,lec:8,q:"The topmost node of a Decision Tree is called the:",opts:[{en:"Root node",ar:"عقدة الجذر (Root node)",ok:true},{en:"Leaf node",ar:"عقدة الورقة",ok:false},{en:"Branch",ar:"الفرع",ok:false},{en:"Residual",ar:"الباقي",ok:false}],qAr:"أعلى عقدة في شجرة القرار تُسمى:",hintAr:"topmost = البداية ← \"Root node\".",expAr:"منها يبدأ أول سؤال أو تقسيم في الشجرة."},
+{id:129,lec:8,q:"The terminal nodes of a Decision Tree that hold final predictions are called:",opts:[{en:"Leaf nodes",ar:"عقد الأوراق (Leaf nodes)",ok:true},{en:"Root nodes",ar:"عقد الجذر",ok:false},{en:"Internal nodes",ar:"عقد داخلية",ok:false},{en:"Splits",ar:"تقسيمات",ok:false}],qAr:"العقد الطرفية التي تحمل التوقعات النهائية تُسمى:",hintAr:"terminal / final predictions ← \"Leaf nodes\".",expAr:"الورقة لا يتفرع منها أي فروع أخرى وتحتوي القرار النهائي."},
+{id:130,lec:8,q:"What is the formula for Gini Impurity?",opts:[{en:"Gini = 1 − ∑ pᵢ²",ar:"Gini = 1 − ∑ pᵢ²",ok:true},{en:"Gini = −∑ pᵢ log₂(pᵢ)",ar:"Gini = −∑ pᵢ log₂(pᵢ)",ok:false},{en:"Gini = TP / (TP + FP)",ar:"Gini = TP / (TP + FP)",ok:false},{en:"Gini = 1 − (SSᵣₑₛ / SSₜₒₜ)",ar:"Gini = 1 − (SSᵣₑₛ / SSₜₒₜ)",ok:false}],qAr:"ما هي معادلة Gini Impurity؟",hintAr:"Gini = 1 ناقص مجموع مربعات الاحتمالات.",expAr:"الفرق عن Entropy أن Gini لا يستخدم لوغاريتمات بل مربع الاحتمال pᵢ²."},
+{id:131,lec:8,q:"What is the formula for Shannon Entropy?",opts:[{en:"H = −∑ pᵢ log₂(pᵢ)",ar:"H = −∑ pᵢ log₂(pᵢ)",ok:true},{en:"H = 1 − ∑ pᵢ²",ar:"H = 1 − ∑ pᵢ²",ok:false},{en:"H = (TP + TN) / Total",ar:"H = (TP + TN) / Total",ok:false},{en:"H = TP / (TP + FN)",ar:"H = TP / (TP + FN)",ok:false}],qAr:"ما هي معادلة Shannon Entropy؟",hintAr:"Entropy فيها دايماً <code>log₂(pᵢ)</code>.",expAr:"تقيس مدى العشوائية أو عدم النقاء في العقدة باستخدام اللوغاريتم الثنائي."},
+{id:132,lec:8,q:"If a node in a Decision Tree is completely pure (100% one class), its Gini Impurity and Entropy are both:",opts:[{en:"0",ar:"0",ok:true},{en:"1",ar:"1",ok:false},{en:"0.5",ar:"0.5",ok:false},{en:"Undefined",ar:"غير معرّف",ok:false}],qAr:"إذا كانت عقدة نقية تماماً (100% فئة واحدة)، فإن Gini و Entropy يساويان:",hintAr:"نقية 100% = لا يوجد أي خلط ← \"0\".",expAr:"لأن احتمال الفئة الوحيدة = 1، وبالتعويض نحصل على صفر في المعادلتين."},
+{id:133,lec:8,q:"Why is <code>max_depth=4</code> passed to <code>DecisionTreeClassifier</code>?",opts:[{en:"To limit tree depth/complexity and help prevent overfitting",ar:"لتحديد عمق وتعقيد الشجرة والمساعدة في منع الـ Overfitting",ok:true},{en:"To guarantee 4 classes in the label",ar:"لضمان 4 فئات",ok:false},{en:"To run on 4 GPUs",ar:"للتشغيل على 4 بطاقات رسومية",ok:false},{en:"To delete 4 columns",ar:"لحذف 4 أعمدة",ok:false}],qAr:"لماذا نمرر <code>max_depth=4</code> إلى <code>DecisionTreeClassifier</code>؟",hintAr:"max_depth ← \"prevent overfitting\".",expAr:"الشجرة العميقة جداً تحفظ بيانات التدريب حرفياً (Overfitting) وتفشل على البيانات الجديدة."},
+{id:134,lec:8,q:"What is a True Positive (TP)?",opts:[{en:"Actual positive predicted positive",ar:"إيجابي حقيقي وتم توقعه إيجابي",ok:true},{en:"Actual negative predicted negative",ar:"سلبي حقيقي وتم توقعه سلبي",ok:false},{en:"Actual negative predicted positive",ar:"سلبي حقيقي وتم توقعه إيجابي",ok:false},{en:"Actual positive predicted negative",ar:"إيجابي حقيقي وتم توقعه سلبي",ok:false}],qAr:"ما هو الـ True Positive (TP)؟",hintAr:"True = توقع صح، Positive = إيجابي.",expAr:"الحالة في الواقع إيجابية والنموذج توقعها إيجابية بشكل صحيح."},
+{id:135,lec:8,q:"What is a True Negative (TN)?",opts:[{en:"Actual negative predicted negative",ar:"سلبي حقيقي وتم توقعه سلبي",ok:true},{en:"Actual positive predicted positive",ar:"إيجابي حقيقي وتوقع إيجابي",ok:false},{en:"Actual negative predicted positive",ar:"سلبي حقيقي وتوقع إيجابي",ok:false},{en:"Actual positive predicted negative",ar:"إيجابي حقيقي وتوقع سلبي",ok:false}],qAr:"ما هو الـ True Negative (TN)؟",hintAr:"True = توقع صح، Negative = سلبي.",expAr:"الحالة في الواقع سلبية والنموذج توقعها سلبية بشكل صحيح."},
+{id:136,lec:8,q:"A False Positive (FP) is also known as a:",opts:[{en:"Type I error",ar:"خطأ من النوع الأول (Type I error)",ok:true},{en:"Type II error",ar:"خطأ من النوع الثاني",ok:false},{en:"Residual error",ar:"خطأ الباقي",ok:false},{en:"Intercept error",ar:"خطأ الثابت",ok:false}],qAr:"يُعرف الخطأ الإيجابي الكاذب (FP) أيضاً باسم:",hintAr:"FP = Type I (إنذار كاذب). FN = Type II.",expAr:"إنذار كاذب: النموذج قال إيجابي لكن الحقيقة سلبية."},
+{id:137,lec:8,q:"A False Negative (FN) is also known as a:",opts:[{en:"Type II error",ar:"خطأ من النوع الثاني (Type II error)",ok:true},{en:"Type I error",ar:"خطأ من النوع الأول",ok:false},{en:"Gini error",ar:"خطأ جيني",ok:false},{en:"Zero-variance error",ar:"خطأ تباين صفري",ok:false}],qAr:"يُعرف الخطأ السلبي الكاذب (FN) أيضاً باسم:",hintAr:"FN = Type II (فوت الحالة الحقيقية).",expAr:"الحالة إيجابية فعلاً لكن النموذج أخطأ وقال سلبية."},
+{id:138,lec:8,q:"What is the formula for Accuracy?",opts:[{en:"(TP + TN) / Total",ar:"(TP + TN) / Total",ok:true},{en:"TP / (TP + FP)",ar:"TP / (TP + FP)",ok:false},{en:"TP / (TP + FN)",ar:"TP / (TP + FN)",ok:false},{en:"(FP + FN) / Total",ar:"(FP + FN) / Total",ok:false}],qAr:"ما هي معادلة الدقة الكلية (Accuracy)؟",hintAr:"Accuracy = كل الصحيح (TP+TN) على الإجمالي.",expAr:"نسبة التوقعات الصحيحة إجمالاً من كل العينات."},
+{id:139,lec:8,q:"What is the formula for Precision?",opts:[{en:"TP / (TP + FP)",ar:"TP / (TP + FP)",ok:true},{en:"TP / (TP + FN)",ar:"TP / (TP + FN)",ok:false},{en:"(TP + TN) / Total",ar:"(TP + TN) / Total",ok:false},{en:"TN / (TN + FP)",ar:"TN / (TN + FP)",ok:false}],qAr:"ما هي معادلة Precision؟",hintAr:"Precision فيها حرف P ← المقام فيه <code>FP</code>.",expAr:"من بين كل الحالات التي قال عنها النموذج إيجابية، كم منها إيجابي فعلاً؟"},
+{id:140,lec:8,q:"What is the formula for Recall?",opts:[{en:"TP / (TP + FN)",ar:"TP / (TP + FN)",ok:true},{en:"TP / (TP + FP)",ar:"TP / (TP + FP)",ok:false},{en:"(TP + TN) / Total",ar:"(TP + TN) / Total",ok:false},{en:"FP / (FP + TN)",ar:"FP / (FP + TN)",ok:false}],qAr:"ما هي معادلة Recall؟",hintAr:"Recall تقيس الحالات اللي فاتت ← المقام فيه <code>FN</code>.",expAr:"من بين كل الحالات الإيجابية فعلاً، كم استطاع النموذج اكتشافه؟"},
+{id:141,lec:8,q:"What axes are plotted on an ROC curve?",opts:[{en:"True Positive Rate (TPR) vs. False Positive Rate (FPR)",ar:"معدل الإيجابي الصحيح (TPR) مقابل معدل الإيجابي الكاذب (FPR)",ok:true},{en:"Precision vs. Residual",ar:"الدقة مقابل الخطأ",ok:false},{en:"Actual vs. Predicted price",ar:"السعر الحقيقي مقابل المتوقع",ok:false},{en:"Mean vs. Median",ar:"المتوسط مقابل الوسيط",ok:false}],qAr:"ما المحوران المرسومان في منحنى ROC؟",hintAr:"ROC = \"TPR vs. FPR\".",expAr:"يقارن القدرة على اكتشاف الحالات الصحيحة مقابل الإنذارات الكاذبة."},
+{id:142,lec:8,q:"What does the dashed diagonal line on an ROC curve represent?",opts:[{en:"A random classifier (AUC = 0.50)",ar:"مصنّف عشوائي (AUC = 0.50)",ok:true},{en:"An ideal classifier (AUC = 1.0)",ar:"مصنّف مثالي",ok:false},{en:"Zero variance",ar:"تباين صفري",ok:false},{en:"A decision tree of depth 4",ar:"شجرة بعمق 4",ok:false}],qAr:"ماذا يمثل الخط القطري المتقطع في منحنى ROC؟",hintAr:"dashed diagonal ← \"random classifier (AUC = 0.50)\".",expAr:"يعبر عن التخمين العشوائي مثل رمي عملة معدنية."},
+{id:143,lec:8,q:"An AUC score of 1.0 represents:",opts:[{en:"Ideal class separability",ar:"فصل مثالي بين الفئات",ok:true},{en:"Random guessing",ar:"تخمين عشوائي",ok:false},{en:"0% accuracy",ar:"دقة 0%",ok:false},{en:"Complete overfitting on training data",ar:"تخصيص زائد كامل",ok:false}],qAr:"درجة <code>AUC = 1.0</code> تمثل:",hintAr:"AUC = 1.0 ← \"Ideal class separability\".",expAr:"النموذج يميز بين الفئة الإيجابية والسلبية بشكل مثالي تماماً."},
+{id:144,lec:8,q:"In the lecture's Fail/Pass confusion matrix (<code>TN=22, FP=16, FN=11, TP=351</code>), what is the total number of samples?",opts:[{en:"400",ar:"400",ok:true},{en:"373",ar:"373",ok:false},{en:"384",ar:"384",ok:false},{en:"367",ar:"367",ok:false}],qAr:"في مصفوفة الالتباس (TN=22, FP=16, FN=11, TP=351)، ما هو إجمالي عدد العينات؟",hintAr:"اجمع الأربعة: 22 + 16 + 11 + 351.",expAr:"الحساب: <code>22 + 16 + 11 + 351 = 400</code> عينة."},
+{id:145,lec:8,q:"For the same confusion matrix (<code>TN=22, FP=16, FN=11, TP=351</code>), what is the Accuracy?",opts:[{en:"373 / 400 = 0.9325 (approx. 93.2%)",ar:"373 / 400 = 0.9325 (حوالي 93.2%)",ok:true},{en:"351 / 400 = 0.8775",ar:"351 / 400 = 0.8775",ok:false},{en:"27 / 400 = 0.0675",ar:"27 / 400 = 0.0675",ok:false},{en:"22 / 400 = 0.0550",ar:"22 / 400 = 0.0550",ok:false}],qAr:"لنفس مصفوفة الالتباس، ما هي قيمة Accuracy؟",hintAr:"Accuracy = (TP + TN) / Total = (351 + 22) / 400.",expAr:"الحساب: الصحيح <code>351 + 22 = 373</code> مقسوماً على الإجمالي <code>400</code> يساوي <code>0.9325</code> (93.25%)."},
+{id:146,lec:8,q:"If a model has high Precision, it makes very few:",opts:[{en:"False Positives (FP)",ar:"إيجابيات كاذبة (FP)",ok:true},{en:"True Positives (TP)",ar:"إيجابيات صحيحة",ok:false},{en:"True Negatives (TN)",ar:"سلبيات صحيحة",ok:false},{en:"Correct predictions",ar:"توقعات صحيحة",ok:false}],qAr:"إذا كان للنموذج Precision مرتفع، فإنه يرتكب القليل جداً من:",hintAr:"Precision مرتبطة بالـ FP ← \"False Positives\".",expAr:"لأن <code>Precision = TP / (TP + FP)</code>، فكلما قل FP اقتربت Precision من 100%."},
+{id:147,lec:8,q:"If a model has high Recall, it makes very few:",opts:[{en:"False Negatives (FN)",ar:"سلبيات كاذبة (FN)",ok:true},{en:"True Positives (TP)",ar:"إيجابيات صحيحة",ok:false},{en:"True Negatives (TN)",ar:"سلبيات صحيحة",ok:false},{en:"Accurate splits",ar:"تقسيمات دقيقة",ok:false}],qAr:"إذا كان للنموذج Recall مرتفع، فإنه يرتكب القليل جداً من:",hintAr:"Recall مرتبطة بالـ FN ← \"False Negatives\".",expAr:"لأن <code>Recall = TP / (TP + FN)</code>، فكلما قل FN اقتربت Recall من 100%."},
+{id:148,lec:8,q:"An actual negative example incorrectly predicted as positive is a:",opts:[{en:"False Positive (FP)",ar:"إيجابي كاذب (FP)",ok:true},{en:"False Negative (FN)",ar:"سلبي كاذب",ok:false},{en:"True Positive (TP)",ar:"إيجابي صحيح",ok:false},{en:"True Negative (TN)",ar:"سلبي صحيح",ok:false}],qAr:"مثال سلبي فعلياً تم توقعه بالخطأ كإيجابي هو:",hintAr:"التوقع الخاطئ إيجابي ← \"False Positive\".",expAr:"الاسم يعتمد على التوقع (Positive) وهل هو خاطئ أم صحيح (False)."},
+{id:149,lec:8,q:"An actual positive example incorrectly predicted as negative is a:",opts:[{en:"False Negative (FN)",ar:"سلبي كاذب (FN)",ok:true},{en:"False Positive (FP)",ar:"إيجابي كاذب",ok:false},{en:"True Positive (TP)",ar:"إيجابي صحيح",ok:false},{en:"True Negative (TN)",ar:"سلبي صحيح",ok:false}],qAr:"مثال إيجابي فعلياً تم توقعه بالخطأ كسلبي هو:",hintAr:"التوقع الخاطئ سلبي ← \"False Negative\".",expAr:"الاسم يعتمد على التوقع (Negative) وهل هو خاطئ أم صحيح (False)."},
+{id:150,lec:8,q:"In a Decision Tree, branches represent:",opts:[{en:"Outcomes of a feature test/decision leading to the next node or leaf",ar:"نتائج اختبار ميزة أو قرار تؤدي للعقدة أو الورقة التالية",ok:true},{en:"Missing values in the dataset",ar:"القيم المفقودة",ok:false},{en:"Regression residuals",ar:"بواقي الانحدار",ok:false},{en:"Plot legends",ar:"مفاتيح الرسوم",ok:false}],qAr:"في شجرة القرار، تمثل الفروع (Branches):",hintAr:"branches = الأسهم/النتائج ← \"Outcomes of a feature test\".",expAr:"كل فرع يعبر عن نتيجة شرط معين (مثل نعم/لا أو >50) يوصلك للخطوة التالية أو للقرار النهائي."}
+];
+
+/* ===== SAFE TEXT HELPER ===== */
+const safe = (v, fallback = '') => (v === undefined || v === null ? fallback : String(v));
+const LETTERS = ['A', 'B', 'C', 'D'];
+const LS_KEY = 'ds_studio_v1';
+
+/* ===== APP STATE ===== */
+let state = {
+  theme: 'dark',
+  shuffleOpts: true,
+  activeLec: 0,
+  answers: {},      // { [qId]: optOriginalIndex }
+  bookmarks: {},    // { [qId]: true }
+  mistakes: {},     // { [qId]: true }
+  optOrder: {},     // { [qId]: [0,1,2,3] }
+  studyOrder: QUESTIONS.map(q => q.id),
+  openTr: {}, openHi: {}, openEx: {},
+  allAnsShown: false, allTrShown: false, allExShown: false,
+  reviewFilter: 'mistakes'
+};
+
+// Exam runtime state
+let exam = {
+  active: false, submitted: false,
+  qIds: [], optOrder: {}, answers: {},
+  allowQTr: false, openTr: {},
+  openHi: {}, openEx: {}, openFullTr: {},
+  secondsLeft: 0, timerId: null
+};
+
+/* ===== PERSISTENCE ===== */
+function loadState() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if (saved.theme) state.theme = saved.theme;
+      if (typeof saved.shuffleOpts === 'boolean') state.shuffleOpts = saved.shuffleOpts;
+      if (saved.answers) state.answers = saved.answers;
+      if (saved.bookmarks) state.bookmarks = saved.bookmarks;
+      if (saved.mistakes) state.mistakes = saved.mistakes;
+    }
+  } catch (e) {}
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.getElementById('shuffleOptsToggle').checked = state.shuffleOpts;
+  updateThemeBtn();
+  initOptOrders();
+}
+function saveState() {
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify({
+      theme: state.theme,
+      shuffleOpts: state.shuffleOpts,
+      answers: state.answers,
+      bookmarks: state.bookmarks,
+      mistakes: state.mistakes
+    }));
+  } catch (e) {}
+}
+function shuffleArray(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function initOptOrders() {
+  QUESTIONS.forEach(q => {
+    state.optOrder[q.id] = state.shuffleOpts ? shuffleArray([0,1,2,3]) : [0,1,2,3];
+  });
+}
+
+/* ===== THEME ===== */
+function toggleTheme() {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', state.theme);
+  updateThemeBtn();
+  saveState();
+}
+function updateThemeBtn() {
+  const btn = document.getElementById('themeToggle');
+  btn.textContent = state.theme === 'dark' ? '☀️ الوضع الفاتح' : '🌙 الوضع الداكن';
+}
+
+/* ===== TABS ===== */
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  ['study','exam','review','cheat'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+  });
+  if (tab === 'study') { renderStudyStats(); renderStudyList(); }
+  if (tab === 'review') renderReviewList();
+  if (tab === 'cheat') calcCM();
+}
+
+/* ===== LECTURE PILLS ===== */
+function renderLecturePills() {
+  const wrap = document.getElementById('lecturePills');
+  wrap.innerHTML = LECTURES.map(l => `
+    <button class="lec-pill ${state.activeLec === l.id ? 'active' : ''}" onclick="setLecture(${l.id})">${l.label}</button>
+  `).join('');
+}
+function setLecture(id) {
+  state.activeLec = id;
+  renderLecturePills();
+  renderStudyList();
+}
+
+/* ===== STUDY CONTROLS ===== */
+function toggleShuffleOpts() {
+  state.shuffleOpts = document.getElementById('shuffleOptsToggle').checked;
+  initOptOrders();
+  saveState();
+  renderStudyList();
+}
+function shuffleStudyQuestions() {
+  state.studyOrder = shuffleArray(state.studyOrder);
+  renderStudyList();
+}
+function applyStudyFilters() { renderStudyList(); }
+function toggleAllAnswers() {
+  state.allAnsShown = !state.allAnsShown;
+  document.getElementById('btnToggleAllAns').textContent = state.allAnsShown ? '🙈 إخفاء الإجابات' : '👁️ إظهار الإجابات';
+  renderStudyList();
+}
+function toggleAllTranslations() {
+  state.allTrShown = !state.allTrShown;
+  document.getElementById('btnToggleAllTr').textContent = state.allTrShown ? '🌐 إخفاء الترجمات' : '🌐 ترجمة الكل';
+  QUESTIONS.forEach(q => state.openTr[q.id] = state.allTrShown);
+  renderStudyList();
+}
+function toggleAllExplanations() {
+  state.allExShown = !state.allExShown;
+  document.getElementById('btnToggleAllEx').textContent = state.allExShown ? '📖 إخفاء الشرح' : '📖 شرح الكل';
+  QUESTIONS.forEach(q => state.openEx[q.id] = state.allExShown);
+  renderStudyList();
+}
+
+/* ===== RESET MODAL ===== */
+function openResetModal() { document.getElementById('resetModal').classList.add('open'); }
+function closeResetModal() { document.getElementById('resetModal').classList.remove('open'); }
+function confirmReset() {
+  state.answers = {};
+  state.mistakes = {};
+  state.bookmarks = {};
+  state.openTr = {}; state.openHi = {}; state.openEx = {};
+  state.allAnsShown = false; state.allTrShown = false; state.allExShown = false;
+  saveState();
+  closeResetModal();
+  renderStudyStats();
+  renderStudyList();
+  renderReviewList();
+}
+
+/* ===== STATS ===== */
+function renderStudyStats() {
+  const total = QUESTIONS.length;
+  const answered = Object.keys(state.answers).length;
+  let correct = 0, wrong = 0;
+  for (const id in state.answers) {
+    const q = QUESTIONS.find(x => x.id === Number(id));
+    if (q && q.opts[state.answers[id]] && q.opts[state.answers[id]].ok) correct++;
+    else wrong++;
+  }
+  const acc = answered ? Math.round((correct / answered) * 100) : 0;
+  const bmCount = Object.keys(state.bookmarks).length;
+  document.getElementById('studyStats').innerHTML = `
+    <div class="stat-pill"><div class="stat-val">${total}</div><div class="stat-lbl">إجمالي الأسئلة</div></div>
+    <div class="stat-pill"><div class="stat-val">${answered}</div><div class="stat-lbl">تمت الإجابة</div></div>
+    <div class="stat-pill"><div class="stat-val green">${correct}</div><div class="stat-lbl">إجابات صحيحة</div></div>
+    <div class="stat-pill"><div class="stat-val red">${wrong}</div><div class="stat-lbl">أخطاء</div></div>
+    <div class="stat-pill"><div class="stat-val">${acc}%</div><div class="stat-lbl">نسبة الدقة</div></div>
+    <div class="stat-pill"><div class="stat-val">${bmCount}</div><div class="stat-lbl">المفضلة</div></div>
+  `;
+  renderPracticeMistakesPanel();
+}
+
+function renderPracticeMistakesPanel() {
+  const wrongIds = QUESTIONS.filter(q => state.answers[q.id] !== undefined && !q.opts[state.answers[q.id]]?.ok).map(q => q.id);
+  const panel = document.getElementById('practiceMistakesPanel');
+  document.getElementById('pmCount').textContent = wrongIds.length;
+  if (wrongIds.length === 0) { panel.classList.add('hidden'); return; }
+  panel.classList.remove('hidden');
+  document.getElementById('practiceMistakesList').innerHTML = wrongIds.slice(0, 12).map(id => {
+    const q = QUESTIONS.find(x => x.id === id);
+    return `<div class="mistake-chip">
+      <span><strong>Q${q.id}</strong> — ${safe(q.qAr)}</span>
+      <button class="btn btn-sm" onclick="jumpToQuestion(${q.id})">الانتقال للسؤال</button>
+    </div>`;
+  }).join('') + (wrongIds.length > 12 ? `<div style="text-align:center;font-size:0.8rem;color:var(--text-muted);margin-top:8px;">+ ${wrongIds.length - 12} أخطاء أخرى في تبويب الأخطاء والمفضلة</div>` : '');
+}
+
+function jumpToQuestion(id) {
+  state.activeLec = 0;
+  document.getElementById('searchInput').value = '';
+  renderLecturePills();
+  renderStudyList();
+  setTimeout(() => {
+    const el = document.getElementById('qcard-' + id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 60);
+}
+
+/* ===== BUILD QUESTION CARD HTML ===== */
+function buildQuestionCard(q, context = 'study') {
+  const order = (context === 'exam' ? exam.optOrder[q.id] : state.optOrder[q.id]) || [0,1,2,3];
+  const chosen = context === 'exam' ? exam.answers[q.id] : state.answers[q.id];
+  const isAnswered = chosen !== undefined;
+  const reveal = context === 'exam' ? exam.submitted : (isAnswered || state.allAnsShown);
+  const isCorrect = isAnswered && q.opts[chosen] && q.opts[chosen].ok;
+  const isBm = !!state.bookmarks[q.id];
+
+  let cardClass = 'q-card';
+  if (reveal && isAnswered) cardClass += isCorrect ? ' correct' : ' wrong';
+
+  const statusPill = (reveal && isAnswered)
+    ? (isCorrect ? '<span class="status-pill ok">✓ صحيحة</span>' : '<span class="status-pill no">✕ خطأ</span>')
+    : '';
+
+  const optsHtml = order.map((origIdx, dispIdx) => {
+    const opt = q.opts[origIdx];
+    const letter = LETTERS[dispIdx];
+    let cls = 'opt-btn';
+    if (context === 'exam' && !exam.submitted && chosen === origIdx) cls += ' selected';
+    if (reveal) {
+      if (opt.ok) cls += ' correct-reveal';
+      else if (chosen === origIdx) cls += ' wrong-reveal';
+    }
+    const handler = context === 'exam'
+      ? `selectExamOpt(${q.id}, ${origIdx})`
+      : `selectStudyOpt(${q.id}, ${origIdx}, '${context}')`;
+    return `<button class="${cls}" ${context === 'exam' && exam.submitted ? 'disabled' : ''} onclick="${handler}">
+      <span class="opt-letter">${letter}</span>
+      <span>${safe(opt.en)}</span>
+    </button>`;
+  }).join('');
+
+  // Callouts visibility
+  const trOpen = context === 'exam' ? !!exam.openTr[q.id] : !!state.openTr[q.id];
+  const hiOpen = context === 'exam' ? !!exam.openHi[q.id] : !!state.openHi[q.id];
+  const exOpen = context === 'exam' ? !!exam.openEx[q.id] : !!state.openEx[q.id];
+
+  // Right option details for explanation
+  const rightOpt = q.opts.find(o => o.ok) || q.opts[0];
+  const rightDispIdx = order.findIndex(i => q.opts[i] && q.opts[i].ok);
+  const rightLetter = LETTERS[rightDispIdx >= 0 ? rightDispIdx : 0];
+
+  // Action buttons
+  let actionsHtml = '';
+  if (context === 'exam' && !exam.submitted) {
+    if (exam.allowQTr) {
+      actionsHtml = `<div class="q-actions">
+        <button class="act-btn tr ${trOpen ? 'open' : ''}" onclick="toggleExamQTr(${q.id})">🌐 ترجمة نص السؤال</button>
+      </div>`;
+    }
+  } else {
+    actionsHtml = `<div class="q-actions">
+      <button class="act-btn tr ${trOpen ? 'open' : ''}" onclick="toggleCardPanel(${q.id},'tr','${context}')">🌐 ترجمة السؤال</button>
+      <button class="act-btn hi ${hiOpen ? 'open' : ''}" onclick="toggleCardPanel(${q.id},'hi','${context}')">💡 تلميح ذكي</button>
+      <button class="act-btn ex ${exOpen ? 'open' : ''}" onclick="toggleCardPanel(${q.id},'ex','${context}')">📖 الحل والشرح والترجمة</button>
+    </div>`;
+  }
+
+  let calloutsHtml = '';
+  if (trOpen) {
+    const trOptsList = (context === 'exam' && !exam.submitted)
+      ? ''
+      : `<ul class="tr-opts">${order.map((origIdx, dispIdx) => `<li><strong>${LETTERS[dispIdx]})</strong> ${safe(q.opts[origIdx].ar)}</li>`).join('')}</ul>`;
+    calloutsHtml += `<div class="callout callout-tr">
+      <div class="callout-title" style="color:var(--teal);">🌐 ترجمة السؤال</div>
+      <div>${safe(q.qAr)}</div>
+      ${trOptsList}
+    </div>`;
+  }
+  if (hiOpen && (context !== 'exam' || exam.submitted)) {
+    calloutsHtml += `<div class="callout callout-hi">
+      <div class="callout-title" style="color:var(--amber);">💡 تلميح ذكي</div>
+      <div>${safe(q.hintAr)}</div>
+    </div>`;
+  }
+  if (exOpen && (context !== 'exam' || exam.submitted)) {
+    calloutsHtml += `<div class="callout callout-ex">
+      <div class="callout-title" style="color:var(--green);">📖 الحل والشرح والترجمة</div>
+      <div style="margin-bottom:6px;"><strong>الإجابة الصحيحة (${rightLetter}):</strong> <span class="en">${safe(rightOpt.en)}</span></div>
+      <div style="margin-bottom:6px;"><strong>ترجمة الإجابة:</strong> ${safe(rightOpt.ar)}</div>
+      <div style="margin-bottom:6px;"><strong>ترجمة السؤال:</strong> ${safe(q.qAr)}</div>
+      <div><strong>الشرح:</strong> ${safe(q.expAr)}</div>
+    </div>`;
+  }
+
+  return `<article class="${cardClass}" id="qcard-${q.id}">
+    <div class="q-header">
+      <div class="q-meta">
+        <span class="q-badge">Q${q.id}</span>
+        <span class="q-lec">${safe(LEC_SHORT[q.lec])}</span>
+        ${statusPill}
+      </div>
+      <button class="bm-btn ${isBm ? 'active' : ''}" onclick="toggleBookmark(${q.id}, '${context}')" title="إضافة للمفضلة">${isBm ? '★' : '☆'}</button>
+    </div>
+    <div class="q-text en">${safe(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${actionsHtml}
+    ${calloutsHtml}
+  </article>`;
+}
+
+/* ===== STUDY ACTIONS ===== */
+function renderStudyList() {
+  const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const list = state.studyOrder
+    .map(id => QUESTIONS.find(q => q.id === id))
+    .filter(q => {
+      if (state.activeLec !== 0 && q.lec !== state.activeLec) return false;
+      if (!query) return true;
+      return q.q.toLowerCase().includes(query)
+        || q.qAr.toLowerCase().includes(query)
+        || ('q' + q.id) === query
+        || q.opts.some(o => o.en.toLowerCase().includes(query) || o.ar.toLowerCase().includes(query));
+    });
+  const el = document.getElementById('studyList');
+  if (!list.length) {
+    el.innerHTML = `<div class="empty-state">لا توجد أسئلة مطابقة لبحثك.</div>`;
+    return;
+  }
+  el.innerHTML = list.map(q => buildQuestionCard(q, 'study')).join('');
+}
+
+function selectStudyOpt(qId, origIdx, context) {
+  const q = QUESTIONS.find(x => x.id === qId);
+  if (!q) return;
+  state.answers[qId] = origIdx;
+  if (q.opts[origIdx] && q.opts[origIdx].ok) {
+    delete state.mistakes[qId];
+  } else {
+    state.mistakes[qId] = true;
+  }
+  saveState();
+  renderStudyStats();
+  if (context === 'review') renderReviewList();
+  else {
+    const oldEl = document.getElementById('qcard-' + qId);
+    if (oldEl) oldEl.outerHTML = buildQuestionCard(q, 'study');
+  }
+}
+
+function toggleCardPanel(qId, panel, context) {
+  const target = context === 'exam'
+    ? (panel === 'tr' ? exam.openTr : panel === 'hi' ? exam.openHi : exam.openEx)
+    : (panel === 'tr' ? state.openTr : panel === 'hi' ? state.openHi : state.openEx);
+  target[qId] = !target[qId];
+  const q = QUESTIONS.find(x => x.id === qId);
+  const oldEl = document.getElementById('qcard-' + qId);
+  if (oldEl && q) oldEl.outerHTML = buildQuestionCard(q, context);
+}
+
+function toggleBookmark(qId, context) {
+  if (state.bookmarks[qId]) delete state.bookmarks[qId];
+  else state.bookmarks[qId] = true;
+  saveState();
+  renderStudyStats();
+  if (context === 'review') renderReviewList();
+  else {
+    const q = QUESTIONS.find(x => x.id === qId);
+    const oldEl = document.getElementById('qcard-' + qId);
+    if (oldEl && q) oldEl.outerHTML = buildQuestionCard(q, context);
+  }
+}
+
+/* ===== REVIEW TAB ===== */
+function setReviewFilter(rf) {
+  state.reviewFilter = rf;
+  document.querySelectorAll('[data-rf]').forEach(b => b.classList.toggle('active', b.dataset.rf === rf));
+  renderReviewList();
+}
+function clearMistakesLog() {
+  state.mistakes = {};
+  saveState();
+  renderReviewList();
+}
+function renderReviewList() {
+  const rf = state.reviewFilter;
+  const list = QUESTIONS.filter(q => {
+    const isM = !!state.mistakes[q.id];
+    const isB = !!state.bookmarks[q.id];
+    if (rf === 'mistakes') return isM;
+    if (rf === 'bookmarks') return isB;
+    return isM || isB;
+  });
+  const el = document.getElementById('reviewList');
+  if (!list.length) {
+    el.innerHTML = `<div class="empty-state">القائمة فارغة حالياً — أحسنت! 🎉</div>`;
+    return;
+  }
+  el.innerHTML = list.map(q => buildQuestionCard(q, 'review')).join('');
+}
+
+/* ===== TIMED EXAM MODE ===== */
+function startExam() {
+  const scope = document.getElementById('examScope').value;
+  const mins = parseInt(document.getElementById('examDuration').value, 10) || 30;
+  const shuf = document.getElementById('examShuffleOpts').checked;
+  exam.allowQTr = document.getElementById('examAllowQTr').checked;
+
+  let pool = QUESTIONS.map(q => q.id);
+  if (scope === 'rand30') pool = shuffleArray(pool).slice(0, 30);
+  else if (scope === 'rand50') pool = shuffleArray(pool).slice(0, 50);
+  else if (scope.startsWith('lec')) {
+    const lid = parseInt(scope.replace('lec',''), 10);
+    pool = QUESTIONS.filter(q => q.lec === lid).map(q => q.id);
+  }
+
+  exam.qIds = pool;
+  exam.optOrder = {};
+  pool.forEach(id => { exam.optOrder[id] = shuf ? shuffleArray([0,1,2,3]) : [0,1,2,3]; });
+  exam.answers = {};
+  exam.openTr = {}; exam.openHi = {}; exam.openEx = {};
+  exam.active = true; exam.submitted = false;
+  exam.secondsLeft = mins * 60;
+
+  document.getElementById('examSetupView').classList.add('hidden');
+  document.getElementById('examResultView').classList.add('hidden');
+  document.getElementById('examActiveView').classList.remove('hidden');
+
+  renderExamActive();
+  clearInterval(exam.timerId);
+  updateExamClock();
+  exam.timerId = setInterval(() => {
+    exam.secondsLeft--;
+    updateExamClock();
+    if (exam.secondsLeft <= 0) submitExam();
+  }, 1000);
+}
+function updateExamClock() {
+  const s = Math.max(0, exam.secondsLeft);
+  const m = String(Math.floor(s / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  const el = document.getElementById('examClock');
+  el.textContent = `${m}:${sec}`;
+  el.classList.toggle('low', s <= 120);
+}
+function renderExamActive() {
+  const doneCount = Object.keys(exam.answers).length;
+  document.getElementById('examProgressText').textContent = `تمت الإجابة: ${doneCount} / ${exam.qIds.length}`;
+  document.getElementById('examNavGrid').innerHTML = exam.qIds.map((id, i) => `
+    <button class="nav-pill ${exam.answers[id] !== undefined ? 'done' : ''}" onclick="document.getElementById('qcard-${id}').scrollIntoView({behavior:'smooth',block:'center'})">${i+1}</button>
+  `).join('');
+  document.getElementById('examList').innerHTML = exam.qIds.map(id => buildQuestionCard(QUESTIONS.find(q => q.id === id), 'exam')).join('');
+}
+function selectExamOpt(qId, origIdx) {
+  if (exam.submitted) return;
+  exam.answers[qId] = origIdx;
+  const doneCount = Object.keys(exam.answers).length;
+  document.getElementById('examProgressText').textContent = `تمت الإجابة: ${doneCount} / ${exam.qIds.length}`;
+  const navIdx = exam.qIds.indexOf(qId);
+  if (navIdx >= 0) {
+    const pill = document.getElementById('examNavGrid').children[navIdx];
+    if (pill) pill.classList.add('done');
+  }
+  const q = QUESTIONS.find(x => x.id === qId);
+  const oldEl = document.getElementById('qcard-' + qId);
+  if (oldEl && q) oldEl.outerHTML = buildQuestionCard(q, 'exam');
+}
+function toggleExamQTr(qId) {
+  exam.openTr[qId] = !exam.openTr[qId];
+  const q = QUESTIONS.find(x => x.id === qId);
+  const oldEl = document.getElementById('qcard-' + qId);
+  if (oldEl && q) oldEl.outerHTML = buildQuestionCard(q, 'exam');
+}
+function submitExam() {
+  clearInterval(exam.timerId);
+  exam.submitted = true;
+  document.getElementById('examActiveView').classList.add('hidden');
+  const resView = document.getElementById('examResultView');
+  resView.classList.remove('hidden');
+
+  let correct = 0;
+  const lecStats = {};
+  const wrongOrBlank = [];
+  exam.qIds.forEach(id => {
+    const q = QUESTIONS.find(x => x.id === id);
+    if (!lecStats[q.lec]) lecStats[q.lec] = { total: 0, ok: 0 };
+    lecStats[q.lec].total++;
+    const ans = exam.answers[id];
+    if (ans !== undefined && q.opts[ans]?.ok) {
+      correct++; lecStats[q.lec].ok++;
+    } else {
+      wrongOrBlank.push(q);
+      state.mistakes[id] = true;
+    }
+  });
+  saveState();
+
+  const total = exam.qIds.length;
+  const pct = total ? Math.round((correct / total) * 100) : 0;
+  const passed = pct >= 60;
+
+  const barsHtml = Object.keys(lecStats).map(lid => {
+    const s = lecStats[lid];
+    const lp = Math.round((s.ok / s.total) * 100);
+    return `<div class="acc-bar-wrap">
+      <div class="acc-bar-top"><span>${LEC_SHORT[lid]}</span><span>${s.ok}/${s.total} (${lp}%)</span></div>
+      <div class="acc-bar-bg"><div class="acc-bar-fill" style="width:${lp}%"></div></div>
+    </div>`;
+  }).join('');
+
+  const reviewCards = wrongOrBlank.map(q => {
+    exam.openTr[q.id] = false; exam.openHi[q.id] = false; exam.openEx[q.id] = true;
+    return buildQuestionCard(q, 'exam');
+  }).join('');
+
+  resView.innerHTML = `
+    <div class="panel" style="text-align:center;">
+      <div style="font-size:2.4rem;font-weight:800;color:${passed ? 'var(--green)' : 'var(--red)'};">${pct}%</div>
+      <div style="font-size:1.1rem;font-weight:700;margin:4px 0 8px;">النتيجة: ${correct} من ${total} — ${passed ? 'ناجح 🎉' : 'تحتاج لمراجعة 💪'}</div>
+      <button class="btn btn-gold" onclick="resetExamToSetup()">إجراء امتحان جديد</button>
+    </div>
+    <div class="panel">
+      <h3 style="color:var(--gold-bright);margin-bottom:12px;">📊 الدقة لكل محاضرة</h3>
+      ${barsHtml}
+    </div>
+    <div style="margin-top:16px;">
+      <h3 style="color:var(--red);margin-bottom:12px;">📝 سجل الأخطاء والمراجعة (${wrongOrBlank.length})</h3>
+      <div class="q-list">${reviewCards || '<div class="empty-state">أداء مثالي! لا توجد أي أخطاء 🎉</div>'}</div>
+    </div>
+  `;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function resetExamToSetup() {
+  document.getElementById('examResultView').classList.add('hidden');
+  document.getElementById('examSetupView').classList.remove('hidden');
+}
+
+/* ===== CONFUSION MATRIX CALCULATOR ===== */
+function calcCM() {
+  const tn = Math.max(0, Number(document.getElementById('cmTN').value) || 0);
+  const fp = Math.max(0, Number(document.getElementById('cmFP').value) || 0);
+  const fn = Math.max(0, Number(document.getElementById('cmFN').value) || 0);
+  const tp = Math.max(0, Number(document.getElementById('cmTP').value) || 0);
+  const total = tn + fp + fn + tp;
+  const acc = total ? ((tp + tn) / total * 100).toFixed(2) : '0.00';
+  const prec = (tp + fp) ? (tp / (tp + fp) * 100).toFixed(2) : '0.00';
+  const rec = (tp + fn) ? (tp / (tp + fn) * 100).toFixed(2) : '0.00';
+  const pNum = parseFloat(prec), rNum = parseFloat(rec);
+  const f1 = (pNum + rNum) ? (2 * pNum * rNum / (pNum + rNum)).toFixed(2) : '0.00';
+  document.getElementById('cmResults').innerHTML = `
+    <div class="cm-stat"><div class="v">${total}</div><div class="l">Total</div></div>
+    <div class="cm-stat"><div class="v">${acc}%</div><div class="l">Accuracy</div></div>
+    <div class="cm-stat"><div class="v">${prec}%</div><div class="l">Precision</div></div>
+    <div class="cm-stat"><div class="v">${rec}%</div><div class="l">Recall</div></div>
+    <div class="cm-stat"><div class="v">${f1}%</div><div class="l">F1-Score</div></div>
+    <div class="cm-stat"><div class="v">${fp}</div><div class="l">Type I (FP)</div></div>
+    <div class="cm-stat"><div class="v">${fn}</div><div class="l">Type II (FN)</div></div>
+  `;
+}
+
+/* ===== READING PROGRESS & SCROLL TOP ===== */
+window.addEventListener('scroll', () => {
+  const doc = document.documentElement;
+  const scrolled = doc.scrollTop;
+  const max = doc.scrollHeight - doc.clientHeight;
+  document.getElementById('readProgress').style.width = (max > 0 ? (scrolled / max) * 100 : 0) + '%';
+  document.getElementById('scrollTopBtn').classList.toggle('show', scrolled > 400);
+});
+
+/* ===== INIT ===== */
+loadState();
+renderLecturePills();
+renderStudyStats();
+renderStudyList();
+calcCM();
+</script>
+</body>
+</html>
